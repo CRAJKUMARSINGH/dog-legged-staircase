@@ -64,9 +64,10 @@ Projects/
         ├── inputs/
         │   └── design.json      # the exact Input fields used
         └── outputs/
+            ├── computation_sheet.md  # step-by-step hand-calc style sheet
             ├── report.txt       # human-readable check table
             ├── result.json      # full engine result
-            ├── report.pdf       # A3 calc + drawing sheets (--drawings)
+            ├── report.pdf       # A3 calc + computation + drawing sheets
             └── sheets/          # SK-01..05 DXF drawings (--drawings)
 ```
 

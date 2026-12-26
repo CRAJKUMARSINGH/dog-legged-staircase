@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from staircase.design import Input, design
+from staircase.calcsheet import render as render_calcsheet
 from staircase.compare import compare
 from staircase.report import print_compare, print_design, to_json
 
@@ -84,6 +85,10 @@ def main() -> int:
         rc = 0 if r["ok"] else 1
         (out_dir / "result.json").write_text(to_json(r))
 
+    sheet = out_dir / "computation_sheet.md"
+    sheet.write_text(render_calcsheet(r))
+    print(f"sheet  : {sheet}")
+
     report = out_dir / "report.txt"
     report.write_text(buf.getvalue())
     print(f"report : {report}")
@@ -116,7 +121,9 @@ def main() -> int:
                 if not to_dwg(dxf):
                     print("DWG: ODA File Converter not found, DXF only")
                     break
-        pdf = build_pdf(r, sheets, out_dir / "report.pdf", sheets_dir / "tmp")
+        sheet_text = (out_dir / "computation_sheet.md").read_text()
+        pdf = build_pdf(r, sheets, out_dir / "report.pdf", sheets_dir / "tmp",
+                        sheet_text=sheet_text)
         print(f"pdf    : {pdf}")
 
     return rc

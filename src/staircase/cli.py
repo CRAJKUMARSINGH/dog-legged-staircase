@@ -140,7 +140,9 @@ def main(argv=None) -> int:
             except ImportError:
                 print("pdf extras not installed", file=sys.stderr)
                 return 2
-            out = build_pdf(r, sheets, args.pdf, outdir / "tmp")
+            from .calcsheet import render as render_calcsheet
+            out = build_pdf(r, sheets, args.pdf, outdir / "tmp",
+                            sheet_text=render_calcsheet(r))
             print(f"wrote {out}")
 
     return rc
