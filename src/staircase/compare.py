@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, replace
 
-from .common import Check
+from .common import Check, stamp
 from .design import Input, design
 from .ends import check_end
 from .masonry import bearing
@@ -67,15 +67,17 @@ def _padstone_fails(checks) -> list[str]:
 def _option_a(inp: Input) -> dict:
     r = design(replace(inp, method="segmented", landing_support="wall",
                        monolithic=False))
-    checks = [Check(c["name"], c["actual"], c["limit"], c["status"], c["clause"])
-              for c in r["checks"]]
+    checks = [Check(c["name"], c["actual"], c["limit"], c["status"], c["clause"],
+                    c.get("sheet", "")) for c in r["checks"]]
     if r.get("flight_reaction"):
         mas, m_checks = bearing(r["flight_reaction"], inp.wall_thickness,
                                 inp.masonry_unit, inp.mortar,
                                 length_mm=inp.flight_width)
         r["masonry"] = mas
-        checks += [Check(f"A/{c.name}", c.actual, c.limit, c.status, c.clause)
-                   for c in m_checks]
+        inner = stamp([Check(c.name, c.actual, c.limit, c.status, c.clause)
+                       for c in m_checks])
+        checks += [Check(f"A/{c.name}", c.actual, c.limit, c.status, c.clause,
+                         c.sheet) for c in inner]
     fails = [c.name for c in checks if c.status == "FAIL"]
     pad = _padstone_of(r)
     for name in _padstone_fails(checks):
@@ -106,18 +108,22 @@ def _option_beam(inp: Input, key: str) -> dict:
         ends.append(check_end("wall", bm["vu"], mu_unbal, inp))
         ends[-1].checks.append(
             Check("Torsion released at wall end", "full Tu to column", "—",
-                  "WARN", "41.3"))
+                  "WARN", "41.3", "CS-14"))
     if corner:
         r["checks"].append({"name": "Corner column, two perpendicular flights",
                             "actual": "biaxial", "limit": "—",
-                            "status": "WARN", "clause": "39.6"})
+                            "status": "WARN", "clause": "39.6",
+                            "sheet": "CS-17"})
 
     prefix = key.upper()
     checks = [Check(f"{prefix}/{c['name']}", c["actual"], c["limit"],
-                    c["status"], c["clause"]) for c in r["checks"]]
+                    c["status"], c["clause"], c.get("sheet", ""))
+              for c in r["checks"]]
     for e in ends:
+        inner = stamp([Check(c.name, c.actual, c.limit, c.status, c.clause)
+                       for c in e.checks])
         checks += [Check(f"{prefix}/{e.kind}:{c.name}", c.actual, c.limit,
-                         c.status, c.clause) for c in e.checks]
+                         c.status, c.clause, c.sheet) for c in inner]
     fails = [c.name for c in checks if c.status == "FAIL"]
     pad = _padstone_of(r)
     for name in _padstone_fails(checks):

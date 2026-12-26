@@ -12,6 +12,64 @@ class Check:
     limit: float | str
     status: str
     clause: str = ""
+    sheet: str = ""          # which CS sheet carries this check
+
+
+# Longest prefix first: the first rule that matches wins.
+SHEET_RULES: tuple[tuple[str, str], ...] = (
+    ("2R+T", "CS-02"),
+    ("Riser within", "CS-02"),
+    ("Tread within", "CS-02"),
+    ("Waist >=", "CS-04"),
+    ("Flight singly reinforced", "CS-06"),
+    ("Flight Ast provided", "CS-07"),
+    ("Flight main spacing", "CS-07"),
+    ("Flight distribution", "CS-08"),
+    ("Flight dist spacing", "CS-08"),
+    ("Flight tau_v", "CS-09"),
+    ("Flight L/d", "CS-10"),
+    ("Ld/3", "CS-11"),
+    ("Landing", "CS-12"),
+    ("Beam singly reinforced", "CS-13"),
+    ("Beam Ast within", "CS-13"),
+    ("Anchorage at support", "CS-13"),
+    ("Torsion reinforcement", "CS-14"),
+    ("Beam tau_ve", "CS-15"),
+    ("Beam stirrup", "CS-15"),
+    ("Beam bearing stress", "CS-16"),
+    ("Wall bearing", "CS-16"),
+    ("Wall thickness", "CS-16"),
+    ("Masonry", "CS-16"),
+    ("Padstone", "CS-18"),
+    ("padstone", "CS-18"),
+    ("Column", "CS-17"),
+    ("Slenderness", "CS-17"),
+    ("Ties", "CS-17"),
+    ("Asc", "CS-17"),
+    ("Biaxial", "CS-17"),
+    ("Corner column", "CS-17"),
+    ("Pu", "CS-17"),
+)
+
+STAMP_FALLBACK = "CS-19"
+
+
+def sheet_for(name: str) -> str:
+    for prefix, code in SHEET_RULES:
+        if name.startswith(prefix):
+            return code
+    return STAMP_FALLBACK
+
+
+def stamp(checks):
+    """Assign the owning sheet to each check. Accepts Check objects or dicts."""
+    for c in checks:
+        code = sheet_for(c.name if isinstance(c, Check) else c.get("name", ""))
+        if isinstance(c, Check):
+            c.sheet = code
+        else:
+            c["sheet"] = code
+    return checks
 
 
 def status(ok: bool, warn: bool = False) -> str:

@@ -559,7 +559,8 @@ def _register(res, overall: bool = True) -> Sheet:
     s = Sheet("CS-19", "CHECK REGISTER", "Summary", "-",
               "Every check raised by the run, with actual, limit and verdict.")
     for c in res.get("checks", []):
-        s.row(str(c.get("name", ""))[:56], "", _f(c.get("actual"), 2), "",
+        label = f"{c.get('sheet', '')}  {str(c.get('name', ''))[:48]}".strip()
+        s.row(label, "", _f(c.get("actual"), 2), "",
               f"{c.get('limit')} {c.get('clause', '')}".strip())
     if "recommendation" in res:
         pads = [(k, (res.get(k) or {}).get("padstone") or {})

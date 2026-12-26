@@ -278,26 +278,26 @@ CS-19  CHECK REGISTER  [Summary]  ref -  FAIL
 PURPOSE: Every check raised by the run, with actual, limit and verdict.
 
 ITEM                        EXPRESSION                                 VALUE UNIT    REF
-2R+T within 550-700 mm                                                600.00         550-700
-Riser within 150-190 mm                                               150.00         150-190
-Tread within 250-300 mm                                               300.00         250-300
-Waist >= span/25                                                      180.00         156.0
-Flight singly reinforced                                                0.06         0.1336
-Flight Ast provided >= requi                                          503.00         479.0
-Flight main spacing <= min(3                                          225.00         300 26.3.3
-Flight distribution >= 0.12%                                          223.00         216.0 26.5.2.1
-Flight dist spacing <= min(5                                          225.00         450 26.3.3
-Flight tau_v <= k.tau_c                                                 0.24         0.492 40.2
-Flight L/d <= basic.Kt                                                 25.30         34.9 23.2.1
-Landing thickness >= span/25                                          180.00         48.0
-Landing singly reinforced                                               0.01         0.1336
-Landing Ast provided >= requ                                          262.00         216.0
-Landing main spacing <= min(                                          300.00         300 26.3.3
-Landing distribution >= 0.12                                          223.00         216.0 26.5.2.1
-Landing tau_v <= k.tau_c                                                0.06         0.366 40.2
-Wall bearing stress <= 0.45                                             0.37         9.0 34.4
-Wall thickness >= 200                                                 100.00         200
-Ld/3 <= wall thickness                                                227.00         100 26.2.3.3
+CS-02  2R+T within 550-700 m                                          600.00         550-700
+CS-02  Riser within 150-190                                           150.00         150-190
+CS-02  Tread within 250-300                                           300.00         250-300
+CS-04  Waist >= span/25                                               180.00         156.0
+CS-06  Flight singly reinfor                                            0.06         0.1336
+CS-07  Flight Ast provided >                                          503.00         479.0
+CS-07  Flight main spacing <                                          225.00         300 26.3.3
+CS-08  Flight distribution >                                          223.00         216.0 26.5.2.1
+CS-08  Flight dist spacing <                                          225.00         450 26.3.3
+CS-09  Flight tau_v <= k.tau                                            0.24         0.492 40.2
+CS-10  Flight L/d <= basic.K                                           25.30         34.9 23.2.1
+CS-12  Landing thickness >=                                           180.00         48.0
+CS-12  Landing singly reinfo                                            0.01         0.1336
+CS-12  Landing Ast provided                                           262.00         216.0
+CS-12  Landing main spacing                                           300.00         300 26.3.3
+CS-12  Landing distribution                                           223.00         216.0 26.5.2.1
+CS-12  Landing tau_v <= k.ta                                            0.06         0.366 40.2
+CS-16  Wall bearing stress <                                            0.37         9.0 34.4
+CS-16  Wall thickness >= 200                                          100.00         200
+CS-11  Ld/3 <= wall thicknes                                          227.00         100 26.2.3.3
 OVERALL                                                                 FAIL         -
 
 SHEETS 19/19 emitted, N/A: CS-13 CS-14 CS-15 CS-17

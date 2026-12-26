@@ -259,7 +259,7 @@ def test_register_names_every_check():
                        masonry_unit=5.0, mortar="M1"))
     reg = sheet_mod.build(res)[-1]
     for c in res["checks"]:
-        assert any(r[0].startswith(c["name"][:56]) for r in reg.lines), c["name"]
+        assert any(c["name"][:48] in r[0] for r in reg.lines), c["name"]
 
 
 def test_thin_wall_needs_a_padstone():

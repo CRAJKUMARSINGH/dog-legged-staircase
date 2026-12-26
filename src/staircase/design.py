@@ -6,7 +6,7 @@ import math
 from dataclasses import dataclass, field, asdict
 
 from . import is456 as C
-from .common import Check, status, pick_spacing
+from .common import Check, status, pick_spacing, stamp
 from .geometry import build as build_geometry
 from .landing import (BeamInput, LandingSlabInput,
                       design_landing_beam, design_landing_slab)
@@ -159,7 +159,7 @@ def design(inp: Input) -> dict:
         Check("Flight L/d <= basic.Kt", round(ld_actual, 1), round(ld_allow, 1),
               _status(ld_actual <= ld_allow, ld_actual > 0.95 * ld_allow), "23.2.1"),
     ]
-    checks = flight_checks + checks
+    checks = stamp(flight_checks + checks)
 
     return {
         "ok": all(c.status != "FAIL" for c in checks),
