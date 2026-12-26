@@ -1,0 +1,15 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-09  SHEAR  [Flight]  ref 40.1, 40.2, Table 19  PASS
+----------------------------------------------------------------------------------------------------
+PURPOSE: Shear stress against the concrete capacity, enhanced for shallow depth.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Shear force                 Vu = wu L / 2                              37.08 kN/m    22.6.1
+Nominal stress              tau_v = Vu / (b d)                         0.241 N/mm2   40.1
+Steel percentage            100 Ast / (b d)                            0.326 %       -
+Concrete capacity           tau_c, Table 19                            0.397 N/mm2   Table 19
+Depth factor                k, 40.2.1.1                                 1.24 -       40.2.1.1
+Design capacity             k x tau_c                                  0.492 N/mm2   40.2
+Comparison                  tau_v vs k.tau_c                    0.241 <= 0.492 -       -

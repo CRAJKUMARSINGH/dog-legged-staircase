@@ -1,0 +1,23 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-01  DESIGN BASIS AND MATERIALS  [General]  ref 5, 6, 22.1, Table 18, Table 22  PASS
+----------------------------------------------------------------------------------------------------
+PURPOSE: Fix the code basis, materials and factors before any arithmetic.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Code                        limit state of collapse              IS 456:2000 -       5
+Concrete grade              fck                                           25 N/mm2   6.1
+Steel grade                 fy                                           500 N/mm2   5.6, Table 22
+Partial safety factor       gamma_f, DL+LL                               1.5 -       Table 18
+Concrete unit weight        gamma_c                                       25 kN/m3   IS 875-1
+Live load                   stair, residential                           4.0 kN/m2   IS 875-2 T1
+Minimum tension steel       HYSD                                        0.12 %       26.5.2.1
+Nominal cover               slab, mild                                    20 mm      26.4.1
+Analysis method             flight                                 segmented -       33.1
+Support condition           flight                              simply_supported -       22.2
+
+NOTE: Flight analysed as two segments with the landing.
+NOTE: Landing supported on a masonry wall.
+NOTE: Simply supported single span; no continuity, no redistribution.
+NOTE: Fire, seismic, vibration and crack width are outside this set.

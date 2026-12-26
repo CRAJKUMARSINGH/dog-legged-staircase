@@ -1,0 +1,9 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-15  LANDING BEAM — SHEAR AND STIRRUPS  [Beam]  ref 26.5.1.6, 40.4  N/A
+----------------------------------------------------------------------------------------------------
+PURPOSE: Stirrups for the equivalent shear, with minimum steel satisfied.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Status                      landing on wall, no beam            NOT APPLICABLE -       -

@@ -65,7 +65,8 @@ Projects/
         │   └── design.json      # the exact Input fields used
         └── outputs/
             ├── computation_sheet.md  # step-by-step hand-calc style sheet
-            ├── report.txt       # human-readable check table
+            ├── calc/             # CS-01..CS-18 sheets + index.txt
+            ├── report.txt       # check table + all CS sheets appended
             ├── result.json      # full engine result
             ├── report.pdf       # A3 calc + computation + drawing sheets
             └── sheets/          # SK-01..05 DXF drawings (--drawings)
@@ -88,8 +89,17 @@ python tools/run_case.py --date 2026-12-26 --case stair-01 \
 - First demo case: `Projects/2026-12-26/stair-01/` (3300 mm floor,
   segmented, 300×600 beam, PASS).
 
+**Folders are always kept, even when empty.** `inputs/`, `outputs/`,
+`calc/`, `sheets/` and every project/case directory stay in place — never
+delete an empty folder; it marks where the next run's artifacts belong.
+
+**Session log:** `creat.md` at the repo root is the running session chat
+log — it is updated at least every ~12 minutes while work is in progress
+and records what was done, what is pending, and where outputs live.
+
 ## Tests
 
 ```bash
-pytest -q    # 12 tests: benchmark reproduction, segmented, torsion, compare
+pytest -q    # benchmark reproduction, segmented, torsion, compare, sheet set
+python tools/check_sheets.py --pdf   # gate: all 18 sheets, both support cases
 ```

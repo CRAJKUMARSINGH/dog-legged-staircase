@@ -1,0 +1,17 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-07  MAIN STEEL — FLIGHT  [Flight]  ref 26.5.2.1, Annex G  PASS
+----------------------------------------------------------------------------------------------------
+PURPOSE: Singly reinforced section; steel from Annex G, spacing from 26.3.3.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Effective depth             t - cover - dia/2                            154 mm      26.4.1
+Mu / (fck b d^2)            r                                         0.0521 -       Annex G
+Limiting r                  0.36 k (1 - 0.42 k)                       0.1336 -       Annex G
+Ast required                Annex G                                      394 mm2/m   Annex G
+Ast minimum                 0.12% b t                                    216 mm2/m   26.5.2.1
+Ast adopted                 max(req, min)                                394 mm2/m   -
+Bar and spacing             adopted                             T12 @ 275 c/c -       26.3.3
+Ast provided                ab x 1000 / s                                411 mm2/m   -
+Spacing limit               min(3d, 300)                                 300 mm      26.3.3

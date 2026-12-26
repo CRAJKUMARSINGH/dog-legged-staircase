@@ -4,6 +4,9 @@ Input page holds every flight, landing and beam variable. Calc/Landing/Beam
 compute with live formulas, Checks grades. Equivalent-UDL and segmented are
 both live; the segmented rows drive the landing and beam sheets.
 
+Sheet_Index and CS-01..CS-18 mirror the computation sheets in
+src/staircase/sheets.py so the workbook carries the same set as the PDF.
+
 The Python engine (src/staircase) is authoritative; this workbook mirrors it.
 """
 import sys
@@ -53,6 +56,11 @@ INPUTS = [
     ("Beam depth (mm)", 550), ("Stirrup dia (mm)", 8),
     ("Beam main bar dia (mm)", 16), ("Monolithic with flight", "YES"),
     ("End hooks", "YES"),
+    ("COLUMN", None),
+    ("Column width (mm)", 230), ("Column depth (mm)", 230),
+    ("Column height (mm)", 3000), ("Column bar dia (mm)", 12),
+    ("Column Pu (kN)", 0), ("Column Mux (kNm)", 0), ("Column Muy (kNm)", 0),
+    ("Corner column", "NO"),
 ]
 row = 3
 for label, val in INPUTS:
@@ -76,9 +84,12 @@ ADDR = {"h": "B4", "riserT": "B5", "tread": "B6", "land": "B7", "bflight": "B8",
         "wallt": "B23", "wallload": "B24", "bspan": "B26", "bwid": "B27",
         "bdep": "B28", "dstir": "B29", "bmain": "B30", "mono": "B31",
         "hook": "B32"}
+ADDR.update({"colw": "B34", "cold": "B35", "colh": "B36", "colbar": "B37",
+             "colpu": "B38", "colmux": "B39", "colmuy": "B40",
+             "colcorner": "B41"})
 
 for key, opts in [("lsupport", "beam,wall"), ("mono", "YES,NO"),
-                  ("hook", "YES,NO")]:
+                  ("hook", "YES,NO"), ("colcorner", "YES,NO")]:
     dv = DataValidation(type="list", formula1=f'"{opts}"', allow_blank=False)
     ws.add_data_validation(dv)
     dv.add(ADDR[key])
@@ -233,7 +244,7 @@ LROWS = [
     ("tau_c", "=INDEX(Tables!$B$2:$F$14,MATCH(100*B23/(1000*B17),"
                "Tables!$A$2:$A$14,1),MATCH(B5,Tables!$B$1:$F$1,1))", "N/mm2"),
     ("k.tau_c", "=B30*B29", "N/mm2"),
-    ("Wall bearing stress", f'=IF({I("lsupport")}"="wall",'
+    ("Wall bearing stress", f'=IF({I("lsupport")}="wall",'
                              f'Calc!{CALC_ROW["R1 at landing beam"]}*1000/(1000*{I("wallt")}),0)',
      "N/mm2"),
     ("Bearing limit 0.45fck", "=0.45*B5", "N/mm2"),
@@ -269,8 +280,8 @@ BROWS = [
     ("L (m)", "=B3/1000", "m"),
     ("Mu flex", "=B13*B14^2/8", "kNm"),
     ("Vu", "=B13*B14/2", "kN"),
-    ("eccentricity e", f'=IF({I("mono")}"="YES",({I("bflight")}+B4)/2000,0)', "m"),
-    ("Tu", f'=IF({I("mono")}"="YES",B8*B17*B14/2,0)', "kNm"),
+    ("eccentricity e", f'=IF({I("mono")}="YES",({I("bflight")}+B4)/2000,0)', "m"),
+    ("Tu", f'=IF({I("mono")}="YES",B8*B17*B14/2,0)', "kNm"),
     ("d", f"=B5-{I('cover')}-{I('dstir')}-{I('bmain')}/2", "mm"),
     ("Mt (41.3.2)", "=B18*(1+B5/B4)/1.7", "kNm"),
     ("Mu total", "=B15+B20", "kNm"),
@@ -296,7 +307,7 @@ BROWS = [
     ("sv adopted", "=MAX(75,FLOOR(MIN(B37,B38,0.75*B19,300),25))", "mm"),
     ("Ld", f"={I('bmain')}*0.87*B7/(4*INDEX(Tables!$B$33:$B$37,"
            f"MATCH(B6,Tables!$A$33:$A$37,1)))", "mm"),
-    ("Anchorage provided", f'=IF({I("hook")}"="YES",{I("wallt")}-{I("cover")}+'
+    ("Anchorage provided", f'=IF({I("hook")}="YES",{I("wallt")}-{I("cover")}+'
                               f'8*{I("bmain")},{I("wallt")}-{I("cover")})', "mm"),
     ("Ld/3 required", "=B40/3", "mm"),
     ("Bearing stress", f"=B16*1000/(B4*{I('wallt')})", "N/mm2"),
@@ -312,7 +323,7 @@ for i, (label, formula, unit) in enumerate(BROWS, start=3):
 k = wb.create_sheet("Checks")
 k["A1"] = "Checks"
 k["A1"].font = Font(bold=True, size=12)
-k["A2"], k["B2"] = "Overall", '=IF(COUNTIF(D4:D28,"FAIL")>0,"FAIL","PASS")'
+k["A2"], k["B2"] = "Overall", '=IF(COUNTIF(D4:D34,"FAIL")>0,"FAIL","PASS")'
 k["B2"].font = Font(bold=True)
 for j, h in enumerate(["Check", "Actual", "Limit", "Status", "Clause"], start=1):
     cell = k.cell(row=3, column=j, value=h)
@@ -320,6 +331,8 @@ for j, h in enumerate(["Check", "Actual", "Limit", "Status", "Clause"], start=1)
 
 LAND = "Landing"
 BM = "Beam"
+COL = "'CS-17 Column'"
+PAD = "'CS-18 Padstone'"
 CHECKS = [
     ("2R+T within 550-700 mm", "=Calc!B10", '"550-700"',
      '=IF(AND(B4>=550,B4<=700),"PASS","FAIL")', ""),
@@ -374,6 +387,25 @@ CHECKS = [
      '=IF(B4>=C4,"PASS","FAIL")', "26.2.3.3"),
     ("Beam torsion steel included", f'=IF({BM}!B18>0,"Mt added","n/a")',
      '"n/a"', f'=IF({BM}!B18>0,"PASS","WARN")', "41.3.2"),
+    # column (rows 29-34)
+    ("Column slenderness le/D <= 12", f"={I('colh')}/{I('cold')}", "12",
+     '=IF(B4<=C4,"PASS","FAIL")', "25.3"),
+    ("Pu within axial capacity", f"={I('colpu')}",
+     f"=0.4*{I('fck')}*{COL}!B7/1000+0.67*{I('fy')}*{COL}!B15/1000",
+     '=IF(B4<=C4,"PASS","FAIL")', "39.3"),
+    ("Mu design <= interaction capacity", f"={COL}!B10", f"={COL}!B17",
+     '=IF(B4<=C4,"PASS","FAIL")', "39.6"),
+    ("Column steel within 0.8-6%", f"={COL}!B16", '"0.8-6"',
+     '=IF(AND(B4>=0.8,B4<=6),"PASS","FAIL")', "26.5.3.1"),
+    ("Tie dia >= max(5, phi/4)", "8", f"=MAX(5,{I('colbar')}/4)",
+     '=IF(B4>=C4,"PASS","FAIL")', "26.5.3.2"),
+    ("Biaxial interaction <= 1.0", f'=IF({I("colcorner")}="YES",{COL}!B21,0)',
+     "1.000", '=IF(B4<=C4,"PASS","FAIL")', "39.6"),
+    # padstone (rows 35-36)
+    ("Padstone bearing stress <= 0.45 fck", f"={PAD}!B15", f"={PAD}!B9",
+     '=IF(B4<=C4,"PASS","FAIL")', "34.4"),
+    ("Padstone thickness >= projection", f"={PAD}!B14", f"={PAD}!B12",
+     '=IF(B4>=C4,"PASS","FAIL")', "22.2"),
 ]
 for i, (name, actual, limit, formula, clause) in enumerate(CHECKS, start=4):
     k[f"A{i}"] = name
@@ -385,7 +417,7 @@ k.column_dimensions["A"].width = 36
 for col in "BCDE":
     k.column_dimensions[col].width = 14
 
-for rng in ["D4:D28"]:
+for rng in ["D4:D36"]:
     k.conditional_formatting.add(rng, FormulaRule(formula=['$D4="FAIL"'], fill=BAD))
     k.conditional_formatting.add(rng, FormulaRule(formula=['$D4="WARN"'], fill=WARN))
     k.conditional_formatting.add(rng, FormulaRule(formula=['$D4="PASS"'], fill=GOOD))
@@ -394,6 +426,242 @@ k.conditional_formatting.add("B2", FormulaRule(formula=['$B$2="PASS"'], fill=GOO
 
 for sheet in wb.worksheets:
     sheet.freeze_panes = "A2"
+
+# =============== CS sheet set (mirrors src/staircase/sheets.py) ===============
+# Presentation layer over Calc / Landing / Beam so the workbook carries the
+# same CS-01..CS-18 set as the PDF. Amber = input, blue = live formula.
+
+def _verdict(rng):
+    if rng is None:
+        return "INFO"
+    return (f'=IF(COUNTIF(Checks!{rng},"FAIL")>0,"FAIL",'
+            f'IF(COUNTIF(Checks!{rng},"WARN")>0,"WARN","PASS"))')
+
+CS = [
+    ("CS-01", "Basis and materials", "General", "5, 6, Table 18", None,
+     "Fix the code basis, materials and factors before any arithmetic.",
+     [("Code", "IS 456:2000, limit state of collapse", "-", "5"),
+      ("Concrete grade fck", f"={I('fck')}", "N/mm2", "6.1"),
+      ("Steel grade fy", f"={I('fy')}", "N/mm2", "5.6, Table 22"),
+      ("Partial safety factor", "1.5", "-", "Table 18"),
+      ("Concrete unit weight", "25", "kN/m3", "IS 875-1"),
+      ("Live load", f"={I('ll')}", "kN/m2", "IS 875-2 T1"),
+      ("Minimum tension steel", "0.12", "%", "26.5.2.1"),
+      ("Nominal cover", f"={I('cover')}", "mm", "26.4.1"),
+      ("Analysis", "segmented, Calc rows 44-51", "-", "33.1"),
+      ("Support condition", f"={I('support')}", "-", "22.2")]),
+    ("CS-02", "Geometry", "Flight", "33.1, 33.2, 33.3", "4:6",
+     "Riser and tread from the floor height, then the comfort rule.",
+     [("Floor to floor", f"={I('h')}", "mm", "input"),
+      ("Target riser", f"={I('riserT')}", "mm", "33.1"),
+      ("Risers (evened)", "=Calc!B4", "no.", "-"),
+      ("Risers per flight", "=Calc!B6", "no.", "dog-legged"),
+      ("Going", "=Calc!B8", "mm", "-"),
+      ("Comfort rule 2R+T", "=Calc!B10", "mm", "550-700"),
+      ("Tread", f"={I('tread')}", "mm", "250-300")]),
+    ("CS-03", "Span", "Flight", "22.2", None,
+     "Effective span is c/c of supports, not clear span.",
+     [("Going (clear)", "=Calc!B8", "mm", "CS-02"),
+      ("Landing width", f"={I('land')}", "mm", "input"),
+      ("Bearing allowance", "115 each end", "mm", "22.2(a)"),
+      ("Effective span", "=Calc!B9", "mm", "22.2"),
+      ("Span for analysis", "=Calc!B49", "m", "-")]),
+    ("CS-04", "Waist", "Flight", "23.2.1", "7",
+     "Waist governs stiffness; trial between span/25 and span/20.",
+     [("Span", "=Calc!B9", "mm", "CS-03"),
+      ("Minimum trial L/25", "=Calc!B12", "mm", "-"),
+      ("Upper trial L/20", "=Calc!B11", "mm", "-"),
+      ("Waist adopted", f"={I('waist')}", "mm", "input"),
+      ("Check", '=IF(B9>=B7,"OK","SHORT")', "-", "-")]),
+    ("CS-05", "Loads", "Flight", "22.1, Table 18", None,
+     "Characteristic loads per m2 of plan, then factored.",
+     [("Slope factor sec(theta)", "=Calc!B13", "-", "22.1"),
+      ("Waist slab", "=Calc!B14", "kN/m2", "22.1"),
+      ("Steps", "=Calc!B15", "kN/m2", "22.1"),
+      ("Finishes", "=Calc!B16", "kN/m2", "-"),
+      ("Dead load", "=Calc!B17", "kN/m2", "-"),
+      ("Live load", "=Calc!B18", "kN/m2", "IS 875-2"),
+      ("Factored load Wu", "=Calc!B19", "kN/m2", "Table 18")]),
+    ("CS-06", "Moment", "Flight", "22.5.1, Annex G", "8",
+     "Governing sagging moment, segmented and equivalent-UDL side by side.",
+     [("Flight w1", "=Calc!B47", "kN/m2", "-"),
+      ("Landing w2", "=Calc!B48", "kN/m2", "-"),
+      ("Span L", "=Calc!B49", "m", "CS-03"),
+      ("Reaction R1", "=Calc!B50", "kN/m", "-"),
+      ("Mu segmented", "=Calc!B51", "kNm/m", "-"),
+      ("Mu equivalent UDL", "=Calc!B20", "kNm/m", "22.5.1"),
+      ("Design moment", "=MAX(Calc!B51,Calc!B20)", "kNm/m", "-")]),
+    ("CS-07", "Main steel", "Flight", "26.5.2.1, Annex G", "9:10",
+     "Singly reinforced section; steel from Annex G, spacing from 26.3.3.",
+     [("Effective depth d", "=Calc!B21", "mm", "26.4.1"),
+      ("Mu / (fck b d^2)", "=Calc!B22", "-", "Annex G"),
+      ("Limiting ratio", "=Calc!B23", "-", "Annex G"),
+      ("Ast required", "=Calc!B24", "mm2/m", "Annex G"),
+      ("Ast minimum 0.12%", "=Calc!B25", "mm2/m", "26.5.2.1"),
+      ("Ast design", "=Calc!B26", "mm2/m", "-"),
+      ("Ast provided", "=Calc!B27", "mm2/m", "-"),
+      ("Spacing limit", "=Calc!B28", "mm", "26.3.3")]),
+    ("CS-08", "Distribution", "Flight", "26.5.2.1, 26.3.3", "11:12",
+     "Shrinkage and temperature steel across the flight.",
+     [("Required", "=Calc!B29", "mm2/m", "26.5.2.1"),
+      ("Provided", "=Calc!B30", "mm2/m", "-"),
+      ("Spacing limit", "=Calc!B31", "mm", "26.3.3")]),
+    ("CS-09", "Shear", "Flight", "40.1, 40.2, Table 19", "13",
+     "Shear stress against concrete capacity, enhanced for shallow depth.",
+     [("Shear force Vu", "=Calc!B32", "kN/m", "22.6.1"),
+      ("tau_v", "=Calc!B33", "N/mm2", "40.1"),
+      ("Steel percentage", "=Calc!B34", "%", "-"),
+      ("Depth factor k", "=Calc!B35", "-", "40.2.1.1"),
+      ("tau_c, Table 19", "=Calc!B36", "N/mm2", "Table 19"),
+      ("k.tau_c", "=Calc!B37", "N/mm2", "40.2"),
+      ("Check", '=IF(B7<=B11,"OK","EXCEEDED")', "-", "-")]),
+    ("CS-10", "Deflection", "Flight", "23.2.1, Fig. 4", "14",
+     "Span/depth ratio against the basic value times the modification factor.",
+     [("Actual L/d", "=Calc!B38", "-", "23.2.1"),
+      ("Basic ratio", "=Calc!B39", "-", "23.2.1"),
+      ("Kt available", "=Calc!B40", "-", "Fig. 4"),
+      ("Allowable L/d", "=Calc!B41", "-", "-"),
+      ("Kt required", "=Calc!B42", "-", "-"),
+      ("Check", '=IF(B6<=B9,"OK","EXCEEDED")', "-", "-")]),
+    ("CS-11", "Anchorage", "Flight", "26.2.1, 26.2.3.3", "27",
+     "Anchorage of the main bars beyond the face of support.",
+     [("Development length Ld", "=Beam!B40", "mm", "26.2.1"),
+      ("Ld/3 required", "=Beam!B42", "mm", "26.2.3.3"),
+      ("Available bearing", f"={I('wallt')}", "mm", "input"),
+      ("Anchorage provided", "=Beam!B41", "mm", "-")]),
+    ("CS-12", "Landing slab", "Landing", "33.1, 22.5.1", "15:20",
+     "Landing designed as a slab spanning between its supports.",
+     [("Span", "=Landing!B3", "mm", "input"),
+      ("Thickness", "=Landing!B4", "mm", "adopted"),
+      ("Moment", "=Landing!B15", "kNm/m", "22.5.1"),
+      ("Ast design", "=Landing!B23", "mm2/m", "Annex G"),
+      ("Distribution", "=Landing!B26", "mm2/m", "26.5.2.1"),
+      ("tau_v", "=Landing!B28", "N/mm2", "40.1")]),
+    ("CS-13", "Beam flexure", "Beam", "22.5.1, Annex G", "22:23",
+     "Sagging and hogging steel for the beam carrying the landing.",
+     [("Section b x D", '=Beam!B4&" x "&Beam!B5', "mm", "input"),
+      ("Span", "=Beam!B3", "mm", "22.2"),
+      ("Load wu", "=Beam!B13", "kN/m", "CS-05"),
+      ("Flexural moment", "=Beam!B15", "kNm", "22.5.1"),
+      ("Torsional moment Mt", "=Beam!B20", "kNm", "41.3.2"),
+      ("Total design moment", "=Beam!B21", "kNm", "-"),
+      ("Bars adopted", "=Beam!B28", "no.", "-")]),
+    ("CS-14", "Torsion", "Beam", "41.3.1, 41.3.2", "28",
+     "Torsion from the flight reaction, converted to an equivalent moment.",
+     [("Torsional moment Tu", "=Beam!B18", "kNm", "41.3"),
+      ("Mt for steel", "=Beam!B20", "kNm", "41.3.2"),
+      ("Equivalent shear Ve", "=Beam!B31", "N", "41.3.1"),
+      ("tau_ve", "=Beam!B32", "N/mm2", "41.3.1"),
+      ("tau_c,max", "=Beam!B33", "N/mm2", "Table 20")]),
+    ("CS-15", "Beam shear", "Beam", "26.5.1.6, 40.4", "24:26",
+     "Stirrups for the equivalent shear, minimum steel satisfied.",
+     [("Equivalent shear Ve", "=Beam!B31", "N", "41.3.1"),
+      ("Asv provided", "=Beam!B35", "mm2", "-"),
+      ("sv by shear", "=Beam!B37", "mm", "26.5.1.6"),
+      ("sv adopted", "=Beam!B39", "mm", "26.5.1.5"),
+      ("Bearing stress", "=Beam!B43", "N/mm2", "34.4"),
+      ("Anchorage", "=Beam!B41", "mm", "26.2.3.3")]),
+    ("CS-16", "Masonry", "Support", "34.4, IS 1905", "21",
+     "Bearing under the landing end, padstone where masonry is overstressed.",
+     [("Wall thickness", f"={I('wallt')}", "mm", "input"),
+      ("Bearing stress", "=Landing!B32", "N/mm2", "34.4"),
+      ("Permissible 0.45 fck", "=Landing!B33", "N/mm2", "34.4"),
+      ("Padstone", "see Python engine padstone sheet", "-", "-")]),
+    ("CS-17", "Column", "Column", "25.3, 25.4, 26.5.3, 39.3, 39.6", "29:34",
+     "Column at the landing corner: e_min, axial capacity, steel, ties, biaxial.",
+     [("Section b x D", f"={I('colw')}&\" x \"&{I('cold')}", "mm", "input"),
+      ("Concrete area Ac", f"={I('colw')}*{I('cold')}", "mm2", "-"),
+      ("Cover to bar centre d'", f"=40+{I('colbar')}/2", "mm", "26.4.1"),
+      ("Minimum eccentricity", f"=MIN(20,{I('colh')}/500+{I('cold')}/30)", "mm", "25.4"),
+      ("Design moment Mux", f"=MAX({I('colmux')},{I('colpu')}*B9/1000)", "kNm", "25.4"),
+      ("Design moment Muy", f"=MAX({I('colmuy')},{I('colpu')}*B9/1000)", "kNm", "-"),
+      ("Concrete capacity", f"=0.4*{I('fck')}*B7/1000", "kN", "39.3"),
+      ("Asc required", f"=MAX(0.008*B7,({I('colpu')}-B12)/(0.67*{I('fy')})*1000)",
+       "mm2", "39.3"),
+      ("Bars", f"=MAX(4,ROUNDUP(B13/(PI()*{I('colbar')}^2/4),0))", "no.", "-"),
+      ("Asc provided", f"=B14*PI()*{I('colbar')}^2/4", "mm2", "-"),
+      ("Steel percentage", "=100*B15/B7", "%", "26.5.3.1"),
+      ("Mu capacity (engine)", 0, "kNm", "39.6"),
+      ("Slenderness le/D", f"={I('colh')}/{I('cold')}", "-", "25.3"),
+      ("Tie dia required", f"=MAX(5,ROUNDUP({I('colbar')}/4,0))", "mm", "26.5.3.2"),
+      ("Tie spacing limit", f"=MIN({I('cold')},16*{I('colbar')},300)", "mm", "26.5.3.2"),
+      ("Biaxial ratio", f'=IF({I("colcorner")}="YES",B10/B17+B11/B17,"n/a")',
+       "-", "39.6")]),
+    ("CS-18", "Padstone", "Support", "34.4, 22.2", "35:36",
+     "Concrete padstone under the landing end, spread at 2:1.",
+     [("Landing reaction R1", "=Calc!B50", "kN/m", "CS-06"),
+      ("Flight width", f"={I('bflight')}", "mm", "input"),
+      ("Wall thickness", f"={I('wallt')}", "mm", "input"),
+      ("Bearing limit 0.45 fck", f"=0.45*{I('fck')}", "N/mm2", "34.4"),
+      ("Length required", "=ROUNDUP(B6*1000/(B9*B7)/25,0)*25", "mm", "-"),
+      ("Length adopted", f"=MAX(B10,{I('wallt')}+150)", "mm", "-"),
+      ("Projection each side", "=(B11-B8)/2", "mm", "-"),
+      ("Thickness for 2:1", "=B12", "mm", "-"),
+      ("Thickness adopted", "=ROUNDUP(MAX(B13,75)/25,0)*25", "mm", "-"),
+      ("Stress under padstone", "=B6*1000/(B11*B7)", "N/mm2", "34.4"),
+      ("Check", '=IF(B15<=B9,"OK","EXCEEDED")', "-", "-")]),
+    ("CS-19", "Register", "Summary", "-", "4:36",
+     "Every check with actual, limit and verdict.",
+     [(f"=Checks!A{r}", f'=Checks!B{r}&" / "&Checks!C{r}', "-", f"=Checks!E{r}")
+      for r in range(4, 37)]),
+]
+
+idx = wb.create_sheet("Sheet_Index")
+idx["A1"] = "Computation sheet set - CS-01 to CS-19"
+idx["A1"].font = Font(bold=True, size=12)
+idx["A2"] = ("Mirrors src/staircase/sheets.py and the PDF page order. "
+             "Amber = input, blue = live formula. Screening aid only.")
+idx["A2"].font = Font(italic=True, size=9)
+for j, h in enumerate(["Sheet", "Title", "Element", "Verdict"], start=1):
+    cell = idx.cell(row=4, column=j, value=h)
+    cell.fill, cell.font = HDR, HDRF
+
+for n, (code, title, element, clause, vrng, purpose, rows) in enumerate(CS, start=5):
+    name = f"{code} {title}"
+    s = wb.create_sheet(name)
+    s["A1"] = f"{code}  {title.upper()}"
+    s["A1"].font = Font(bold=True, size=12)
+    s["A2"] = f"IS 456:2000 - element {element} - clause {clause} - screening aid"
+    s["A2"].font = Font(italic=True, size=9)
+    s["A3"] = purpose
+    s["A3"].font = Font(italic=True, size=9)
+    s["E1"] = "VERDICT"
+    s["F1"] = _verdict(vrng)
+    s["F1"].font = Font(bold=True)
+    for j, h in enumerate(["ITEM", "VALUE / FORMULA", "UNIT", "REF"], start=1):
+        cell = s.cell(row=5, column=j, value=h)
+        cell.fill, cell.font = HDR, HDRF
+    for i, (item, formula, unit, ref) in enumerate(rows, start=6):
+        s.cell(row=i, column=1, value=item)
+        cell = s.cell(row=i, column=2, value=formula)
+        cell.fill = CALC
+        s.cell(row=i, column=3, value=unit)
+        s.cell(row=i, column=4, value=ref)
+    s.column_dimensions["A"].width = 30
+    s.column_dimensions["B"].width = 26
+    s.column_dimensions["C"].width = 9
+    s.column_dimensions["D"].width = 18
+    s.freeze_panes = "A6"
+    if code == "CS-17":
+        s["B17"].fill = IN          # Mu,cap comes back from the engine
+        s["B17"].value = 0
+    s.conditional_formatting.add("F1", FormulaRule(formula=['$F$1="FAIL"'], fill=BAD))
+    s.conditional_formatting.add("F1", FormulaRule(formula=['$F$1="WARN"'], fill=WARN))
+    s.conditional_formatting.add("F1", FormulaRule(formula=['$F$1="PASS"'], fill=GOOD))
+    idx.cell(row=n, column=1, value=code).hyperlink = f"#'{name}'!A1"
+    idx.cell(row=n, column=1).font = Font(bold=True, color="1F4ED8")
+    idx.cell(row=n, column=2, value=title)
+    idx.cell(row=n, column=3, value=element)
+    idx.cell(row=n, column=4, value=_verdict(vrng))
+
+idx.column_dimensions["A"].width = 10
+idx.column_dimensions["B"].width = 26
+idx.column_dimensions["C"].width = 12
+idx.column_dimensions["D"].width = 10
+idx.conditional_formatting.add("D5:D23", FormulaRule(formula=['$D5="FAIL"'], fill=BAD))
+idx.conditional_formatting.add("D5:D23", FormulaRule(formula=['$D5="WARN"'], fill=WARN))
+idx.conditional_formatting.add("D5:D23", FormulaRule(formula=['$D5="PASS"'], fill=GOOD))
+wb.move_sheet(idx, offset=-wb.sheetnames.index("Sheet_Index"))
 
 out = pathlib.Path(__file__).parent / "Stair_Design_IS456.xlsx"
 wb.save(out)

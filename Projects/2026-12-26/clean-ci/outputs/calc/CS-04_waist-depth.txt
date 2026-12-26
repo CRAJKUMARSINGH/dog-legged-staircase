@@ -1,0 +1,13 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-04  WAIST DEPTH  [Flight]  ref 23.2.1  WARN
+----------------------------------------------------------------------------------------------------
+PURPOSE: Waist governs stiffness; trial between span/25 and span/20.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Span                        L                                           3900 mm      CS-03
+Minimum trial               L / 25                                       156 mm      -
+Upper trial                 L / 20                                       195 mm      -
+Waist adopted               t                                            180 mm      input/adopted
+Depth check                 t >= L/25                             180 >= 156 -       -

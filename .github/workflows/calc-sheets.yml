@@ -1,0 +1,95 @@
+name: calc sheets
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  sheets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install -e ".[dev,drawings]"
+
+      - name: unit tests
+        run: pytest -q
+
+      - name: every computation sheet is emitted
+        run: python tools/check_sheets.py --pdf --outdir "$RUNNER_TEMP/calc"
+
+      - name: sheet templates unchanged
+        run: python tools/check_sheets.py --hashes tests/sheet_hashes.json
+
+      - name: hash manifest is not hand-edited
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib, sys
+          h = pathlib.Path("tests/sheet_hashes.json")
+          m = json.loads(h.with_suffix(".meta.json").read_text())
+          got = hashlib.sha256(h.read_bytes()).hexdigest()
+          sys.exit(f"hash file edited by hand (v{m['version']})" if got != m["sha256"] else 0)
+          PY
+
+      - name: workbook carries the same sheet set
+        run: |
+          python excel/build_workbook.py
+          python - <<'PY'
+          import openpyxl
+          wb = openpyxl.load_workbook("excel/Stair_Design_IS456.xlsx")
+          codes = [n.split()[0] for n in wb.sheetnames if n.startswith("CS-")]
+          want = [f"CS-{i:02d}" for i in range(1, 19)]
+          assert codes == want, codes
+          assert wb.sheetnames[0] == "Sheet_Index"
+          for c in codes:
+              ws = wb[[n for n in wb.sheetnames if n.startswith(c)][0]]
+              assert ws["F1"].value, c
+          print(f"{len(codes)} CS sheets, index first, all verdicts wired")
+          PY
+
+      - name: benchmark case, expect a clean exit
+        id: bench
+        run: |
+          set +e
+          python tools/run_case.py --date 2026-12-26 --case ci-bench \
+            --inputs Projects/2026-12-26/stair-01/inputs/design.json --drawings
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          test "$rc" = 0
+
+      - name: thin wall case, expect a padstone defect
+        id: thin
+        run: |
+          mkdir -p Projects/2026-12-26/ci-thin/inputs
+          cat > Projects/2026-12-26/ci-thin/inputs/design.json <<'JSON'
+          {"waist": 180, "method": "segmented", "ll": 5.0,
+           "landing_support": "wall", "wall_thickness": 100,
+           "masonry_unit": 5.0, "mortar": "M1"}
+          JSON
+          set +e
+          python tools/run_case.py --date 2026-12-26 --case ci-thin \
+            --inputs Projects/2026-12-26/ci-thin/inputs/design.json --drawings
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          test "$rc" = 2
+
+      - name: the defect flag is not spurious
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys
+          p = pathlib.Path("Projects/2026-12-26/ci-thin/outputs/result.json")
+          d = json.loads(p.read_text())["padstone"]["defect"]
+          sys.exit(0 if d else "exit 2 without a recorded defect")
+          PY
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.bench.outputs.rc == '0' && steps.thin.outputs.rc == '2'
+        with:
+          name: calc-sheets
+          path: |
+            ${{ runner.temp }}/calc
+            Projects/2026-12-26/ci-bench/outputs
+            Projects/2026-12-26/ci-thin/outputs

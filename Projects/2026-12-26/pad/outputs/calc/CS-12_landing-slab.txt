@@ -1,0 +1,14 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-12  LANDING SLAB  [Landing]  ref 33.1, 22.5.1  PASS
+----------------------------------------------------------------------------------------------------
+PURPOSE: Landing designed as a slab spanning between the landing supports.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Thickness                   t                                            180 mm      adopted
+Span                        L                                           1200 mm      input
+Moment                      wu L^2 / 8                                  2.83 kNm/m   22.5.1
+Main steel                  Annex G                             T10 @ 300 c/c -       -
+Distribution                0.12%                               T8 @ 225 c/c -       26.5.2.1
+Shear stress                tau_v                                      0.061 N/mm2   40.1

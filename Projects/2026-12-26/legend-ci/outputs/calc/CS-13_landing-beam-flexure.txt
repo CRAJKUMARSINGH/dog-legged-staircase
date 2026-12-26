@@ -1,0 +1,9 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-13  LANDING BEAM — FLEXURE  [Beam]  ref 22.5.1, Annex G  N/A
+----------------------------------------------------------------------------------------------------
+PURPOSE: Sagging and hogging steel for the beam carrying the landing.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Status                      landing on wall, no beam            NOT APPLICABLE -       -

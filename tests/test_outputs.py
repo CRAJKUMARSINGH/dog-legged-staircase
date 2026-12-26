@@ -43,4 +43,14 @@ def test_workbook_builds(tmp_path, monkeypatch):
         cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
     wb = openpyxl.load_workbook("excel/Stair_Design_IS456.xlsx")
-    assert wb.sheetnames == ["Inputs", "Tables", "Calc", "Landing", "Beam", "Checks"]
+    names = wb.sheetnames
+    assert names[0] == "Sheet_Index"
+    assert {"Inputs", "Tables", "Calc", "Landing", "Beam", "Checks"} <= set(names)
+    codes = [n.split()[0] for n in names if n.startswith("CS-")]
+    assert codes == [f"CS-{i:02d}" for i in range(1, 20)]
+    by_code = {n.split()[0]: wb[n] for n in names if n.startswith("CS-")}
+    for code, ws in by_code.items():
+        assert ws["F1"].value, code          # verdict formula present
+        assert ws.max_row > 6, code          # rows were written
+    register = by_code["CS-19"]
+    assert register.max_row == 5 + 33        # header rows 1-5 + 33 check rows

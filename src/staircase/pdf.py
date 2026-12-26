@@ -1,4 +1,4 @@
-"""A3 PDF: calculation sheets, then the drawings.
+"""A3 PDF: cover, computation sheets, check register, then the drawings.
 
 Requires the `drawings` extra: pip install -e ".[drawings]".
 """
@@ -13,60 +13,21 @@ from reportlab.lib.pagesizes import A3, landscape
 from reportlab.lib.units import mm
 from reportlab.pdfgen import canvas
 
+from . import sheets as sheet_mod
+
 PAGE = landscape(A3)
 
 
-def _text_pages(res: dict, path: Path, sheet_text: str | None = None):
+def _text_pages(res: dict, path: Path, compare: dict | None = None):
     c = canvas.Canvas(str(path), pagesize=PAGE)
     W, H = PAGE
-
-    def head(t):
-        c.setFont("Helvetica-Bold", 16)
-        c.drawString(15 * mm, H - 18 * mm, t)
-        c.setFont("Helvetica", 8)
-        c.drawString(15 * mm, H - 24 * mm,
-                     "IS 456:2000 · screening aid · verify against the code")
-
-    def footer_page():
+    sheet_mod.draw_cover(c, res, W, H, mm,
+                         sheet_mod.padstone_defect(compare or res))
+    for s in sheet_mod.build(res, compare):
         c.showPage()
-
-    head("RCC STAIR - DESIGN REPORT")
-    y = H - 34 * mm
-    c.setFont("Helvetica", 9)
-    for k, v in res.get("input", {}).items():
-        c.drawString(15 * mm, y, f"{k}: {v}")
-        y -= 5 * mm
-        if y < 20 * mm:
-            footer_page()
-            y = H - 20 * mm
-
-    if sheet_text:
-        footer_page()
-        head("COMPUTATION SHEET")
-        y = H - 34 * mm
-        c.setFont("Courier", 7.5)
-        for line in sheet_text.splitlines():
-            c.drawString(12 * mm, y, line[:118])
-            y -= 4 * mm
-            if y < 15 * mm:
-                footer_page()
-                head("COMPUTATION SHEET (cont.)")
-                y = H - 34 * mm
-
-    footer_page()
-    head("CHECKS")
-    y = H - 34 * mm
-    checks = res.get("checks", [])
-    for chk in checks:
-        c.setFont("Helvetica", 9)
-        c.drawString(15 * mm, y, f"{chk['status']:<5} {chk['name']}")
-        c.drawRightString(W - 15 * mm, y,
-                          f"{chk['actual']} / {chk['limit']}  {chk['clause']}")
-        y -= 5.2 * mm
-        if y < 20 * mm:
-            footer_page()
-            head("CHECKS (cont.)")
-            y = H - 34 * mm
+        sheet_mod.draw_sheet(c, s, W, H, mm)
+    c.showPage()
+    sheet_mod.draw_register(c, compare or res, W, H, mm)
     c.save()
 
 
@@ -77,10 +38,10 @@ def _render_dxf(dxf: Path, out: Path):
 
 
 def build(res: dict, dxfs: dict[str, Path], out: Path, tmp: Path,
-          sheet_text: str | None = None) -> Path:
+          compare: dict | None = None) -> Path:
     tmp.mkdir(parents=True, exist_ok=True)
     text_pdf = tmp / "calc.pdf"
-    _text_pages(res, text_pdf, sheet_text)
+    _text_pages(res, text_pdf, compare)
     pages = [text_pdf]
     for dxf in dxfs.values():
         p = tmp / (dxf.stem + ".pdf")

@@ -1,0 +1,9 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-18  PADSTONE  [Support]  ref 34.4, 22.2  N/A
+----------------------------------------------------------------------------------------------------
+PURPOSE: Concrete padstone under the landing end where masonry bearing is short, spread at 2:1.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Status                      masonry bearing adequate, padstone nNOT APPLICABLE -       -

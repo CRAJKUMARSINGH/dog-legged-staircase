@@ -1,0 +1,14 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-11  DEVELOPMENT LENGTH  [Flight]  ref 26.2.1, 26.2.3.3  WARN
+----------------------------------------------------------------------------------------------------
+PURPOSE: Anchorage of the main bars beyond the face of support.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Bond stress                 tau_bd, plain x 1.6                            - N/mm2   26.2.1.1
+Development length          Ld = phi x 0.87 fy / (4 tau_bd)              680 mm      26.2.1
+Anchorage required          Ld / 3                                       227 mm      26.2.3.3
+Available                   wall thickness / bearing                     230 mm      input
+
+NOTE: Add a 90 degree bend where the available bearing is short.

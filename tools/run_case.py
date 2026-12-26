@@ -42,6 +42,10 @@ def main() -> int:
                     help="also emit DXF sheets + PDF into outputs/")
     ap.add_argument("--dwg", action="store_true",
                     help="try DXF->DWG via ODA File Converter")
+    ap.add_argument("--no-calc", action="store_true",
+                    help="skip the computation sheets")
+    ap.add_argument("--strict", action="store_true",
+                    help="treat a padstone defect as a hard failure (exit 1)")
     args = ap.parse_args()
 
     case_dir = ROOT / "Projects" / args.date / args.case
@@ -76,43 +80,79 @@ def main() -> int:
         with contextlib.redirect_stdout(buf):
             print_compare(r)
         rc = 0 if r["recommendation"]["option"] != "none" else 1
-        (out_dir / "result.json").write_text(
-            json.dumps(r, indent=2, default=str))
     else:
         r = design(inp)
         with contextlib.redirect_stdout(buf):
             print_design(r)
         rc = 0 if r["ok"] else 1
-        (out_dir / "result.json").write_text(to_json(r))
+
+    from staircase.sheets import padstone_defect, padstone_state
+    note = padstone_defect(r)
+    if note:
+        print(f"padstone: {note}")
+        rc = 1 if args.strict else 2
+
+    r["padstone"] = padstone_state(r)
+    (out_dir / "result.json").write_text(to_json(r))
 
     sheet = out_dir / "computation_sheet.md"
     sheet.write_text(render_calcsheet(r))
     print(f"sheet  : {sheet}")
 
+    # ---- computation sheets (default on) ----
+    dres = r
+    if args.compare:
+        # sheets and drawings need a design() dict; use the recommended support
+        from dataclasses import replace
+        rec = r["recommendation"]["option"]
+        support = "wall" if rec == "A" else "beam"
+        dres = design(replace(inp, method="segmented",
+                              landing_support=support))
+        for k in ("option_b", "option_c", "option_d"):
+            if r[k]["ends"]:
+                dres["ends"] = [{"kind": e["kind"], "data": e["data"]}
+                                for e in r[k]["ends"]]
+                break
+
     report = out_dir / "report.txt"
     report.write_text(buf.getvalue())
     print(f"report : {report}")
+
+    if not args.no_calc:
+        from staircase import sheets as sheet_mod
+        calc_dir = out_dir / "calc"
+        cmp = r if args.compare else None
+        written = sheet_mod.write(dres, calc_dir, compare=cmp)
+        report.write_text(report.read_text() + "\n\n"
+                          + sheet_mod.render_text(sheet_mod.build(dres, cmp)))
+        print(f"calc   : {calc_dir} ({len(written)} sheets)")
+
+    if note:
+        block = [f"\n{'=' * 64}", f"PADSTONE DEFECT: {note}"]
+        for opt, rows in r["padstone"]["options"].items():
+            for row in rows:
+                state = (f"{row['length']:.0f} x {row['thickness']:.0f} mm"
+                         if row.get("length") else "NOT SIZED")
+                block.append(f"  option {opt}: {state}")
+        block.append("=" * 64)
+        report.write_text(report.read_text() + "\n".join(block) + "\n")
+    report.write_text(report.read_text() + "\n".join([
+        "",
+        "EXIT CODES",
+        "  0  pass / an option is recommended",
+        "  1  fail / no option clears, or a defect under --strict",
+        "  2  padstone defect: required but unsized, or its check failed",
+        "     under a PASS. Use --strict to collapse 2 into 1.",
+        "",
+    ]))
     print(f"result : {out_dir / 'result.json'}")
-    print(f"exit   : {rc}  (0 = pass/recommended, 1 = fail/none)")
+    print(f"exit   : {rc}  (0 = pass/recommended, 1 = fail/none, 2 = padstone defect)")
 
     # ---- drawings ----
     if args.drawings:
         from staircase.draw import build as build_drawings, to_dwg
         from staircase.pdf import build as build_pdf
         sheets_dir = out_dir / "sheets"
-        dres = r
-        if args.compare:
-            # drawings need a design() dict; use the recommended support
-            from dataclasses import replace
-            rec = r["recommendation"]["option"]
-            support = "wall" if rec == "A" else "beam"
-            dres = design(replace(inp, method="segmented",
-                                  landing_support=support))
-            for k in ("option_b", "option_c", "option_d"):
-                if r[k]["ends"]:
-                    dres["ends"] = [{"kind": e["kind"], "data": e["data"]}
-                                    for e in r[k]["ends"]]
-                    break
         sheets = build_drawings(dres, sheets_dir)
         for name, p in sheets.items():
             print(f"{name}: {p}")
@@ -121,9 +161,8 @@ def main() -> int:
                 if not to_dwg(dxf):
                     print("DWG: ODA File Converter not found, DXF only")
                     break
-        sheet_text = (out_dir / "computation_sheet.md").read_text()
-        pdf = build_pdf(r, sheets, out_dir / "report.pdf", sheets_dir / "tmp",
-                        sheet_text=sheet_text)
+        pdf = build_pdf(dres, sheets, out_dir / "report.pdf", sheets_dir / "tmp",
+                        compare=r if args.compare else None)
         print(f"pdf    : {pdf}")
 
     return rc

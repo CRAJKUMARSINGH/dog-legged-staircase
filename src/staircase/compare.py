@@ -49,6 +49,21 @@ def _beam_materials(bm: dict, cover: float) -> dict:
             "steel_kg": round(main_kg + stir_kg, 1)}
 
 
+def _padstone_of(r: dict) -> dict | None:
+    """Padstone from the wall end or the masonry result, if one was raised."""
+    for e in (r.get("ends") or []):
+        data = e.get("data") if isinstance(e, dict) else getattr(e, "data", None)
+        pad = (data or {}).get("padstone")
+        if pad:
+            return pad
+    return (r.get("masonry") or {}).get("padstone")
+
+
+def _padstone_fails(checks) -> list[str]:
+    return [c.name for c in checks
+            if "padstone" in c.name.lower() and c.status == "FAIL"]
+
+
 def _option_a(inp: Input) -> dict:
     r = design(replace(inp, method="segmented", landing_support="wall",
                        monolithic=False))
@@ -62,9 +77,14 @@ def _option_a(inp: Input) -> dict:
         checks += [Check(f"A/{c.name}", c.actual, c.limit, c.status, c.clause)
                    for c in m_checks]
     fails = [c.name for c in checks if c.status == "FAIL"]
+    pad = _padstone_of(r)
+    for name in _padstone_fails(checks):
+        fails.append(f"padstone: {name}")
+    if pad and pad.get("required") and not pad.get("length"):
+        fails.append("padstone: required but not sized")
     return {"verdict": "PASS" if not fails else "FAIL", "fails": fails,
             "landing": r["landing"], "wall_bearing": r.get("wall_bearing"),
-            "masonry": r.get("masonry"), "beam": None,
+            "masonry": r.get("masonry"), "padstone": pad, "beam": None,
             "ends": [], "materials": {"concrete_m3": 0.0, "steel_kg": 0.0},
             "checks": checks}
 
@@ -98,9 +118,15 @@ def _option_beam(inp: Input, key: str) -> dict:
         checks += [Check(f"{prefix}/{e.kind}:{c.name}", c.actual, c.limit,
                          c.status, c.clause) for c in e.checks]
     fails = [c.name for c in checks if c.status == "FAIL"]
+    pad = _padstone_of(r)
+    for name in _padstone_fails(checks):
+        fails.append(f"padstone: {name}")
+    if pad and pad.get("required") and not pad.get("length"):
+        fails.append("padstone: required but not sized")
     return {"verdict": "PASS" if not fails else "FAIL", "fails": fails,
             "landing": r["landing"], "wall_bearing": None,
-            "beam": bm, "ends": ends, "mu_unbalanced": round(mu_unbal, 2),
+            "beam": bm, "ends": ends, "padstone": pad,
+            "mu_unbalanced": round(mu_unbal, 2),
             "materials": _beam_materials(bm, inp.cover),
             "checks": checks}
 

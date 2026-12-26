@@ -1,0 +1,20 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-18  PADSTONE  [Support]  ref 34.4, 22.2  PASS
+----------------------------------------------------------------------------------------------------
+PURPOSE: Concrete padstone under the landing end where masonry bearing is short, spread at 2:1.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Landing reaction            R1                                         37.08 kN/m    CS-06
+Wall thickness              t_w                                          100 mm      input
+Bearing limit               0.45 fck                                    9.00 N/mm2   34.4
+Length required             R1 / (limit x width)                           3 mm      -
+Length adopted              rounded up to 25                            1450 mm      -
+Projection each side        (L - t_w) / 2                                675 mm      -
+Thickness for 2:1 spread    >= projection                                675 mm      -
+Thickness adopted           rounded up to 25                             125 mm      -
+Bearing stress under padstonR1 / (L x width)                           0.021 N/mm2   34.4
+Comparison                  stress vs limit                     0.021 <= 9.00 -       -
+
+NOTE: Padstone spreads at 2:1; masonry beneath is checked on CS-16.

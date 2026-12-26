@@ -1,0 +1,29 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-18  CHECK REGISTER  [Summary]  ref -  PASS
+----------------------------------------------------------------------------------------------------
+PURPOSE: Every check raised by the run, with actual, limit and verdict.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+2R+T within 550-700 mm                                                610.00         550-700
+Riser within 150-190 mm                                               165.00         150-190
+Tread within 250-300 mm                                               280.00         250-300
+Waist >= span/25                                                      200.00         160.8
+Flight singly reinforced                                                0.04         0.1336
+Flight Ast provided >= requi                                          503.00         467.0
+Flight main spacing <= min(3                                          225.00         300 26.3.3
+Flight distribution >= 0.12%                                          251.00         240.0 26.5.2.1
+Flight dist spacing <= min(5                                          200.00         450 26.3.3
+Flight tau_v <= k.tau_c                                                 0.22         0.456 40.2
+Flight L/d <= basic.Kt                                                 23.10         36.4 23.2.1
+Landing thickness >= span/25                                          200.00         60.0
+Landing singly reinforced                                               0.01         0.1336
+Landing Ast provided >= requ                                          262.00         240.0
+Landing main spacing <= min(                                          300.00         300 26.3.3
+Landing distribution >= 0.12                                          251.00         240.0 26.5.2.1
+Landing tau_v <= k.tau_c                                                0.06         0.348 40.2
+Wall bearing stress <= 0.45                                             0.16         11.25 34.4
+Wall thickness >= 200                                                 230.00         200
+Ld/3 <= wall thickness                                                194.00         230 26.2.3.3
+OVERALL                                                                 PASS         -

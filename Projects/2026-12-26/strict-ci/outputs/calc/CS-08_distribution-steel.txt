@@ -1,0 +1,12 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-08  DISTRIBUTION STEEL  [Flight]  ref 26.5.2.1, 26.3.3  PASS
+----------------------------------------------------------------------------------------------------
+PURPOSE: Shrinkage and temperature steel across the flight.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Requirement                 0.12% b t = 0.0012 x 1000 x 180              216 mm2/m   26.5.2.1
+Bar and spacing             adopted                             T8 @ 225 c/c -       26.3.3
+Steel provided              ab x 1000 / s                                223 mm2/m   -
+Spacing limit               min(5d, 450)                                 450 mm      26.3.3

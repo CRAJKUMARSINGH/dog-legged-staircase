@@ -62,6 +62,10 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--dwg", action="store_true",
                     help="also try DXF->DWG via ODA File Converter")
     ap.add_argument("--pdf", type=Path, help="write A3 PDF report here")
+    ap.add_argument("--calc", type=Path,
+                    help="write computation sheets CS-01..CS-19 to this folder")
+    ap.add_argument("--strict", action="store_true",
+                    help="treat a padstone defect as a hard failure (exit 1)")
     return ap
 
 
@@ -97,25 +101,22 @@ def main(argv=None) -> int:
         dres = r
         rc = 0 if r["ok"] else 1
 
+    from .sheets import padstone_defect, padstone_state
+    note = padstone_defect(r)
+    if note:
+        print(f"PADSTONE: {note}", file=sys.stderr)
+        rc = 1 if args.strict else 2
+
     if args.json:
-        if args.compare:
-            args.json.write_text(json.dumps(r, indent=2, default=str))
-        else:
-            args.json.write_text(to_json(r))
+        r["padstone"] = padstone_state(r)
+        args.json.write_text(to_json(r))
         print(f"wrote {args.json}")
 
-    if args.dxf or args.pdf:
-        try:
-            from .draw import build as build_drawings, to_dwg
-        except ImportError:
-            print("drawings extras not installed: pip install -e \".[drawings]\"",
-                  file=sys.stderr)
-            return 2
-        outdir = (args.dxf or args.pdf).parent / "sheets"
+    if args.calc or args.dxf or args.pdf:
         if args.compare:
-            # drawings need a full design() result; reuse the recommended
-            # arrangement's support condition and borrow end data for the
-            # column/padstone sheets
+            # sheets and drawings need a full design() result; reuse the
+            # recommended arrangement's support condition and borrow end data
+            # for the column/padstone sheets
             from dataclasses import replace
             rec = r["recommendation"]["option"]
             support = "wall" if rec == "A" else "beam"
@@ -126,24 +127,38 @@ def main(argv=None) -> int:
                     dres["ends"] = [{"kind": e["kind"], "data": e["data"]}
                                     for e in r[k]["ends"]]
                     break
-        sheets = build_drawings(dres, outdir)
-        for name, p in sheets.items():
-            print(f"{name}: {p}")
-        if args.dwg:
-            for dxf in list(sheets.values()):
-                if not to_dwg(dxf):
-                    print("DWG: ODA File Converter not found, DXF only")
-                    break
-        if args.pdf:
+
+        if args.calc:
+            from . import sheets as sheet_mod
+            written = sheet_mod.write(dres, args.calc,
+                                      compare=r if args.compare else None)
+            print(f"{len(written)} computation sheets -> {args.calc}")
+
+        if args.dxf or args.pdf:
             try:
-                from .pdf import build as build_pdf
+                from .draw import build as build_drawings, to_dwg
             except ImportError:
-                print("pdf extras not installed", file=sys.stderr)
+                print("drawings extras not installed: pip install -e \".[drawings]\"",
+                      file=sys.stderr)
                 return 2
-            from .calcsheet import render as render_calcsheet
-            out = build_pdf(r, sheets, args.pdf, outdir / "tmp",
-                            sheet_text=render_calcsheet(r))
-            print(f"wrote {out}")
+            outdir = (args.dxf or args.pdf).parent / "sheets"
+            sheets = build_drawings(dres, outdir)
+            for name, p in sheets.items():
+                print(f"{name}: {p}")
+            if args.dwg:
+                for dxf in list(sheets.values()):
+                    if not to_dwg(dxf):
+                        print("DWG: ODA File Converter not found, DXF only")
+                        break
+            if args.pdf:
+                try:
+                    from .pdf import build as build_pdf
+                except ImportError:
+                    print("pdf extras not installed", file=sys.stderr)
+                    return 2
+                out = build_pdf(dres, sheets, args.pdf, outdir / "tmp",
+                                compare=r if args.compare else None)
+                print(f"wrote {out}")
 
     return rc
 

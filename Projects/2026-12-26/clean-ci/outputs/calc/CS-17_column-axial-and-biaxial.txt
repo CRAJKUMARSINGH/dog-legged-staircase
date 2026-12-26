@@ -1,0 +1,9 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-17  COLUMN — AXIAL AND BIAXIAL  [Column]  ref 25.3, 25.4, 26.5.3, 39.3, 39.6  N/A
+----------------------------------------------------------------------------------------------------
+PURPOSE: Column at the landing corner: e_min, axial capacity, steel, ties and biaxial interaction.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Status                      no column at this landing           NOT APPLICABLE -       -
