@@ -1,0 +1,43 @@
+================================================================
+RCC DOG-LEGGED STAIR FLIGHT — IS 456:2000 (screening aid)
+================================================================
+Geometry : 20 risers, R165.0 x T280, 9 treads/flight, going 2520, span 4020, waist 200
+Loads    : DL 8.87 + LL 4 -> Wu 19.3 kN/m2
+Flexure  : Mu 33.44 kNm/m, d 174, Ast req 467 mm2/m -> T12 @ 225 c/c, T8 @ 200 c/c
+Shear    : Vu 37.59 kN/m, tau_v 0.216 vs k.tau_c 0.456 N/mm2
+Defl.    : L/d 23.1 vs allowable 36.4 (Kt required 1.16)
+Landing  : 200 thk over 1500, Mu 4.22 kNm/m, T10 @ 300 c/c, T8 @ 200 c/c, tau_v 0.064
+Beam     : 300x600, span 3600, wu 55.59 kN/m
+          Mu flex 90.05 + Mt 103.16 = 193.21 kNm, Tu 60.89 kNm, Ve 424.82 kN
+          tau_ve 2.511 vs tau_c,max 3.1, bearing 1.45, anchorage 338 vs Ld/3 259
+          5-T16 + T8 2L @ 75 c/c
+----------------------------------------------------------------
+CHECK                                            ACTUAL      LIMIT  STATUS
+2R+T within 550-700 mm                              610    550-700  PASS  
+Riser within 150-190 mm                             165    150-190  PASS  
+Tread within 250-300 mm                             280    250-300  PASS  
+Waist >= span/25                                    200      160.8  WARN  
+Flight singly reinforced                          0.044      0.134  PASS  
+Flight Ast provided >= required                     503        467  PASS  
+Flight main spacing <= min(3d,300)                  225        300  PASS  26.3.3
+Flight distribution >= 0.12%                        251        240  PASS  26.5.2.1
+Flight dist spacing <= min(5d,450)                  200        450  PASS  26.3.3
+Flight tau_v <= k.tau_c                           0.216      0.456  PASS  40.2
+Flight L/d <= basic.Kt                             23.1       36.4  PASS  23.2.1
+Landing thickness >= span/25                        200         60  PASS  
+Landing singly reinforced                         0.005      0.134  PASS  
+Landing Ast provided >= required                    262        240  PASS  
+Landing main spacing <= min(3d,300)                 300        300  PASS  26.3.3
+Landing distribution >= 0.12%                       251        240  PASS  26.5.2.1
+Landing tau_v <= k.tau_c                          0.064      0.348  PASS  40.2
+Beam singly reinforced                            0.081      0.134  PASS  
+Beam Ast within min/max                            1005 288.0-7200.0  PASS  26.5.1
+Beam tau_ve <= tau_c,max                          2.511        3.1  PASS  41.3.1
+Beam bearing stress <= 0.45 fck                    1.45      11.25  PASS  34.4
+Beam stirrup sv <= 0.75d / 300                       75        300  PASS  26.5.1.5
+Anchorage at support >= Ld/3                        338        259  WARN  26.2.3.3
+Torsion reinforcement present                Mt included        n/a  PASS  41.3.2
+----------------------------------------------------------------
+OVERALL: PASS
+
+Screening aid only — verify against IS 456:2000 before use.

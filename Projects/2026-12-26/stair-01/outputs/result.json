@@ -1,0 +1,279 @@
+{
+  "ok": true,
+  "input": {
+    "floor_height": 3300,
+    "target_riser": 165,
+    "tread": 280,
+    "landing_width": 1500,
+    "flight_width": 1500,
+    "waist": 200,
+    "fck": 25,
+    "fy": 500,
+    "ll": 4.0,
+    "finish": 1.0,
+    "cover": 20,
+    "main_dia": 12,
+    "dist_dia": 8,
+    "support": "simply_supported",
+    "method": "segmented",
+    "landing_thickness": 200,
+    "landing_support": "beam",
+    "wall_thickness": 230,
+    "wall_load": 0.0,
+    "beam_span": 3600,
+    "beam_width": 300,
+    "beam_depth": 600,
+    "beam_main_dia": 16,
+    "stirrup_dia": 8,
+    "monolithic": true,
+    "end_hook": true,
+    "masonry_unit": 7.5,
+    "mortar": "M2",
+    "column_width": 300,
+    "column_depth": 300,
+    "column_height": 3000,
+    "column_bar": 16
+  },
+  "geometry": {
+    "risers": 20,
+    "riser": 165.0,
+    "treads_per_flight": 9,
+    "going": 2520,
+    "span": 4020,
+    "waist": 200,
+    "slope_factor": 1.1607
+  },
+  "loads": {
+    "dl": 8.87,
+    "ll": 4.0,
+    "wu": 19.3
+  },
+  "flight_reaction": 37.59,
+  "flexure": {
+    "mu": 33.44,
+    "d": 174.0,
+    "ast_required": 467.0,
+    "ast_min": 240.0,
+    "main": "T12 @ 225 c/c",
+    "distribution": "T8 @ 200 c/c"
+  },
+  "shear": {
+    "vu": 37.59,
+    "tv": 0.216,
+    "tau_c_design": 0.456
+  },
+  "deflection": {
+    "ld": 23.1,
+    "allowable": 36.4,
+    "kt_required": 1.16
+  },
+  "development_length": 583.0,
+  "landing": {
+    "thickness": 200,
+    "span": 1500,
+    "wu": 15.0,
+    "mu": 4.22,
+    "d": 175.0,
+    "ast_required": 56.0,
+    "main": "T10 @ 300 c/c",
+    "distribution": "T8 @ 200 c/c",
+    "tv": 0.064,
+    "tau_c_design": 0.348
+  },
+  "beam": {
+    "span": 3600,
+    "width": 300,
+    "depth": 600,
+    "stirrup_dia": 8,
+    "flight_reaction": 37.59,
+    "wu": 55.59,
+    "mu_flex": 90.05,
+    "mu_total": 193.21,
+    "vu": 100.06,
+    "tu": 60.89,
+    "mt": 103.16,
+    "ve": 424.82,
+    "d": 564.0,
+    "ast_required": 879.0,
+    "ast_provided": 1005.0,
+    "main": "5-T16",
+    "stirrups": "T8 2L @ 75 c/c",
+    "tv": 2.511,
+    "tau_c": 0.52,
+    "tau_c_max": 3.1,
+    "bearing": 1.45,
+    "ld": 777.0,
+    "anchorage": 338.0
+  },
+  "wall_bearing": null,
+  "checks": [
+    {
+      "name": "2R+T within 550-700 mm",
+      "actual": 610.0,
+      "limit": "550-700",
+      "status": "PASS",
+      "clause": ""
+    },
+    {
+      "name": "Riser within 150-190 mm",
+      "actual": 165.0,
+      "limit": "150-190",
+      "status": "PASS",
+      "clause": ""
+    },
+    {
+      "name": "Tread within 250-300 mm",
+      "actual": 280,
+      "limit": "250-300",
+      "status": "PASS",
+      "clause": ""
+    },
+    {
+      "name": "Waist >= span/25",
+      "actual": 200,
+      "limit": 160.8,
+      "status": "WARN",
+      "clause": ""
+    },
+    {
+      "name": "Flight singly reinforced",
+      "actual": 0.0442,
+      "limit": 0.1336,
+      "status": "PASS",
+      "clause": ""
+    },
+    {
+      "name": "Flight Ast provided >= required",
+      "actual": 503.0,
+      "limit": 467.0,
+      "status": "PASS",
+      "clause": ""
+    },
+    {
+      "name": "Flight main spacing <= min(3d,300)",
+      "actual": 225,
+      "limit": 300,
+      "status": "PASS",
+      "clause": "26.3.3"
+    },
+    {
+      "name": "Flight distribution >= 0.12%",
+      "actual": 251.0,
+      "limit": 240.0,
+      "status": "PASS",
+      "clause": "26.5.2.1"
+    },
+    {
+      "name": "Flight dist spacing <= min(5d,450)",
+      "actual": 200,
+      "limit": 450,
+      "status": "PASS",
+      "clause": "26.3.3"
+    },
+    {
+      "name": "Flight tau_v <= k.tau_c",
+      "actual": 0.216,
+      "limit": 0.456,
+      "status": "PASS",
+      "clause": "40.2"
+    },
+    {
+      "name": "Flight L/d <= basic.Kt",
+      "actual": 23.1,
+      "limit": 36.4,
+      "status": "PASS",
+      "clause": "23.2.1"
+    },
+    {
+      "name": "Landing thickness >= span/25",
+      "actual": 200,
+      "limit": 60.0,
+      "status": "PASS",
+      "clause": ""
+    },
+    {
+      "name": "Landing singly reinforced",
+      "actual": 0.0055,
+      "limit": 0.1336,
+      "status": "PASS",
+      "clause": ""
+    },
+    {
+      "name": "Landing Ast provided >= required",
+      "actual": 262.0,
+      "limit": 240.0,
+      "status": "PASS",
+      "clause": ""
+    },
+    {
+      "name": "Landing main spacing <= min(3d,300)",
+      "actual": 300,
+      "limit": 300,
+      "status": "PASS",
+      "clause": "26.3.3"
+    },
+    {
+      "name": "Landing distribution >= 0.12%",
+      "actual": 251.0,
+      "limit": 240.0,
+      "status": "PASS",
+      "clause": "26.5.2.1"
+    },
+    {
+      "name": "Landing tau_v <= k.tau_c",
+      "actual": 0.064,
+      "limit": 0.348,
+      "status": "PASS",
+      "clause": "40.2"
+    },
+    {
+      "name": "Beam singly reinforced",
+      "actual": 0.081,
+      "limit": 0.1336,
+      "status": "PASS",
+      "clause": ""
+    },
+    {
+      "name": "Beam Ast within min/max",
+      "actual": 1005.0,
+      "limit": "288.0-7200.0",
+      "status": "PASS",
+      "clause": "26.5.1"
+    },
+    {
+      "name": "Beam tau_ve <= tau_c,max",
+      "actual": 2.511,
+      "limit": 3.1,
+      "status": "PASS",
+      "clause": "41.3.1"
+    },
+    {
+      "name": "Beam bearing stress <= 0.45 fck",
+      "actual": 1.45,
+      "limit": 11.25,
+      "status": "PASS",
+      "clause": "34.4"
+    },
+    {
+      "name": "Beam stirrup sv <= 0.75d / 300",
+      "actual": 75,
+      "limit": 300,
+      "status": "PASS",
+      "clause": "26.5.1.5"
+    },
+    {
+      "name": "Anchorage at support >= Ld/3",
+      "actual": 338.0,
+      "limit": 259.0,
+      "status": "WARN",
+      "clause": "26.2.3.3"
+    },
+    {
+      "name": "Torsion reinforcement present",
+      "actual": "Mt included",
+      "limit": "n/a",
+      "status": "PASS",
+      "clause": "41.3.2"
+    }
+  ]
+}
