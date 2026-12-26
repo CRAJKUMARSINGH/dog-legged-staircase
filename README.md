@@ -65,7 +65,7 @@ Projects/
         │   └── design.json      # the exact Input fields used
         └── outputs/
             ├── computation_sheet.md  # step-by-step hand-calc style sheet
-            ├── calc/             # CS-01..CS-18 sheets + index.txt
+            ├── calc/             # CS-01..CS-19 sheets + index.txt
             ├── report.txt       # check table + all CS sheets appended
             ├── result.json      # full engine result
             ├── report.pdf       # A3 calc + computation + drawing sheets

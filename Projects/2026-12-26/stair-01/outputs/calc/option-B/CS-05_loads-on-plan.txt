@@ -1,0 +1,16 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-05  LOADS ON PLAN  [Flight]  ref 22.1, Table 18  PASS
+----------------------------------------------------------------------------------------------------
+PURPOSE: Characteristic loads per m2 of plan, then factored.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Waist slab                  0.200 x 25 x 1.161                          5.80 kN/m2   22.1
+Steps                       0.083 x 25                                  2.06 kN/m2   22.1
+Finishes                    screed + plaster                            1.00 kN/m2   -
+Dead load                   sum                                         8.87 kN/m2   -
+Live load                   IS 875-2                                    4.00 kN/m2   -
+Factored load               1.5 x (8.87 + 4.00)                        19.30 kN/m2   Table 18
+
+NOTE: Slope factor sec(theta) = 1.1607.

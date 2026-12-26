@@ -1,0 +1,14 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-14  LANDING BEAM — TORSION  [Beam]  ref 41.3.1, 41.3.2  PASS
+----------------------------------------------------------------------------------------------------
+PURPOSE: Torsion from the flight reaction, converted to an equivalent moment.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Torsional moment            Tu                                         60.89 kNm     41.3
+Mt for steel                Tu (1 + D/b) / 1.7                        103.16 kNm     41.3.2
+Equivalent shear            Ve = Vu + 1.6 Tu / b                      424.82 kN      41.3.1
+Shear stress                tau_ve = Ve / (b d)                        2.511 N/mm2   41.3.1
+Upper limit                 tau_c,max, Table 20                         3.10 N/mm2   Table 20
+Comparison                  tau_ve vs tau_c,max                 2.511 <= 3.10 -       -

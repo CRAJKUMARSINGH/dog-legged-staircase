@@ -1,0 +1,15 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-13  LANDING BEAM — FLEXURE  [Beam]  ref 22.5.1, Annex G  PASS
+----------------------------------------------------------------------------------------------------
+PURPOSE: Sagging and hogging steel for the beam carrying the landing.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Section                     b x D                                  300 x 600 mm      input
+Span                        L                                           3600 mm      22.2
+Load                        wu                                         55.59 kN/m    CS-05
+Flexural moment             wu L^2 / 8                                 90.05 kNm     22.5.1
+Torsional moment            Mt, 41.3.2                                103.16 kNm     41.3.2
+Total design moment         Mu + Mt                                   193.21 kNm     -
+Reinforcement               adopted                                    5-T16 -       -

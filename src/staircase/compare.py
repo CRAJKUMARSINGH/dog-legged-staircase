@@ -85,6 +85,7 @@ def _option_a(inp: Input) -> dict:
     return {"verdict": "PASS" if not fails else "FAIL", "fails": fails,
             "landing": r["landing"], "wall_bearing": r.get("wall_bearing"),
             "masonry": r.get("masonry"), "padstone": pad, "beam": None,
+            "result": r,
             "ends": [], "materials": {"concrete_m3": 0.0, "steel_kg": 0.0},
             "checks": checks}
 
@@ -125,7 +126,7 @@ def _option_beam(inp: Input, key: str) -> dict:
         fails.append("padstone: required but not sized")
     return {"verdict": "PASS" if not fails else "FAIL", "fails": fails,
             "landing": r["landing"], "wall_bearing": None,
-            "beam": bm, "ends": ends, "padstone": pad,
+            "beam": bm, "ends": ends, "padstone": pad, "result": r,
             "mu_unbalanced": round(mu_unbal, 2),
             "materials": _beam_materials(bm, inp.cover),
             "checks": checks}

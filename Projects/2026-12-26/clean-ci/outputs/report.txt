@@ -289,6 +289,8 @@ Wall thickness >= 200                                                 230.00    
 Ld/3 <= wall thickness                                                227.00         230.0 26.2.3.3
 OVERALL                                                                 PASS         -
 
+SHEETS 19/19 emitted, N/A: CS-13 CS-14 CS-15 CS-17 CS-18
+
 EXIT CODES
   0  pass / an option is recommended
   1  fail / no option clears, or a defect under --strict

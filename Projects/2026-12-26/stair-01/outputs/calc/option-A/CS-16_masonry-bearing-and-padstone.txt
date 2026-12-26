@@ -9,3 +9,6 @@ ITEM                        EXPRESSION                                 VALUE UNI
 Bearing stress              R / (t x 1000)                             0.163 N/mm2   34.4
 Permissible                 0.45 fck                                   11.25 N/mm2   34.4
 Comparison                  stress vs permissible               0.163 <= 11.25 -       -
+Masonry stress              under padstone                             0.109 N/mm2   IS 1905
+Permissible                 unit x mortar factor                       0.700 N/mm2   -
+Utilisation                 stress / permissible                          16 %       -

@@ -300,6 +300,8 @@ Wall thickness >= 200                                                 100.00    
 Ld/3 <= wall thickness                                                227.00         100 26.2.3.3
 OVERALL                                                                 FAIL         -
 
+SHEETS 19/19 emitted, N/A: CS-13 CS-14 CS-15 CS-17
+
 ================================================================
 PADSTONE DEFECT: padstone check failed: length > 600 or masonry overstressed
   option single: 1450 x 125 mm

@@ -611,13 +611,19 @@ def render_text(sheets: list[Sheet]) -> str:
 def write(res: dict, outdir: Path, compare: dict | None = None) -> dict[str, Path]:
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
-    written = {}
-    for s in build(res, compare):
-        p = outdir / f"{s.code}_{_slug(s.title)}.txt"
-        p.write_text(render_text([s]))
-        written[s.code] = p
-    (outdir / "index.txt").write_text(render_text(build(res, compare)))
-    return written
+    built = build(res, compare)
+    if tuple(s.code for s in built) != EXPECTED_CODES:
+        raise RuntimeError(f"sheet set {[s.code for s in built]} "
+                           f"!= {list(EXPECTED_CODES)}")
+    tmp = outdir / ".tmp"
+    tmp.mkdir(exist_ok=True)
+    for s in built:
+        (tmp / f"{s.code}_{_slug(s.title)}.txt").write_text(render_text([s]))
+    (tmp / "index.txt").write_text(render_text(built))
+    for p in tmp.iterdir():
+        p.replace(outdir / p.name)
+    tmp.rmdir()
+    return {s.code: outdir / f"{s.code}_{_slug(s.title)}.txt" for s in built}
 
 
 def padstone_defect(res: dict) -> str | None:

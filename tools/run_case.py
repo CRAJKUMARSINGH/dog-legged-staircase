@@ -95,24 +95,30 @@ def main() -> int:
     r["padstone"] = padstone_state(r)
     (out_dir / "result.json").write_text(to_json(r))
 
-    sheet = out_dir / "computation_sheet.md"
-    sheet.write_text(render_calcsheet(r))
-    print(f"sheet  : {sheet}")
-
     # ---- computation sheets (default on) ----
     dres = r
     if args.compare:
-        # sheets and drawings need a design() dict; use the recommended support
+        # drawings/PDF need one representative design; the sheets themselves
+        # come from each option's own result below
         from dataclasses import replace
         rec = r["recommendation"]["option"]
         support = "wall" if rec == "A" else "beam"
         dres = design(replace(inp, method="segmented",
                               landing_support=support))
-        for k in ("option_b", "option_c", "option_d"):
-            if r[k]["ends"]:
-                dres["ends"] = [{"kind": e["kind"], "data": e["data"]}
-                                for e in r[k]["ends"]]
-                break
+
+    if not args.no_calc:
+        from staircase import sheets as sheet_mod
+        if args.compare:
+            for key in sheet_mod.OPTION_LABELS:
+                opt = r[key]
+                opt["result"]["ends"] = [
+                    {"kind": e["kind"], "data": e["data"]}
+                    for e in opt["ends"]]
+                sheet_mod.write(opt["result"],
+                                out_dir / "calc" / f"option-{key[7].upper()}",
+                                compare=r)
+        else:
+            sheet_mod.write(r, out_dir / "calc")
 
     report = out_dir / "report.txt"
     report.write_text(buf.getvalue())
@@ -120,12 +126,25 @@ def main() -> int:
 
     if not args.no_calc:
         from staircase import sheets as sheet_mod
-        calc_dir = out_dir / "calc"
-        cmp = r if args.compare else None
-        written = sheet_mod.write(dres, calc_dir, compare=cmp)
+        written = sheet_mod.build(dres, r if args.compare else None)
         report.write_text(report.read_text() + "\n\n"
-                          + sheet_mod.render_text(sheet_mod.build(dres, cmp)))
-        print(f"calc   : {calc_dir} ({len(written)} sheets)")
+                          + sheet_mod.render_text(written))
+        na = [s.code for s in written if s.verdict == "N/A"]
+        r["sheet_coverage"] = {"emitted": len(sheet_mod.EXPECTED_CODES),
+                               "na": na}
+        (out_dir / "result.json").write_text(to_json(r))
+        report.write_text(report.read_text() + "\n"
+                          + f"SHEETS {len(sheet_mod.EXPECTED_CODES)}/"
+                          f"{len(sheet_mod.EXPECTED_CODES)} emitted, "
+                          f"N/A: {' '.join(na)}\n")
+        print(f"calc   : {out_dir / 'calc'} "
+              f"({len(sheet_mod.EXPECTED_CODES)} sheets x "
+              f"{len(sheet_mod.OPTION_LABELS) if args.compare else 1})")
+
+    if args.no_calc:
+        sheet = out_dir / "computation_sheet.md"
+        sheet.write_text(render_calcsheet(r))
+        print(f"sheet  : {sheet}")
 
     if note:
         block = [f"\n{'=' * 64}", f"PADSTONE DEFECT: {note}"]

@@ -1,0 +1,17 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-02  STAIR GEOMETRY  [Flight]  ref 33.1, 33.2, 33.3  PASS
+----------------------------------------------------------------------------------------------------
+PURPOSE: Fix riser and tread from the floor height, then test the comfort rule.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Floor to floor              H                                           3300 mm      input
+Target riser                R                                            165 mm      33.1
+Risers required             H / R                                         20 no.     -
+Risers per flight           risers / 2                                    10 no.     dog-legged
+Going                       treads x T                                  2520 mm      -
+Comfort rule                2R + T                                       610 mm      550-700
+Tread                       T                                            280 mm      250-300
+
+NOTE: Count risers to the finished floor level; screed adds 20-40 mm.

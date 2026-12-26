@@ -1,0 +1,15 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-10  DEFLECTION  [Flight]  ref 23.2.1, Fig. 4  PASS
+----------------------------------------------------------------------------------------------------
+PURPOSE: Span/depth ratio against the basic value times the modification factor.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Span                        L                                           4020 mm      CS-03
+Effective depth             d                                            174 mm      CS-07
+Actual ratio                L / d                                       23.1 -       23.2.1
+Basic ratio                 simply_supported                            20.0 -       23.2.1
+Kt required                 actual / basic                              1.16 -       -
+Kt available                Fig. 4 at pt                                1.82 -       Fig. 4
+Allowable ratio             basic x Kt                                  36.4 -       -

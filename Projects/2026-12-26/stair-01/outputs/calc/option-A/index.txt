@@ -203,22 +203,28 @@ ITEM                        EXPRESSION                                 VALUE UNI
 Bearing stress              R / (t x 1000)                             0.163 N/mm2   34.4
 Permissible                 0.45 fck                                   11.25 N/mm2   34.4
 Comparison                  stress vs permissible               0.163 <= 11.25 -       -
+Masonry stress              under padstone                             0.109 N/mm2   IS 1905
+Permissible                 unit x mortar factor                       0.700 N/mm2   -
+Utilisation                 stress / permissible                          16 %       -
 
 ====================================================================================================
-CS-17  COLUMN — AXIAL AND BIAXIAL  [Column]  ref 39.3, 39.6  PASS
+CS-17  COLUMN — AXIAL AND BIAXIAL  [Column]  ref 25.3, 25.4, 26.5.3, 39.3, 39.6  N/A
 ----------------------------------------------------------------------------------------------------
-PURPOSE: Column at the landing corner, axial load with biaxial moment.
+PURPOSE: Column at the landing corner: e_min, axial capacity, steel, ties and biaxial interaction.
 
 ITEM                        EXPRESSION                                 VALUE UNIT    REF
-Section                     b x D                                    300x300 mm      input
-Axial load                  Pu                                         100.1 kN      -
-Design moment               Mu                                          33.8 kNm     -
-Moment capacity             Mu,cap                                      49.4 kNm     39.3
-Longitudinal steel          adopted                                    4-T16 -       26.5.3.1
-Ties                        adopted                             T8 @ 256 c/c -       26.5.3.2
+Status                      no column at this landing           NOT APPLICABLE -       -
 
 ====================================================================================================
-CS-18  CHECK REGISTER  [Summary]  ref -  PASS
+CS-18  PADSTONE  [Support]  ref 34.4, 22.2  N/A
+----------------------------------------------------------------------------------------------------
+PURPOSE: Concrete padstone under the landing end where masonry bearing is short, spread at 2:1.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Status                      masonry bearing adequate, padstone nNOT APPLICABLE -       -
+
+====================================================================================================
+CS-19  CHECK REGISTER  [Summary]  ref -  PASS
 ----------------------------------------------------------------------------------------------------
 PURPOSE: Every check raised by the run, with actual, limit and verdict.
 
@@ -243,4 +249,144 @@ Landing tau_v <= k.tau_c                                                0.06    
 Wall bearing stress <= 0.45                                             0.16         11.25 34.4
 Wall thickness >= 200                                                 230.00         200
 Ld/3 <= wall thickness                                                194.00         230 26.2.3.3
-OVERALL                                                                 PASS         -
+A/Masonry bearing <= permiss                                            0.11         0.7 IS 1905 5.4
+A/Masonry utilisation <= 100                                             16%         100%
+B/2R+T within 550-700 mm                                              610.00         550-700
+B/Riser within 150-190 mm                                             165.00         150-190
+B/Tread within 250-300 mm                                             280.00         250-300
+B/Waist >= span/25                                                    200.00         160.8
+B/Flight singly reinforced                                              0.04         0.1336
+B/Flight Ast provided >= req                                          503.00         467.0
+B/Flight main spacing <= min                                          225.00         300 26.3.3
+B/Flight distribution >= 0.1                                          251.00         240.0 26.5.2.1
+B/Flight dist spacing <= min                                          200.00         450 26.3.3
+B/Flight tau_v <= k.tau_c                                               0.22         0.456 40.2
+B/Flight L/d <= basic.Kt                                               23.10         36.4 23.2.1
+B/Landing thickness >= span/                                          200.00         60.0
+B/Landing singly reinforced                                             0.01         0.1336
+B/Landing Ast provided >= re                                          262.00         240.0
+B/Landing main spacing <= mi                                          300.00         300 26.3.3
+B/Landing distribution >= 0.                                          251.00         240.0 26.5.2.1
+B/Landing tau_v <= k.tau_c                                              0.06         0.348 40.2
+B/Beam singly reinforced                                                0.08         0.1336
+B/Beam Ast within min/max                                            1005.00         288.0-7200.0 26.5.1
+B/Beam tau_ve <= tau_c,max                                              2.51         3.1 41.3.1
+B/Beam bearing stress <= 0.4                                            1.45         11.25 34.4
+B/Beam stirrup sv <= 0.75d /                                           75.00         300 26.5.1.5
+B/Anchorage at support >= Ld                                          338.00         259.0 26.2.3.3
+B/Torsion reinforcement pres                                     Mt included         n/a 41.3.2
+B/column:Column slenderness                                            10.00         12 25.3
+B/column:Pu within axial cap                                          100.10         1169.4 39.3
+B/column:Mu design <= intera                                           33.83         49.42 39.6
+B/column:Column steel within                                          804.00         720.0-5400.0 26.5.3.1
+B/column:Column min dimensio                                          300.00         200
+B/column:Tie dia >= max(5, p                                            8.00         5 26.5.3.2
+B/column:Tie spacing <= leas                                          256.00         256 26.5.3.2
+B/column:Column slenderness                                            10.00         12 25.3
+B/column:Pu within axial cap                                          100.10         1169.4 39.3
+B/column:Mu design <= intera                                           33.83         49.42 39.6
+B/column:Column steel within                                          804.00         720.0-5400.0 26.5.3.1
+B/column:Column min dimensio                                          300.00         200
+B/column:Tie dia >= max(5, p                                            8.00         5 26.5.3.2
+B/column:Tie spacing <= leas                                          256.00         256 26.5.3.2
+C/2R+T within 550-700 mm                                              610.00         550-700
+C/Riser within 150-190 mm                                             165.00         150-190
+C/Tread within 250-300 mm                                             280.00         250-300
+C/Waist >= span/25                                                    200.00         160.8
+C/Flight singly reinforced                                              0.04         0.1336
+C/Flight Ast provided >= req                                          503.00         467.0
+C/Flight main spacing <= min                                          225.00         300 26.3.3
+C/Flight distribution >= 0.1                                          251.00         240.0 26.5.2.1
+C/Flight dist spacing <= min                                          200.00         450 26.3.3
+C/Flight tau_v <= k.tau_c                                               0.22         0.456 40.2
+C/Flight L/d <= basic.Kt                                               23.10         36.4 23.2.1
+C/Landing thickness >= span/                                          200.00         60.0
+C/Landing singly reinforced                                             0.01         0.1336
+C/Landing Ast provided >= re                                          262.00         240.0
+C/Landing main spacing <= mi                                          300.00         300 26.3.3
+C/Landing distribution >= 0.                                          251.00         240.0 26.5.2.1
+C/Landing tau_v <= k.tau_c                                              0.06         0.348 40.2
+C/Beam singly reinforced                                                0.08         0.1336
+C/Beam Ast within min/max                                            1005.00         288.0-7200.0 26.5.1
+C/Beam tau_ve <= tau_c,max                                              2.51         3.1 41.3.1
+C/Beam bearing stress <= 0.4                                            1.45         11.25 34.4
+C/Beam stirrup sv <= 0.75d /                                           75.00         300 26.5.1.5
+C/Anchorage at support >= Ld                                          338.00         259.0 26.2.3.3
+C/Torsion reinforcement pres                                     Mt included         n/a 41.3.2
+C/column:Column slenderness                                            10.00         12 25.3
+C/column:Pu within axial cap                                          100.10         1169.4 39.3
+C/column:Mu design <= intera                                           33.83         49.42 39.6
+C/column:Column steel within                                          804.00         720.0-5400.0 26.5.3.1
+C/column:Column min dimensio                                          300.00         200
+C/column:Tie dia >= max(5, p                                            8.00         5 26.5.3.2
+C/column:Tie spacing <= leas                                          256.00         256 26.5.3.2
+C/wall:Masonry bearing <= pe                                            1.45         0.517 IS 1905 5.4
+C/wall:Masonry utilisation <                                            281%         100%
+C/wall:Padstone not required                                             yes         no IS 1905 5.4.3
+C/wall:Masonry bearing on pa                                            0.51         0.517 IS 1905 5.4
+C/wall:Padstone bearing <= 0                                            1.21         11.25 34.4
+C/wall:Padstone length <= 60                                          850.00         600
+C/wall:Torsion released at w                                    full Tu to column         — 41.3
+D/2R+T within 550-700 mm                                              610.00         550-700
+D/Riser within 150-190 mm                                             165.00         150-190
+D/Tread within 250-300 mm                                             280.00         250-300
+D/Waist >= span/25                                                    200.00         160.8
+D/Flight singly reinforced                                              0.04         0.1336
+D/Flight Ast provided >= req                                          503.00         467.0
+D/Flight main spacing <= min                                          225.00         300 26.3.3
+D/Flight distribution >= 0.1                                          251.00         240.0 26.5.2.1
+D/Flight dist spacing <= min                                          200.00         450 26.3.3
+D/Flight tau_v <= k.tau_c                                               0.22         0.456 40.2
+D/Flight L/d <= basic.Kt                                               23.10         36.4 23.2.1
+D/Landing thickness >= span/                                          200.00         60.0
+D/Landing singly reinforced                                             0.01         0.1336
+D/Landing Ast provided >= re                                          262.00         240.0
+D/Landing main spacing <= mi                                          300.00         300 26.3.3
+D/Landing distribution >= 0.                                          251.00         240.0 26.5.2.1
+D/Landing tau_v <= k.tau_c                                              0.06         0.348 40.2
+D/Beam singly reinforced                                                0.08         0.1336
+D/Beam Ast within min/max                                            1005.00         288.0-7200.0 26.5.1
+D/Beam tau_ve <= tau_c,max                                              2.51         3.1 41.3.1
+D/Beam bearing stress <= 0.4                                            1.45         11.25 34.4
+D/Beam stirrup sv <= 0.75d /                                           75.00         300 26.5.1.5
+D/Anchorage at support >= Ld                                          338.00         259.0 26.2.3.3
+D/Torsion reinforcement pres                                     Mt included         n/a 41.3.2
+D/Corner column, two perpend                                         biaxial         — 39.6
+D/corner:Column slenderness                                            10.00         12 25.3
+D/corner:Pu within axial cap                                          100.10         1169.4 39.3
+D/corner:Mu design <= intera                                           33.83         49.42 39.6
+D/corner:Column steel within                                          804.00         720.0-5400.0 26.5.3.1
+D/corner:Column min dimensio                                          300.00         200
+D/corner:Tie dia >= max(5, p                                            8.00         5 26.5.3.2
+D/corner:Tie spacing <= leas                                          256.00         256 26.5.3.2
+D/corner:Biaxial interaction                                            1.37         1.000 39.6
+D/corner:Pu <= Puz                                                    100.10         1314.1 39.6
+D/corner:Corner column steel                                            0.89         1.00 39.6 note
+D/corner:Corner column squar                                             yes         yes 39.6
+D/wall:Masonry bearing <= pe                                            1.45         0.517 IS 1905 5.4
+D/wall:Masonry utilisation <                                            281%         100%
+D/wall:Padstone not required                                             yes         no IS 1905 5.4.3
+D/wall:Masonry bearing on pa                                            0.51         0.517 IS 1905 5.4
+D/wall:Padstone bearing <= 0                                            1.21         11.25 34.4
+D/wall:Padstone length <= 60                                          850.00         600
+D/wall:Torsion released at w                                    full Tu to column         — 41.3
+PADSTONE                    not required anywhere                          - mm      34.4
+                                                                                     
+OPTIONS — SIDE BY SIDE      verdict and governing failures                           -
+Option A - landing bears on verdict                                     PASS -       -
+    materials               concrete m3 / steel kg                 0.0 / 0.0 -       -
+Option B - beam, column at bverdict                                     PASS -       -
+    materials               concrete m3 / steel kg              0.648 / 68.0 -       -
+Option C - beam, column one verdict                                     FAIL -       -
+    fail: C/wall:Masonry bea                                                         -
+    fail: C/wall:Masonry uti                                                         -
+    fail: C/wall:Padstone le                                                         -
+    fail: padstone: C/wall:P                                                         -
+    materials               concrete m3 / steel kg              0.648 / 68.0 -       -
+Option D - corner column, twverdict                                     FAIL -       -
+    fail: D/corner:Biaxial i                                                         -
+    fail: D/corner:Corner co                                                         -
+    fail: D/wall:Masonry bea                                                         -
+    fail: D/wall:Masonry uti                                                         -
+    materials               concrete m3 / steel kg              0.648 / 68.0 -       -
+RECOMMENDATION              no beam, no torsion detail, least ma           A -       -
