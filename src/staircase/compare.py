@@ -167,7 +167,7 @@ def compare(inp: Input) -> dict:
     all_checks = [_cdict(c) for k in ("a", "b", "c", "d")
                   for c in opts[k]["checks"]]
 
-    return {
+    out = {
         "input": asdict(inp),
         "flight": {"mu": flight["flexure"]["mu"],
                    "main": flight["flexure"]["main"],
@@ -181,3 +181,6 @@ def compare(inp: Input) -> dict:
         "recommendation": {"option": rec, "reason": why},
         "checks": all_checks,
     }
+    from .sheets import padstone_state
+    out["padstone"] = padstone_state(out)
+    return out

@@ -34,7 +34,7 @@ jobs:
           sys.exit(f"hash file edited by hand (v{m['version']})" if got != m["sha256"] else 0)
           PY
 
-      - name: committed case trees are not stale
+      - name: committed case folders are complete
         run: python tools/check_case_outputs.py
 
       - name: workbook carries the same sheet set
@@ -87,6 +87,9 @@ jobs:
           d = json.loads(p.read_text())["padstone"]["defect"]
           sys.exit(0 if d else "exit 2 without a recorded defect")
           PY
+
+      - name: generated case folders are complete
+        run: python tools/check_case_outputs.py --strict-calc
 
       - uses: actions/upload-artifact@v4
         if: always() && steps.bench.outputs.rc == '0' && steps.thin.outputs.rc == '2'

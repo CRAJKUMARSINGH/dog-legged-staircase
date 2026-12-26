@@ -92,7 +92,8 @@ def main() -> int:
         print(f"padstone: {note}")
         rc = 1 if args.strict else 2
 
-    r["padstone"] = padstone_state(r)
+    if "padstone" not in r:
+        r["padstone"] = padstone_state(r)
     (out_dir / "result.json").write_text(to_json(r))
 
     # ---- computation sheets (default on) ----

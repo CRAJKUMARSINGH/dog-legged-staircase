@@ -62,6 +62,43 @@ def test_stamp_covers_every_rule():
         assert code in sheet_mod.EXPECTED_CODES, code
 
 
+def test_compare_result_carries_padstone_state():
+    cmp = compare(Input(waist=180.0, method="segmented", end_hook=True))
+    assert "padstone" in cmp
+    assert set(cmp["padstone"]["options"]) == set("ABCD")
+
+
+def test_adequate_wall_has_no_padstone_defect():
+    # C/D (corner column) structurally require a padstone on any wall landing;
+    # "adequate" means sized and passing, not absent.
+    cmp = compare(Input(waist=180.0, method="segmented",
+                        landing_support="wall", wall_thickness=400.0))
+    assert cmp["padstone"]["defect"] is None
+    for letter in "ABCD":
+        for row in cmp["padstone"]["options"][letter]:
+            if row["required"]:
+                assert row.get("length"), letter
+
+
+def test_thin_wall_sets_the_defect_on_the_compare_result():
+    cmp = compare(Input(**THIN))
+    assert cmp["padstone"]["defect"]
+
+
+def test_gate_rejects_a_folder_without_result_json(tmp_path, monkeypatch):
+    import shutil
+    import subprocess
+    case = Path("Projects/9999-01-01/noresult/outputs")
+    case.mkdir(parents=True)
+    try:
+        r = subprocess.run([sys.executable, "tools/check_case_outputs.py"],
+                           capture_output=True, text=True)
+        assert r.returncode == 1
+        assert "no outputs/result.json" in r.stdout
+    finally:
+        shutil.rmtree("Projects/9999-01-01")
+
+
 def test_no_sheet_cell_is_blank():
     # Deferred: templates still emit "-" for informational rows; tighten once
     # calcsheet/sheets stop using the dash as a placeholder for missing data.
