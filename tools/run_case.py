@@ -108,15 +108,22 @@ def main() -> int:
 
     if not args.no_calc:
         from staircase import sheets as sheet_mod
+        sheet = out_dir / "computation_sheet.md"
+        sheet.write_text(render_calcsheet(r))
+        print(f"sheet  : {sheet}")
         if args.compare:
+            rec = (r["recommendation"]["option"].lower()
+                   if r["recommendation"]["option"] in "ABCD" else "a")
             for key in sheet_mod.OPTION_LABELS:
                 opt = r[key]
                 opt["result"]["ends"] = [
                     {"kind": e["kind"], "data": e["data"]}
                     for e in opt["ends"]]
-                sheet_mod.write(opt["result"],
-                                out_dir / "calc" / f"option-{key[7].upper()}",
-                                compare=r)
+                tree = (out_dir / "calc"
+                        if key == f"option_{rec.lower()}"
+                        else out_dir / "calc" / f"option-{key[7].upper()}")
+                sheet_mod.write(opt["result"], tree, compare=r)
+                print(f"calc   : {tree}")
         else:
             sheet_mod.write(r, out_dir / "calc")
 
@@ -140,11 +147,6 @@ def main() -> int:
         print(f"calc   : {out_dir / 'calc'} "
               f"({len(sheet_mod.EXPECTED_CODES)} sheets x "
               f"{len(sheet_mod.OPTION_LABELS) if args.compare else 1})")
-
-    if args.no_calc:
-        sheet = out_dir / "computation_sheet.md"
-        sheet.write_text(render_calcsheet(r))
-        print(f"sheet  : {sheet}")
 
     if note:
         block = [f"\n{'=' * 64}", f"PADSTONE DEFECT: {note}"]

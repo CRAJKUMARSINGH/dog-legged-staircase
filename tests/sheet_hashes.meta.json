@@ -17,8 +17,9 @@
     "CS-15",
     "CS-16",
     "CS-17",
-    "CS-18"
+    "CS-18",
+    "CS-19"
   ],
-  "sha256": "ef4241102f66e31f1f5df9265a9c961fb7f3813ffb829c022bb4170fc6d41157",
-  "version": 3
+  "sha256": "1d56b458b1895bd5ffa5d5b6dd3c93de20c638aa17a563a43e6bfe6e52615d16",
+  "version": 4
 }

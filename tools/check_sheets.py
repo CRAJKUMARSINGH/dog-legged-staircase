@@ -30,13 +30,17 @@ from staircase.design import Input, design
 EXPECTED = list(sheet_mod.EXPECTED_CODES)
 SNIPPETS = ("PURPOSE:", "IS 456:2000")
 NA_CODES = ("CS-13", "CS-14", "CS-15")
-HASH_SKIP = {"CS-19"}          # register length follows the check count
+HASH_SKIP = frozenset()          # CS-19 is hashed structurally now
 HASH_META_SUFFIX = ".meta.json"
 
 
+def _hash_of(s):
+    return (sheet_mod.register_hash(s) if s.code == "CS-19"
+            else sheet_mod.template_hash(s))
+
+
 def _hash_check(built, label, expected, fails):
-    got = {s.code: sheet_mod.template_hash(s)
-           for s in built if s.code not in HASH_SKIP}
+    got = {s.code: _hash_of(s) for s in built}
     want = expected.get(label, {})
     for code, h in got.items():
         if code not in want:
@@ -50,8 +54,8 @@ def _hash_check(built, label, expected, fails):
 
 
 def _check(res: dict, outdir: Path, fails: list[str], label: str,
-           expected: dict, collect: dict) -> None:
-    built = sheet_mod.build(res)
+           expected: dict, collect: dict, compare: dict | None = None) -> None:
+    built = sheet_mod.build(res, compare)
     codes = [s.code for s in built]
     if codes != EXPECTED:
         fails.append(f"{label}: sheet order {codes} != {EXPECTED}")
@@ -69,12 +73,12 @@ def _check(res: dict, outdir: Path, fails: list[str], label: str,
     if not index.exists() or index.stat().st_size < 2000:
         fails.append(f"{label}: index.txt missing or short")
     register = next(s for s in built if s.code == "CS-19")
-    checks = res.get("checks", [])
-    if len(register.lines) != len(checks) + 1:
-        fails.append(f"{label}: register has {len(register.lines)} rows "
-                     f"for {len(checks)} checks")
-    collect[label] = {s.code: sheet_mod.template_hash(s)
-                      for s in built if s.code not in HASH_SKIP}
+    if compare is None:
+        checks = res.get("checks", [])
+        if len(register.lines) != len(checks) + 1:
+            fails.append(f"{label}: register has {len(register.lines)} rows "
+                         f"for {len(checks)} checks")
+    collect[label] = {s.code: _hash_of(s) for s in built}
     if expected:
         _hash_check(built, label, expected, fails)
 
@@ -119,7 +123,7 @@ def _load_hashes(path: Path, fails: list[str]) -> dict:
     if data.get("version") != meta.get("version"):
         fails.append(f"version mismatch: {path.name} v{data.get('version')} vs "
                      f"{meta_p.name} v{meta.get('version')}")
-    want = [c for c in EXPECTED if c not in HASH_SKIP]
+    want = list(EXPECTED)
     if meta.get("codes") != want:
         fails.append("recorded sheet list differs from the expected set - "
                      "regenerate with --update-hashes --version N")
@@ -139,7 +143,7 @@ def _write_hashes(path: Path, collect: dict, version: int) -> None:
     path.with_suffix(HASH_META_SUFFIX).write_text(json.dumps(
         {"version": version,
          "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-         "codes": [c for c in EXPECTED if c not in HASH_SKIP]},
+         "codes": list(EXPECTED)},
         indent=2, sort_keys=True) + "\n")
     for case, codes in collect.items():
         old = prev.get(case, {})
@@ -151,6 +155,38 @@ def _write_hashes(path: Path, collect: dict, version: int) -> None:
         for code in old:
             if code not in codes:
                 print(f"  - {case}/{code} removed")
+
+
+def _check_compare(outdir: Path, fails: list[str], expected: dict,
+                   collect: dict) -> None:
+    inp = Input(waist=180.0, method="segmented", ll=5.0,
+                landing_support="wall", wall_thickness=100.0,
+                masonry_unit=5.0, mortar="M1")       # thin wall: padstones required
+    base_res = design(inp)
+    cmp = compare(inp)
+
+    _check(base_res, outdir, fails, "compare", expected, collect, compare=cmp)
+
+    for key in sheet_mod.OPTION_LABELS:
+        opt = cmp.get(key) or {}
+        if "result" not in opt:
+            fails.append(f"{key}: no result payload for a per-option tree")
+            continue
+        written = sheet_mod.write(opt["result"], outdir / f"option-{key[7].upper()}",
+                                  compare=cmp)
+        if tuple(sorted(written)) != sheet_mod.EXPECTED_CODES:
+            fails.append(f"{key}: option tree incomplete {sorted(written)}")
+
+    reg = sheet_mod.build(base_res, cmp)[-1]
+    for key in sheet_mod.OPTION_LABELS:
+        if not any(row[0].startswith(f"Option {sheet_mod.OPTION_LABELS[key]}")
+                   for row in reg.lines):
+            fails.append(f"compare register: no row for {key}")
+    if reg.verdict not in ("PASS", "FAIL"):
+        fails.append(f"compare register: bad verdict {reg.verdict}")
+    if not any(r[0] == "RECOMMENDATION" for r in reg.lines):
+        fails.append("compare register: recommendation row missing")
+    _verdict_invariants(cmp, fails)
 
 
 def main() -> int:
@@ -180,17 +216,7 @@ def main() -> int:
         if wall_sheets[code].verdict != "N/A":
             fails.append(f"wall case: {code} should be NOT APPLICABLE")
 
-    cmp = compare(Input(waist=180.0, method="segmented", end_hook=True))
-    reg = sheet_mod.build(beam, cmp)[-1]
-    for key in sheet_mod.OPTION_LABELS:
-        if not any(row[0].startswith(f"Option {sheet_mod.OPTION_LABELS[key]}")
-                   for row in reg.lines):
-            fails.append(f"compare register: no row for {key}")
-    if reg.verdict not in ("PASS", "FAIL"):
-        fails.append(f"compare register: bad verdict {reg.verdict}")
-    if not any(r[0] == "RECOMMENDATION" for r in reg.lines):
-        fails.append("compare register: recommendation row missing")
-    _verdict_invariants(cmp, fails)
+    _check_compare(base / "compare", fails, expected, collect)
 
     if args.pdf:
         try:

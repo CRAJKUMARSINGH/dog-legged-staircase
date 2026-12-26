@@ -91,6 +91,29 @@ def template_hash(s: Sheet) -> str:
     return h.hexdigest()[:16]
 
 
+_REGISTER_FIXED = {"PADSTONE", "OPTIONS — SIDE BY SIDE", "RECOMMENDATION",
+                   "OVERALL"}
+
+
+def register_hash(s: Sheet) -> str:
+    """Stable hash of the register's fixed rows and option labels.
+
+    Check names and values vary run to run, so only the structural rows are
+    hashed: a dropped option or a lost RECOMMENDATION row still trips the gate.
+    """
+    h = hashlib.sha256()
+    for part in (s.code, s.title, s.element, s.clause):
+        h.update(_shape(part).encode())
+        h.update(b"\x1f")
+    for item, expr, _val, unit, ref in s.lines:
+        if not (item in _REGISTER_FIXED or item.startswith("Option ")):
+            continue
+        for part in (item, expr, unit, ref):
+            h.update(_shape(part).encode())
+            h.update(b"\x1f")
+    return h.hexdigest()[:16]
+
+
 EXPECTED_CODES = tuple(f"CS-{i:02d}" for i in range(1, 20))
 
 OPTION_LABELS = {

@@ -34,6 +34,9 @@ jobs:
           sys.exit(f"hash file edited by hand (v{m['version']})" if got != m["sha256"] else 0)
           PY
 
+      - name: committed case trees are not stale
+        run: python tools/check_case_outputs.py
+
       - name: workbook carries the same sheet set
         run: |
           python excel/build_workbook.py
