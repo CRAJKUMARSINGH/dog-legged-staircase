@@ -1,0 +1,13 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-15  LANDING BEAM — SHEAR AND STIRRUPS  [Beam]  ref 26.5.1.6, 40.4  WARN
+----------------------------------------------------------------------------------------------------
+PURPOSE: Stirrups for the equivalent shear, with minimum steel satisfied.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Equivalent shear            Ve                                        376.05 kN      41.3.1
+Stirrups                    adopted                             T8 2L @ 75 c/c -       26.5.1.6
+Bearing stress              at support                                 1.250 N/mm2   34.4
+Anchorage                   available                                    328 mm      26.2.3.3
+Anchorage required          Ld / 3                                       242 mm      26.2.3.3

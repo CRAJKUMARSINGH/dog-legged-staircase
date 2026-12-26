@@ -1,0 +1,4327 @@
+{
+  "input": {
+    "floor_height": 3300,
+    "target_riser": 150,
+    "tread": 300,
+    "landing_width": 1200,
+    "flight_width": 1500,
+    "waist": 200,
+    "fck": 30,
+    "fy": 500,
+    "ll": 3.0,
+    "finish": 1.0,
+    "cover": 30,
+    "main_dia": 12,
+    "dist_dia": 8,
+    "support": "simply_supported",
+    "method": "segmented",
+    "landing_thickness": null,
+    "landing_support": "beam",
+    "wall_thickness": 230,
+    "wall_load": 0.0,
+    "beam_span": 3400,
+    "beam_width": 300,
+    "beam_depth": 650,
+    "beam_main_dia": 16,
+    "stirrup_dia": 8,
+    "monolithic": true,
+    "end_hook": true,
+    "masonry_unit": 7.5,
+    "mortar": "M2",
+    "column_width": 300,
+    "column_depth": 450,
+    "column_height": 3300,
+    "column_bar": 16
+  },
+  "flight": {
+    "mu": 29.05,
+    "main": "T12 @ 250 c/c",
+    "distribution": "T8 @ 200 c/c",
+    "ld": 25.6,
+    "ld_allowable": 37.0
+  },
+  "option_a": {
+    "verdict": "PASS",
+    "fails": [],
+    "landing": {
+      "thickness": 200,
+      "span": 1500,
+      "wu": 13.5,
+      "mu": 3.8,
+      "d": 165.0,
+      "ast_required": 53.0,
+      "main": "T10 @ 300 c/c",
+      "distribution": "T8 @ 200 c/c",
+      "tv": 0.061,
+      "tau_c_design": 0.356
+    },
+    "wall_bearing": {
+      "stress": 0.154,
+      "limit": 13.5
+    },
+    "masonry": {
+      "stress": 0.103,
+      "permissible": 0.7,
+      "utilisation": 0.147,
+      "factors": {
+        "fb": 0.7,
+        "Kp": 1.0,
+        "Ka": 1.0
+      }
+    },
+    "padstone": null,
+    "beam": null,
+    "result": {
+      "ok": true,
+      "input": {
+        "floor_height": 3300,
+        "target_riser": 150,
+        "tread": 300,
+        "landing_width": 1200,
+        "flight_width": 1500,
+        "waist": 200,
+        "fck": 30,
+        "fy": 500,
+        "ll": 3.0,
+        "finish": 1.0,
+        "cover": 30,
+        "main_dia": 12,
+        "dist_dia": 8,
+        "support": "simply_supported",
+        "method": "segmented",
+        "landing_thickness": null,
+        "landing_support": "wall",
+        "wall_thickness": 230,
+        "wall_load": 0.0,
+        "beam_span": 3400,
+        "beam_width": 300,
+        "beam_depth": 650,
+        "beam_main_dia": 16,
+        "stirrup_dia": 8,
+        "monolithic": false,
+        "end_hook": true,
+        "masonry_unit": 7.5,
+        "mortar": "M2",
+        "column_width": 300,
+        "column_depth": 450,
+        "column_height": 3300,
+        "column_bar": 16
+      },
+      "geometry": {
+        "risers": 22,
+        "riser": 150.0,
+        "treads_per_flight": 10,
+        "going": 3000,
+        "span": 4200,
+        "waist": 200,
+        "slope_factor": 1.118
+      },
+      "loads": {
+        "dl": 8.47,
+        "ll": 3.0,
+        "wu": 17.2
+      },
+      "flight_reaction": 35.48,
+      "flexure": {
+        "mu": 29.05,
+        "d": 164.0,
+        "ast_required": 426.0,
+        "ast_min": 240.0,
+        "main": "T12 @ 250 c/c",
+        "distribution": "T8 @ 200 c/c"
+      },
+      "shear": {
+        "vu": 35.48,
+        "tv": 0.216,
+        "tau_c_design": 0.46
+      },
+      "deflection": {
+        "ld": 25.6,
+        "allowable": 37.0,
+        "kt_required": 1.28
+      },
+      "development_length": 544.0,
+      "landing": {
+        "thickness": 200,
+        "span": 1500,
+        "wu": 13.5,
+        "mu": 3.8,
+        "d": 165.0,
+        "ast_required": 53.0,
+        "main": "T10 @ 300 c/c",
+        "distribution": "T8 @ 200 c/c",
+        "tv": 0.061,
+        "tau_c_design": 0.356
+      },
+      "beam": null,
+      "wall_bearing": {
+        "stress": 0.154,
+        "limit": 13.5
+      },
+      "checks": [
+        {
+          "name": "2R+T within 550-700 mm",
+          "actual": 600.0,
+          "limit": "550-700",
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-02"
+        },
+        {
+          "name": "Riser within 150-190 mm",
+          "actual": 150.0,
+          "limit": "150-190",
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-02"
+        },
+        {
+          "name": "Tread within 250-300 mm",
+          "actual": 300,
+          "limit": "250-300",
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-02"
+        },
+        {
+          "name": "Waist >= span/25",
+          "actual": 200,
+          "limit": 168.0,
+          "status": "WARN",
+          "clause": "",
+          "sheet": "CS-04"
+        },
+        {
+          "name": "Flight singly reinforced",
+          "actual": 0.036,
+          "limit": 0.1336,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-06"
+        },
+        {
+          "name": "Flight Ast provided >= required",
+          "actual": 452.0,
+          "limit": 426.0,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-07"
+        },
+        {
+          "name": "Flight main spacing <= min(3d,300)",
+          "actual": 250,
+          "limit": 300,
+          "status": "PASS",
+          "clause": "26.3.3",
+          "sheet": "CS-07"
+        },
+        {
+          "name": "Flight distribution >= 0.12%",
+          "actual": 251.0,
+          "limit": 240.0,
+          "status": "PASS",
+          "clause": "26.5.2.1",
+          "sheet": "CS-08"
+        },
+        {
+          "name": "Flight dist spacing <= min(5d,450)",
+          "actual": 200,
+          "limit": 450,
+          "status": "PASS",
+          "clause": "26.3.3",
+          "sheet": "CS-08"
+        },
+        {
+          "name": "Flight tau_v <= k.tau_c",
+          "actual": 0.216,
+          "limit": 0.46,
+          "status": "PASS",
+          "clause": "40.2",
+          "sheet": "CS-09"
+        },
+        {
+          "name": "Flight L/d <= basic.Kt",
+          "actual": 25.6,
+          "limit": 37.0,
+          "status": "PASS",
+          "clause": "23.2.1",
+          "sheet": "CS-10"
+        },
+        {
+          "name": "Landing thickness >= span/25",
+          "actual": 200,
+          "limit": 60.0,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Landing singly reinforced",
+          "actual": 0.0046,
+          "limit": 0.1336,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Landing Ast provided >= required",
+          "actual": 262.0,
+          "limit": 240.0,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Landing main spacing <= min(3d,300)",
+          "actual": 300,
+          "limit": 300,
+          "status": "PASS",
+          "clause": "26.3.3",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Landing distribution >= 0.12%",
+          "actual": 251.0,
+          "limit": 240.0,
+          "status": "PASS",
+          "clause": "26.5.2.1",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Landing tau_v <= k.tau_c",
+          "actual": 0.061,
+          "limit": 0.356,
+          "status": "PASS",
+          "clause": "40.2",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Wall bearing stress <= 0.45 fck",
+          "actual": 0.15,
+          "limit": 13.5,
+          "status": "PASS",
+          "clause": "34.4",
+          "sheet": "CS-16"
+        },
+        {
+          "name": "Wall thickness >= 200",
+          "actual": 230,
+          "limit": "200",
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-16"
+        },
+        {
+          "name": "Ld/3 <= wall thickness",
+          "actual": 181.0,
+          "limit": 230,
+          "status": "WARN",
+          "clause": "26.2.3.3",
+          "sheet": "CS-11"
+        }
+      ],
+      "masonry": {
+        "stress": 0.103,
+        "permissible": 0.7,
+        "utilisation": 0.147,
+        "factors": {
+          "fb": 0.7,
+          "Kp": 1.0,
+          "Ka": 1.0
+        }
+      },
+      "ends": []
+    },
+    "ends": [],
+    "materials": {
+      "concrete_m3": 0.0,
+      "steel_kg": 0.0
+    },
+    "checks": [
+      {
+        "name": "2R+T within 550-700 mm",
+        "actual": 600.0,
+        "limit": "550-700",
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-02"
+      },
+      {
+        "name": "Riser within 150-190 mm",
+        "actual": 150.0,
+        "limit": "150-190",
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-02"
+      },
+      {
+        "name": "Tread within 250-300 mm",
+        "actual": 300,
+        "limit": "250-300",
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-02"
+      },
+      {
+        "name": "Waist >= span/25",
+        "actual": 200,
+        "limit": 168.0,
+        "status": "WARN",
+        "clause": "",
+        "sheet": "CS-04"
+      },
+      {
+        "name": "Flight singly reinforced",
+        "actual": 0.036,
+        "limit": 0.1336,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-06"
+      },
+      {
+        "name": "Flight Ast provided >= required",
+        "actual": 452.0,
+        "limit": 426.0,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-07"
+      },
+      {
+        "name": "Flight main spacing <= min(3d,300)",
+        "actual": 250,
+        "limit": 300,
+        "status": "PASS",
+        "clause": "26.3.3",
+        "sheet": "CS-07"
+      },
+      {
+        "name": "Flight distribution >= 0.12%",
+        "actual": 251.0,
+        "limit": 240.0,
+        "status": "PASS",
+        "clause": "26.5.2.1",
+        "sheet": "CS-08"
+      },
+      {
+        "name": "Flight dist spacing <= min(5d,450)",
+        "actual": 200,
+        "limit": 450,
+        "status": "PASS",
+        "clause": "26.3.3",
+        "sheet": "CS-08"
+      },
+      {
+        "name": "Flight tau_v <= k.tau_c",
+        "actual": 0.216,
+        "limit": 0.46,
+        "status": "PASS",
+        "clause": "40.2",
+        "sheet": "CS-09"
+      },
+      {
+        "name": "Flight L/d <= basic.Kt",
+        "actual": 25.6,
+        "limit": 37.0,
+        "status": "PASS",
+        "clause": "23.2.1",
+        "sheet": "CS-10"
+      },
+      {
+        "name": "Landing thickness >= span/25",
+        "actual": 200,
+        "limit": 60.0,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "Landing singly reinforced",
+        "actual": 0.0046,
+        "limit": 0.1336,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "Landing Ast provided >= required",
+        "actual": 262.0,
+        "limit": 240.0,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "Landing main spacing <= min(3d,300)",
+        "actual": 300,
+        "limit": 300,
+        "status": "PASS",
+        "clause": "26.3.3",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "Landing distribution >= 0.12%",
+        "actual": 251.0,
+        "limit": 240.0,
+        "status": "PASS",
+        "clause": "26.5.2.1",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "Landing tau_v <= k.tau_c",
+        "actual": 0.061,
+        "limit": 0.356,
+        "status": "PASS",
+        "clause": "40.2",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "Wall bearing stress <= 0.45 fck",
+        "actual": 0.15,
+        "limit": 13.5,
+        "status": "PASS",
+        "clause": "34.4",
+        "sheet": "CS-16"
+      },
+      {
+        "name": "Wall thickness >= 200",
+        "actual": 230,
+        "limit": "200",
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-16"
+      },
+      {
+        "name": "Ld/3 <= wall thickness",
+        "actual": 181.0,
+        "limit": 230,
+        "status": "WARN",
+        "clause": "26.2.3.3",
+        "sheet": "CS-11"
+      },
+      {
+        "name": "A/Masonry bearing <= permissible",
+        "actual": 0.103,
+        "limit": 0.7,
+        "status": "PASS",
+        "clause": "IS 1905 5.4",
+        "sheet": "CS-16"
+      },
+      {
+        "name": "A/Masonry utilisation <= 100%",
+        "actual": "15%",
+        "limit": "100%",
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-16"
+      }
+    ]
+  },
+  "option_b": {
+    "verdict": "PASS",
+    "fails": [],
+    "landing": {
+      "thickness": 200,
+      "span": 1500,
+      "wu": 13.5,
+      "mu": 3.8,
+      "d": 165.0,
+      "ast_required": 53.0,
+      "main": "T10 @ 300 c/c",
+      "distribution": "T8 @ 200 c/c",
+      "tv": 0.061,
+      "tau_c_design": 0.356
+    },
+    "wall_bearing": null,
+    "beam": {
+      "span": 3400,
+      "width": 300,
+      "depth": 650,
+      "stirrup_dia": 8,
+      "flight_reaction": 35.48,
+      "wu": 50.89,
+      "mu_flex": 73.54,
+      "mu_total": 169.77,
+      "vu": 86.52,
+      "tu": 54.29,
+      "mt": 96.23,
+      "ve": 376.05,
+      "d": 604.0,
+      "ast_required": 690.0,
+      "ast_provided": 804.0,
+      "main": "4-T16",
+      "stirrups": "T8 2L @ 75 c/c",
+      "tv": 2.075,
+      "tau_c": 0.471,
+      "tau_c_max": 3.5,
+      "bearing": 1.25,
+      "ld": 725.0,
+      "anchorage": 328.0
+    },
+    "ends": [
+      {
+        "kind": "column",
+        "data": {
+          "size": "300x450",
+          "pu": 86.5,
+          "mu_design": 30.16,
+          "mu_capacity": 112.46,
+          "mu_y": 1.73,
+          "e_min": 20.0,
+          "bars": "6-T16",
+          "asc_provided": 1206.0,
+          "ties": "T8 @ 256 c/c",
+          "biaxial": null
+        },
+        "checks": [
+          {
+            "name": "Column slenderness le/D <= 12",
+            "actual": 7.3,
+            "limit": "12",
+            "status": "PASS",
+            "clause": "25.3",
+            "sheet": ""
+          },
+          {
+            "name": "Pu within axial capacity",
+            "actual": 86.5,
+            "limit": 2024.1,
+            "status": "PASS",
+            "clause": "39.3",
+            "sheet": ""
+          },
+          {
+            "name": "Mu design <= interaction capacity",
+            "actual": 30.16,
+            "limit": 112.46,
+            "status": "PASS",
+            "clause": "39.6",
+            "sheet": ""
+          },
+          {
+            "name": "Column steel within 0.8-6%",
+            "actual": 1206.0,
+            "limit": "1080.0-8100.0",
+            "status": "PASS",
+            "clause": "26.5.3.1",
+            "sheet": ""
+          },
+          {
+            "name": "Column min dimension >= 200",
+            "actual": 300,
+            "limit": "200",
+            "status": "PASS",
+            "clause": "",
+            "sheet": ""
+          },
+          {
+            "name": "Tie dia >= max(5, phi/4)",
+            "actual": 8,
+            "limit": 5,
+            "status": "PASS",
+            "clause": "26.5.3.2",
+            "sheet": ""
+          },
+          {
+            "name": "Tie spacing <= least dim/16phi",
+            "actual": 256,
+            "limit": 256,
+            "status": "PASS",
+            "clause": "26.5.3.2",
+            "sheet": ""
+          }
+        ]
+      },
+      {
+        "kind": "column",
+        "data": {
+          "size": "300x450",
+          "pu": 86.5,
+          "mu_design": 30.16,
+          "mu_capacity": 112.46,
+          "mu_y": 1.73,
+          "e_min": 20.0,
+          "bars": "6-T16",
+          "asc_provided": 1206.0,
+          "ties": "T8 @ 256 c/c",
+          "biaxial": null
+        },
+        "checks": [
+          {
+            "name": "Column slenderness le/D <= 12",
+            "actual": 7.3,
+            "limit": "12",
+            "status": "PASS",
+            "clause": "25.3",
+            "sheet": ""
+          },
+          {
+            "name": "Pu within axial capacity",
+            "actual": 86.5,
+            "limit": 2024.1,
+            "status": "PASS",
+            "clause": "39.3",
+            "sheet": ""
+          },
+          {
+            "name": "Mu design <= interaction capacity",
+            "actual": 30.16,
+            "limit": 112.46,
+            "status": "PASS",
+            "clause": "39.6",
+            "sheet": ""
+          },
+          {
+            "name": "Column steel within 0.8-6%",
+            "actual": 1206.0,
+            "limit": "1080.0-8100.0",
+            "status": "PASS",
+            "clause": "26.5.3.1",
+            "sheet": ""
+          },
+          {
+            "name": "Column min dimension >= 200",
+            "actual": 300,
+            "limit": "200",
+            "status": "PASS",
+            "clause": "",
+            "sheet": ""
+          },
+          {
+            "name": "Tie dia >= max(5, phi/4)",
+            "actual": 8,
+            "limit": 5,
+            "status": "PASS",
+            "clause": "26.5.3.2",
+            "sheet": ""
+          },
+          {
+            "name": "Tie spacing <= least dim/16phi",
+            "actual": 256,
+            "limit": 256,
+            "status": "PASS",
+            "clause": "26.5.3.2",
+            "sheet": ""
+          }
+        ]
+      }
+    ],
+    "padstone": null,
+    "result": {
+      "ok": true,
+      "input": {
+        "floor_height": 3300,
+        "target_riser": 150,
+        "tread": 300,
+        "landing_width": 1200,
+        "flight_width": 1500,
+        "waist": 200,
+        "fck": 30,
+        "fy": 500,
+        "ll": 3.0,
+        "finish": 1.0,
+        "cover": 30,
+        "main_dia": 12,
+        "dist_dia": 8,
+        "support": "simply_supported",
+        "method": "segmented",
+        "landing_thickness": null,
+        "landing_support": "beam",
+        "wall_thickness": 230,
+        "wall_load": 0.0,
+        "beam_span": 3400,
+        "beam_width": 300,
+        "beam_depth": 650,
+        "beam_main_dia": 16,
+        "stirrup_dia": 8,
+        "monolithic": true,
+        "end_hook": true,
+        "masonry_unit": 7.5,
+        "mortar": "M2",
+        "column_width": 300,
+        "column_depth": 450,
+        "column_height": 3300,
+        "column_bar": 16
+      },
+      "geometry": {
+        "risers": 22,
+        "riser": 150.0,
+        "treads_per_flight": 10,
+        "going": 3000,
+        "span": 4200,
+        "waist": 200,
+        "slope_factor": 1.118
+      },
+      "loads": {
+        "dl": 8.47,
+        "ll": 3.0,
+        "wu": 17.2
+      },
+      "flight_reaction": 35.48,
+      "flexure": {
+        "mu": 29.05,
+        "d": 164.0,
+        "ast_required": 426.0,
+        "ast_min": 240.0,
+        "main": "T12 @ 250 c/c",
+        "distribution": "T8 @ 200 c/c"
+      },
+      "shear": {
+        "vu": 35.48,
+        "tv": 0.216,
+        "tau_c_design": 0.46
+      },
+      "deflection": {
+        "ld": 25.6,
+        "allowable": 37.0,
+        "kt_required": 1.28
+      },
+      "development_length": 544.0,
+      "landing": {
+        "thickness": 200,
+        "span": 1500,
+        "wu": 13.5,
+        "mu": 3.8,
+        "d": 165.0,
+        "ast_required": 53.0,
+        "main": "T10 @ 300 c/c",
+        "distribution": "T8 @ 200 c/c",
+        "tv": 0.061,
+        "tau_c_design": 0.356
+      },
+      "beam": {
+        "span": 3400,
+        "width": 300,
+        "depth": 650,
+        "stirrup_dia": 8,
+        "flight_reaction": 35.48,
+        "wu": 50.89,
+        "mu_flex": 73.54,
+        "mu_total": 169.77,
+        "vu": 86.52,
+        "tu": 54.29,
+        "mt": 96.23,
+        "ve": 376.05,
+        "d": 604.0,
+        "ast_required": 690.0,
+        "ast_provided": 804.0,
+        "main": "4-T16",
+        "stirrups": "T8 2L @ 75 c/c",
+        "tv": 2.075,
+        "tau_c": 0.471,
+        "tau_c_max": 3.5,
+        "bearing": 1.25,
+        "ld": 725.0,
+        "anchorage": 328.0
+      },
+      "wall_bearing": null,
+      "checks": [
+        {
+          "name": "2R+T within 550-700 mm",
+          "actual": 600.0,
+          "limit": "550-700",
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-02"
+        },
+        {
+          "name": "Riser within 150-190 mm",
+          "actual": 150.0,
+          "limit": "150-190",
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-02"
+        },
+        {
+          "name": "Tread within 250-300 mm",
+          "actual": 300,
+          "limit": "250-300",
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-02"
+        },
+        {
+          "name": "Waist >= span/25",
+          "actual": 200,
+          "limit": 168.0,
+          "status": "WARN",
+          "clause": "",
+          "sheet": "CS-04"
+        },
+        {
+          "name": "Flight singly reinforced",
+          "actual": 0.036,
+          "limit": 0.1336,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-06"
+        },
+        {
+          "name": "Flight Ast provided >= required",
+          "actual": 452.0,
+          "limit": 426.0,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-07"
+        },
+        {
+          "name": "Flight main spacing <= min(3d,300)",
+          "actual": 250,
+          "limit": 300,
+          "status": "PASS",
+          "clause": "26.3.3",
+          "sheet": "CS-07"
+        },
+        {
+          "name": "Flight distribution >= 0.12%",
+          "actual": 251.0,
+          "limit": 240.0,
+          "status": "PASS",
+          "clause": "26.5.2.1",
+          "sheet": "CS-08"
+        },
+        {
+          "name": "Flight dist spacing <= min(5d,450)",
+          "actual": 200,
+          "limit": 450,
+          "status": "PASS",
+          "clause": "26.3.3",
+          "sheet": "CS-08"
+        },
+        {
+          "name": "Flight tau_v <= k.tau_c",
+          "actual": 0.216,
+          "limit": 0.46,
+          "status": "PASS",
+          "clause": "40.2",
+          "sheet": "CS-09"
+        },
+        {
+          "name": "Flight L/d <= basic.Kt",
+          "actual": 25.6,
+          "limit": 37.0,
+          "status": "PASS",
+          "clause": "23.2.1",
+          "sheet": "CS-10"
+        },
+        {
+          "name": "Landing thickness >= span/25",
+          "actual": 200,
+          "limit": 60.0,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Landing singly reinforced",
+          "actual": 0.0046,
+          "limit": 0.1336,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Landing Ast provided >= required",
+          "actual": 262.0,
+          "limit": 240.0,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Landing main spacing <= min(3d,300)",
+          "actual": 300,
+          "limit": 300,
+          "status": "PASS",
+          "clause": "26.3.3",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Landing distribution >= 0.12%",
+          "actual": 251.0,
+          "limit": 240.0,
+          "status": "PASS",
+          "clause": "26.5.2.1",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Landing tau_v <= k.tau_c",
+          "actual": 0.061,
+          "limit": 0.356,
+          "status": "PASS",
+          "clause": "40.2",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Beam singly reinforced",
+          "actual": 0.0517,
+          "limit": 0.1336,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-13"
+        },
+        {
+          "name": "Beam Ast within min/max",
+          "actual": 804.0,
+          "limit": "308.0-7800.0",
+          "status": "PASS",
+          "clause": "26.5.1",
+          "sheet": "CS-13"
+        },
+        {
+          "name": "Beam tau_ve <= tau_c,max",
+          "actual": 2.075,
+          "limit": 3.5,
+          "status": "PASS",
+          "clause": "41.3.1",
+          "sheet": "CS-15"
+        },
+        {
+          "name": "Beam bearing stress <= 0.45 fck",
+          "actual": 1.25,
+          "limit": 13.5,
+          "status": "PASS",
+          "clause": "34.4",
+          "sheet": "CS-16"
+        },
+        {
+          "name": "Beam stirrup sv <= 0.75d / 300",
+          "actual": 75,
+          "limit": 300,
+          "status": "PASS",
+          "clause": "26.5.1.5",
+          "sheet": "CS-15"
+        },
+        {
+          "name": "Anchorage at support >= Ld/3",
+          "actual": 328.0,
+          "limit": 242.0,
+          "status": "WARN",
+          "clause": "26.2.3.3",
+          "sheet": "CS-13"
+        },
+        {
+          "name": "Torsion reinforcement present",
+          "actual": "Mt included",
+          "limit": "n/a",
+          "status": "PASS",
+          "clause": "41.3.2",
+          "sheet": "CS-14"
+        }
+      ],
+      "ends": [
+        {
+          "kind": "column",
+          "data": {
+            "size": "300x450",
+            "pu": 86.5,
+            "mu_design": 30.16,
+            "mu_capacity": 112.46,
+            "mu_y": 1.73,
+            "e_min": 20.0,
+            "bars": "6-T16",
+            "asc_provided": 1206.0,
+            "ties": "T8 @ 256 c/c",
+            "biaxial": null
+          }
+        },
+        {
+          "kind": "column",
+          "data": {
+            "size": "300x450",
+            "pu": 86.5,
+            "mu_design": 30.16,
+            "mu_capacity": 112.46,
+            "mu_y": 1.73,
+            "e_min": 20.0,
+            "bars": "6-T16",
+            "asc_provided": 1206.0,
+            "ties": "T8 @ 256 c/c",
+            "biaxial": null
+          }
+        }
+      ]
+    },
+    "mu_unbalanced": 30.16,
+    "materials": {
+      "concrete_m3": 0.663,
+      "steel_kg": 58.3
+    },
+    "checks": [
+      {
+        "name": "B/2R+T within 550-700 mm",
+        "actual": 600.0,
+        "limit": "550-700",
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-02"
+      },
+      {
+        "name": "B/Riser within 150-190 mm",
+        "actual": 150.0,
+        "limit": "150-190",
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-02"
+      },
+      {
+        "name": "B/Tread within 250-300 mm",
+        "actual": 300,
+        "limit": "250-300",
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-02"
+      },
+      {
+        "name": "B/Waist >= span/25",
+        "actual": 200,
+        "limit": 168.0,
+        "status": "WARN",
+        "clause": "",
+        "sheet": "CS-04"
+      },
+      {
+        "name": "B/Flight singly reinforced",
+        "actual": 0.036,
+        "limit": 0.1336,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-06"
+      },
+      {
+        "name": "B/Flight Ast provided >= required",
+        "actual": 452.0,
+        "limit": 426.0,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-07"
+      },
+      {
+        "name": "B/Flight main spacing <= min(3d,300)",
+        "actual": 250,
+        "limit": 300,
+        "status": "PASS",
+        "clause": "26.3.3",
+        "sheet": "CS-07"
+      },
+      {
+        "name": "B/Flight distribution >= 0.12%",
+        "actual": 251.0,
+        "limit": 240.0,
+        "status": "PASS",
+        "clause": "26.5.2.1",
+        "sheet": "CS-08"
+      },
+      {
+        "name": "B/Flight dist spacing <= min(5d,450)",
+        "actual": 200,
+        "limit": 450,
+        "status": "PASS",
+        "clause": "26.3.3",
+        "sheet": "CS-08"
+      },
+      {
+        "name": "B/Flight tau_v <= k.tau_c",
+        "actual": 0.216,
+        "limit": 0.46,
+        "status": "PASS",
+        "clause": "40.2",
+        "sheet": "CS-09"
+      },
+      {
+        "name": "B/Flight L/d <= basic.Kt",
+        "actual": 25.6,
+        "limit": 37.0,
+        "status": "PASS",
+        "clause": "23.2.1",
+        "sheet": "CS-10"
+      },
+      {
+        "name": "B/Landing thickness >= span/25",
+        "actual": 200,
+        "limit": 60.0,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "B/Landing singly reinforced",
+        "actual": 0.0046,
+        "limit": 0.1336,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "B/Landing Ast provided >= required",
+        "actual": 262.0,
+        "limit": 240.0,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "B/Landing main spacing <= min(3d,300)",
+        "actual": 300,
+        "limit": 300,
+        "status": "PASS",
+        "clause": "26.3.3",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "B/Landing distribution >= 0.12%",
+        "actual": 251.0,
+        "limit": 240.0,
+        "status": "PASS",
+        "clause": "26.5.2.1",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "B/Landing tau_v <= k.tau_c",
+        "actual": 0.061,
+        "limit": 0.356,
+        "status": "PASS",
+        "clause": "40.2",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "B/Beam singly reinforced",
+        "actual": 0.0517,
+        "limit": 0.1336,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-13"
+      },
+      {
+        "name": "B/Beam Ast within min/max",
+        "actual": 804.0,
+        "limit": "308.0-7800.0",
+        "status": "PASS",
+        "clause": "26.5.1",
+        "sheet": "CS-13"
+      },
+      {
+        "name": "B/Beam tau_ve <= tau_c,max",
+        "actual": 2.075,
+        "limit": 3.5,
+        "status": "PASS",
+        "clause": "41.3.1",
+        "sheet": "CS-15"
+      },
+      {
+        "name": "B/Beam bearing stress <= 0.45 fck",
+        "actual": 1.25,
+        "limit": 13.5,
+        "status": "PASS",
+        "clause": "34.4",
+        "sheet": "CS-16"
+      },
+      {
+        "name": "B/Beam stirrup sv <= 0.75d / 300",
+        "actual": 75,
+        "limit": 300,
+        "status": "PASS",
+        "clause": "26.5.1.5",
+        "sheet": "CS-15"
+      },
+      {
+        "name": "B/Anchorage at support >= Ld/3",
+        "actual": 328.0,
+        "limit": 242.0,
+        "status": "WARN",
+        "clause": "26.2.3.3",
+        "sheet": "CS-13"
+      },
+      {
+        "name": "B/Torsion reinforcement present",
+        "actual": "Mt included",
+        "limit": "n/a",
+        "status": "PASS",
+        "clause": "41.3.2",
+        "sheet": "CS-14"
+      },
+      {
+        "name": "B/column:Column slenderness le/D <= 12",
+        "actual": 7.3,
+        "limit": "12",
+        "status": "PASS",
+        "clause": "25.3",
+        "sheet": "CS-17"
+      },
+      {
+        "name": "B/column:Pu within axial capacity",
+        "actual": 86.5,
+        "limit": 2024.1,
+        "status": "PASS",
+        "clause": "39.3",
+        "sheet": "CS-17"
+      },
+      {
+        "name": "B/column:Mu design <= interaction capacity",
+        "actual": 30.16,
+        "limit": 112.46,
+        "status": "PASS",
+        "clause": "39.6",
+        "sheet": "CS-19"
+      },
+      {
+        "name": "B/column:Column steel within 0.8-6%",
+        "actual": 1206.0,
+        "limit": "1080.0-8100.0",
+        "status": "PASS",
+        "clause": "26.5.3.1",
+        "sheet": "CS-17"
+      },
+      {
+        "name": "B/column:Column min dimension >= 200",
+        "actual": 300,
+        "limit": "200",
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-17"
+      },
+      {
+        "name": "B/column:Tie dia >= max(5, phi/4)",
+        "actual": 8,
+        "limit": 5,
+        "status": "PASS",
+        "clause": "26.5.3.2",
+        "sheet": "CS-19"
+      },
+      {
+        "name": "B/column:Tie spacing <= least dim/16phi",
+        "actual": 256,
+        "limit": 256,
+        "status": "PASS",
+        "clause": "26.5.3.2",
+        "sheet": "CS-19"
+      },
+      {
+        "name": "B/column:Column slenderness le/D <= 12",
+        "actual": 7.3,
+        "limit": "12",
+        "status": "PASS",
+        "clause": "25.3",
+        "sheet": "CS-17"
+      },
+      {
+        "name": "B/column:Pu within axial capacity",
+        "actual": 86.5,
+        "limit": 2024.1,
+        "status": "PASS",
+        "clause": "39.3",
+        "sheet": "CS-17"
+      },
+      {
+        "name": "B/column:Mu design <= interaction capacity",
+        "actual": 30.16,
+        "limit": 112.46,
+        "status": "PASS",
+        "clause": "39.6",
+        "sheet": "CS-19"
+      },
+      {
+        "name": "B/column:Column steel within 0.8-6%",
+        "actual": 1206.0,
+        "limit": "1080.0-8100.0",
+        "status": "PASS",
+        "clause": "26.5.3.1",
+        "sheet": "CS-17"
+      },
+      {
+        "name": "B/column:Column min dimension >= 200",
+        "actual": 300,
+        "limit": "200",
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-17"
+      },
+      {
+        "name": "B/column:Tie dia >= max(5, phi/4)",
+        "actual": 8,
+        "limit": 5,
+        "status": "PASS",
+        "clause": "26.5.3.2",
+        "sheet": "CS-19"
+      },
+      {
+        "name": "B/column:Tie spacing <= least dim/16phi",
+        "actual": 256,
+        "limit": 256,
+        "status": "PASS",
+        "clause": "26.5.3.2",
+        "sheet": "CS-19"
+      }
+    ]
+  },
+  "option_c": {
+    "verdict": "FAIL",
+    "fails": [
+      "C/wall:Masonry bearing <= permissible",
+      "C/wall:Masonry utilisation <= 100%",
+      "C/wall:Padstone length <= 600",
+      "padstone: C/wall:Padstone length <= 600"
+    ],
+    "landing": {
+      "thickness": 200,
+      "span": 1500,
+      "wu": 13.5,
+      "mu": 3.8,
+      "d": 165.0,
+      "ast_required": 53.0,
+      "main": "T10 @ 300 c/c",
+      "distribution": "T8 @ 200 c/c",
+      "tv": 0.061,
+      "tau_c_design": 0.356
+    },
+    "wall_bearing": null,
+    "beam": {
+      "span": 3400,
+      "width": 300,
+      "depth": 650,
+      "stirrup_dia": 8,
+      "flight_reaction": 35.48,
+      "wu": 50.89,
+      "mu_flex": 73.54,
+      "mu_total": 169.77,
+      "vu": 86.52,
+      "tu": 54.29,
+      "mt": 96.23,
+      "ve": 376.05,
+      "d": 604.0,
+      "ast_required": 690.0,
+      "ast_provided": 804.0,
+      "main": "4-T16",
+      "stirrups": "T8 2L @ 75 c/c",
+      "tv": 2.075,
+      "tau_c": 0.471,
+      "tau_c_max": 3.5,
+      "bearing": 1.25,
+      "ld": 725.0,
+      "anchorage": 328.0
+    },
+    "ends": [
+      {
+        "kind": "column",
+        "data": {
+          "size": "300x450",
+          "pu": 86.5,
+          "mu_design": 30.16,
+          "mu_capacity": 112.46,
+          "mu_y": 1.73,
+          "e_min": 20.0,
+          "bars": "6-T16",
+          "asc_provided": 1206.0,
+          "ties": "T8 @ 256 c/c",
+          "biaxial": null
+        },
+        "checks": [
+          {
+            "name": "Column slenderness le/D <= 12",
+            "actual": 7.3,
+            "limit": "12",
+            "status": "PASS",
+            "clause": "25.3",
+            "sheet": ""
+          },
+          {
+            "name": "Pu within axial capacity",
+            "actual": 86.5,
+            "limit": 2024.1,
+            "status": "PASS",
+            "clause": "39.3",
+            "sheet": ""
+          },
+          {
+            "name": "Mu design <= interaction capacity",
+            "actual": 30.16,
+            "limit": 112.46,
+            "status": "PASS",
+            "clause": "39.6",
+            "sheet": ""
+          },
+          {
+            "name": "Column steel within 0.8-6%",
+            "actual": 1206.0,
+            "limit": "1080.0-8100.0",
+            "status": "PASS",
+            "clause": "26.5.3.1",
+            "sheet": ""
+          },
+          {
+            "name": "Column min dimension >= 200",
+            "actual": 300,
+            "limit": "200",
+            "status": "PASS",
+            "clause": "",
+            "sheet": ""
+          },
+          {
+            "name": "Tie dia >= max(5, phi/4)",
+            "actual": 8,
+            "limit": 5,
+            "status": "PASS",
+            "clause": "26.5.3.2",
+            "sheet": ""
+          },
+          {
+            "name": "Tie spacing <= least dim/16phi",
+            "actual": 256,
+            "limit": 256,
+            "status": "PASS",
+            "clause": "26.5.3.2",
+            "sheet": ""
+          }
+        ]
+      },
+      {
+        "kind": "wall",
+        "data": {
+          "masonry": {
+            "stress": 1.254,
+            "permissible": 0.517,
+            "utilisation": 2.427,
+            "factors": {
+              "fb": 0.7,
+              "Kp": 1.0,
+              "Ka": 0.738
+            }
+          },
+          "padstone": {
+            "required": true,
+            "length": 750,
+            "thickness": 225,
+            "masonry_stress": 0.502,
+            "permissible": 0.517
+          }
+        },
+        "checks": [
+          {
+            "name": "Masonry bearing <= permissible",
+            "actual": 1.254,
+            "limit": 0.517,
+            "status": "FAIL",
+            "clause": "IS 1905 5.4",
+            "sheet": ""
+          },
+          {
+            "name": "Masonry utilisation <= 100%",
+            "actual": "243%",
+            "limit": "100%",
+            "status": "FAIL",
+            "clause": "",
+            "sheet": ""
+          },
+          {
+            "name": "Padstone not required",
+            "actual": "yes",
+            "limit": "no",
+            "status": "WARN",
+            "clause": "IS 1905 5.4.3",
+            "sheet": ""
+          },
+          {
+            "name": "Masonry bearing on padstone <= permissible",
+            "actual": 0.502,
+            "limit": 0.517,
+            "status": "PASS",
+            "clause": "IS 1905 5.4",
+            "sheet": ""
+          },
+          {
+            "name": "Padstone bearing <= 0.45 fck",
+            "actual": 1.28,
+            "limit": 13.5,
+            "status": "PASS",
+            "clause": "34.4",
+            "sheet": ""
+          },
+          {
+            "name": "Padstone length <= 600",
+            "actual": 750,
+            "limit": "600",
+            "status": "FAIL",
+            "clause": "",
+            "sheet": ""
+          },
+          {
+            "name": "Torsion released at wall end",
+            "actual": "full Tu to column",
+            "limit": "\u2014",
+            "status": "WARN",
+            "clause": "41.3",
+            "sheet": "CS-14"
+          }
+        ]
+      }
+    ],
+    "padstone": null,
+    "result": {
+      "ok": true,
+      "input": {
+        "floor_height": 3300,
+        "target_riser": 150,
+        "tread": 300,
+        "landing_width": 1200,
+        "flight_width": 1500,
+        "waist": 200,
+        "fck": 30,
+        "fy": 500,
+        "ll": 3.0,
+        "finish": 1.0,
+        "cover": 30,
+        "main_dia": 12,
+        "dist_dia": 8,
+        "support": "simply_supported",
+        "method": "segmented",
+        "landing_thickness": null,
+        "landing_support": "beam",
+        "wall_thickness": 230,
+        "wall_load": 0.0,
+        "beam_span": 3400,
+        "beam_width": 300,
+        "beam_depth": 650,
+        "beam_main_dia": 16,
+        "stirrup_dia": 8,
+        "monolithic": true,
+        "end_hook": true,
+        "masonry_unit": 7.5,
+        "mortar": "M2",
+        "column_width": 300,
+        "column_depth": 450,
+        "column_height": 3300,
+        "column_bar": 16
+      },
+      "geometry": {
+        "risers": 22,
+        "riser": 150.0,
+        "treads_per_flight": 10,
+        "going": 3000,
+        "span": 4200,
+        "waist": 200,
+        "slope_factor": 1.118
+      },
+      "loads": {
+        "dl": 8.47,
+        "ll": 3.0,
+        "wu": 17.2
+      },
+      "flight_reaction": 35.48,
+      "flexure": {
+        "mu": 29.05,
+        "d": 164.0,
+        "ast_required": 426.0,
+        "ast_min": 240.0,
+        "main": "T12 @ 250 c/c",
+        "distribution": "T8 @ 200 c/c"
+      },
+      "shear": {
+        "vu": 35.48,
+        "tv": 0.216,
+        "tau_c_design": 0.46
+      },
+      "deflection": {
+        "ld": 25.6,
+        "allowable": 37.0,
+        "kt_required": 1.28
+      },
+      "development_length": 544.0,
+      "landing": {
+        "thickness": 200,
+        "span": 1500,
+        "wu": 13.5,
+        "mu": 3.8,
+        "d": 165.0,
+        "ast_required": 53.0,
+        "main": "T10 @ 300 c/c",
+        "distribution": "T8 @ 200 c/c",
+        "tv": 0.061,
+        "tau_c_design": 0.356
+      },
+      "beam": {
+        "span": 3400,
+        "width": 300,
+        "depth": 650,
+        "stirrup_dia": 8,
+        "flight_reaction": 35.48,
+        "wu": 50.89,
+        "mu_flex": 73.54,
+        "mu_total": 169.77,
+        "vu": 86.52,
+        "tu": 54.29,
+        "mt": 96.23,
+        "ve": 376.05,
+        "d": 604.0,
+        "ast_required": 690.0,
+        "ast_provided": 804.0,
+        "main": "4-T16",
+        "stirrups": "T8 2L @ 75 c/c",
+        "tv": 2.075,
+        "tau_c": 0.471,
+        "tau_c_max": 3.5,
+        "bearing": 1.25,
+        "ld": 725.0,
+        "anchorage": 328.0
+      },
+      "wall_bearing": null,
+      "checks": [
+        {
+          "name": "2R+T within 550-700 mm",
+          "actual": 600.0,
+          "limit": "550-700",
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-02"
+        },
+        {
+          "name": "Riser within 150-190 mm",
+          "actual": 150.0,
+          "limit": "150-190",
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-02"
+        },
+        {
+          "name": "Tread within 250-300 mm",
+          "actual": 300,
+          "limit": "250-300",
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-02"
+        },
+        {
+          "name": "Waist >= span/25",
+          "actual": 200,
+          "limit": 168.0,
+          "status": "WARN",
+          "clause": "",
+          "sheet": "CS-04"
+        },
+        {
+          "name": "Flight singly reinforced",
+          "actual": 0.036,
+          "limit": 0.1336,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-06"
+        },
+        {
+          "name": "Flight Ast provided >= required",
+          "actual": 452.0,
+          "limit": 426.0,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-07"
+        },
+        {
+          "name": "Flight main spacing <= min(3d,300)",
+          "actual": 250,
+          "limit": 300,
+          "status": "PASS",
+          "clause": "26.3.3",
+          "sheet": "CS-07"
+        },
+        {
+          "name": "Flight distribution >= 0.12%",
+          "actual": 251.0,
+          "limit": 240.0,
+          "status": "PASS",
+          "clause": "26.5.2.1",
+          "sheet": "CS-08"
+        },
+        {
+          "name": "Flight dist spacing <= min(5d,450)",
+          "actual": 200,
+          "limit": 450,
+          "status": "PASS",
+          "clause": "26.3.3",
+          "sheet": "CS-08"
+        },
+        {
+          "name": "Flight tau_v <= k.tau_c",
+          "actual": 0.216,
+          "limit": 0.46,
+          "status": "PASS",
+          "clause": "40.2",
+          "sheet": "CS-09"
+        },
+        {
+          "name": "Flight L/d <= basic.Kt",
+          "actual": 25.6,
+          "limit": 37.0,
+          "status": "PASS",
+          "clause": "23.2.1",
+          "sheet": "CS-10"
+        },
+        {
+          "name": "Landing thickness >= span/25",
+          "actual": 200,
+          "limit": 60.0,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Landing singly reinforced",
+          "actual": 0.0046,
+          "limit": 0.1336,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Landing Ast provided >= required",
+          "actual": 262.0,
+          "limit": 240.0,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Landing main spacing <= min(3d,300)",
+          "actual": 300,
+          "limit": 300,
+          "status": "PASS",
+          "clause": "26.3.3",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Landing distribution >= 0.12%",
+          "actual": 251.0,
+          "limit": 240.0,
+          "status": "PASS",
+          "clause": "26.5.2.1",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Landing tau_v <= k.tau_c",
+          "actual": 0.061,
+          "limit": 0.356,
+          "status": "PASS",
+          "clause": "40.2",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Beam singly reinforced",
+          "actual": 0.0517,
+          "limit": 0.1336,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-13"
+        },
+        {
+          "name": "Beam Ast within min/max",
+          "actual": 804.0,
+          "limit": "308.0-7800.0",
+          "status": "PASS",
+          "clause": "26.5.1",
+          "sheet": "CS-13"
+        },
+        {
+          "name": "Beam tau_ve <= tau_c,max",
+          "actual": 2.075,
+          "limit": 3.5,
+          "status": "PASS",
+          "clause": "41.3.1",
+          "sheet": "CS-15"
+        },
+        {
+          "name": "Beam bearing stress <= 0.45 fck",
+          "actual": 1.25,
+          "limit": 13.5,
+          "status": "PASS",
+          "clause": "34.4",
+          "sheet": "CS-16"
+        },
+        {
+          "name": "Beam stirrup sv <= 0.75d / 300",
+          "actual": 75,
+          "limit": 300,
+          "status": "PASS",
+          "clause": "26.5.1.5",
+          "sheet": "CS-15"
+        },
+        {
+          "name": "Anchorage at support >= Ld/3",
+          "actual": 328.0,
+          "limit": 242.0,
+          "status": "WARN",
+          "clause": "26.2.3.3",
+          "sheet": "CS-13"
+        },
+        {
+          "name": "Torsion reinforcement present",
+          "actual": "Mt included",
+          "limit": "n/a",
+          "status": "PASS",
+          "clause": "41.3.2",
+          "sheet": "CS-14"
+        }
+      ],
+      "ends": [
+        {
+          "kind": "column",
+          "data": {
+            "size": "300x450",
+            "pu": 86.5,
+            "mu_design": 30.16,
+            "mu_capacity": 112.46,
+            "mu_y": 1.73,
+            "e_min": 20.0,
+            "bars": "6-T16",
+            "asc_provided": 1206.0,
+            "ties": "T8 @ 256 c/c",
+            "biaxial": null
+          }
+        },
+        {
+          "kind": "wall",
+          "data": {
+            "masonry": {
+              "stress": 1.254,
+              "permissible": 0.517,
+              "utilisation": 2.427,
+              "factors": {
+                "fb": 0.7,
+                "Kp": 1.0,
+                "Ka": 0.738
+              }
+            },
+            "padstone": {
+              "required": true,
+              "length": 750,
+              "thickness": 225,
+              "masonry_stress": 0.502,
+              "permissible": 0.517
+            }
+          }
+        }
+      ]
+    },
+    "mu_unbalanced": 30.16,
+    "materials": {
+      "concrete_m3": 0.663,
+      "steel_kg": 58.3
+    },
+    "checks": [
+      {
+        "name": "C/2R+T within 550-700 mm",
+        "actual": 600.0,
+        "limit": "550-700",
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-02"
+      },
+      {
+        "name": "C/Riser within 150-190 mm",
+        "actual": 150.0,
+        "limit": "150-190",
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-02"
+      },
+      {
+        "name": "C/Tread within 250-300 mm",
+        "actual": 300,
+        "limit": "250-300",
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-02"
+      },
+      {
+        "name": "C/Waist >= span/25",
+        "actual": 200,
+        "limit": 168.0,
+        "status": "WARN",
+        "clause": "",
+        "sheet": "CS-04"
+      },
+      {
+        "name": "C/Flight singly reinforced",
+        "actual": 0.036,
+        "limit": 0.1336,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-06"
+      },
+      {
+        "name": "C/Flight Ast provided >= required",
+        "actual": 452.0,
+        "limit": 426.0,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-07"
+      },
+      {
+        "name": "C/Flight main spacing <= min(3d,300)",
+        "actual": 250,
+        "limit": 300,
+        "status": "PASS",
+        "clause": "26.3.3",
+        "sheet": "CS-07"
+      },
+      {
+        "name": "C/Flight distribution >= 0.12%",
+        "actual": 251.0,
+        "limit": 240.0,
+        "status": "PASS",
+        "clause": "26.5.2.1",
+        "sheet": "CS-08"
+      },
+      {
+        "name": "C/Flight dist spacing <= min(5d,450)",
+        "actual": 200,
+        "limit": 450,
+        "status": "PASS",
+        "clause": "26.3.3",
+        "sheet": "CS-08"
+      },
+      {
+        "name": "C/Flight tau_v <= k.tau_c",
+        "actual": 0.216,
+        "limit": 0.46,
+        "status": "PASS",
+        "clause": "40.2",
+        "sheet": "CS-09"
+      },
+      {
+        "name": "C/Flight L/d <= basic.Kt",
+        "actual": 25.6,
+        "limit": 37.0,
+        "status": "PASS",
+        "clause": "23.2.1",
+        "sheet": "CS-10"
+      },
+      {
+        "name": "C/Landing thickness >= span/25",
+        "actual": 200,
+        "limit": 60.0,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "C/Landing singly reinforced",
+        "actual": 0.0046,
+        "limit": 0.1336,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "C/Landing Ast provided >= required",
+        "actual": 262.0,
+        "limit": 240.0,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "C/Landing main spacing <= min(3d,300)",
+        "actual": 300,
+        "limit": 300,
+        "status": "PASS",
+        "clause": "26.3.3",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "C/Landing distribution >= 0.12%",
+        "actual": 251.0,
+        "limit": 240.0,
+        "status": "PASS",
+        "clause": "26.5.2.1",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "C/Landing tau_v <= k.tau_c",
+        "actual": 0.061,
+        "limit": 0.356,
+        "status": "PASS",
+        "clause": "40.2",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "C/Beam singly reinforced",
+        "actual": 0.0517,
+        "limit": 0.1336,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-13"
+      },
+      {
+        "name": "C/Beam Ast within min/max",
+        "actual": 804.0,
+        "limit": "308.0-7800.0",
+        "status": "PASS",
+        "clause": "26.5.1",
+        "sheet": "CS-13"
+      },
+      {
+        "name": "C/Beam tau_ve <= tau_c,max",
+        "actual": 2.075,
+        "limit": 3.5,
+        "status": "PASS",
+        "clause": "41.3.1",
+        "sheet": "CS-15"
+      },
+      {
+        "name": "C/Beam bearing stress <= 0.45 fck",
+        "actual": 1.25,
+        "limit": 13.5,
+        "status": "PASS",
+        "clause": "34.4",
+        "sheet": "CS-16"
+      },
+      {
+        "name": "C/Beam stirrup sv <= 0.75d / 300",
+        "actual": 75,
+        "limit": 300,
+        "status": "PASS",
+        "clause": "26.5.1.5",
+        "sheet": "CS-15"
+      },
+      {
+        "name": "C/Anchorage at support >= Ld/3",
+        "actual": 328.0,
+        "limit": 242.0,
+        "status": "WARN",
+        "clause": "26.2.3.3",
+        "sheet": "CS-13"
+      },
+      {
+        "name": "C/Torsion reinforcement present",
+        "actual": "Mt included",
+        "limit": "n/a",
+        "status": "PASS",
+        "clause": "41.3.2",
+        "sheet": "CS-14"
+      },
+      {
+        "name": "C/column:Column slenderness le/D <= 12",
+        "actual": 7.3,
+        "limit": "12",
+        "status": "PASS",
+        "clause": "25.3",
+        "sheet": "CS-17"
+      },
+      {
+        "name": "C/column:Pu within axial capacity",
+        "actual": 86.5,
+        "limit": 2024.1,
+        "status": "PASS",
+        "clause": "39.3",
+        "sheet": "CS-17"
+      },
+      {
+        "name": "C/column:Mu design <= interaction capacity",
+        "actual": 30.16,
+        "limit": 112.46,
+        "status": "PASS",
+        "clause": "39.6",
+        "sheet": "CS-19"
+      },
+      {
+        "name": "C/column:Column steel within 0.8-6%",
+        "actual": 1206.0,
+        "limit": "1080.0-8100.0",
+        "status": "PASS",
+        "clause": "26.5.3.1",
+        "sheet": "CS-17"
+      },
+      {
+        "name": "C/column:Column min dimension >= 200",
+        "actual": 300,
+        "limit": "200",
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-17"
+      },
+      {
+        "name": "C/column:Tie dia >= max(5, phi/4)",
+        "actual": 8,
+        "limit": 5,
+        "status": "PASS",
+        "clause": "26.5.3.2",
+        "sheet": "CS-19"
+      },
+      {
+        "name": "C/column:Tie spacing <= least dim/16phi",
+        "actual": 256,
+        "limit": 256,
+        "status": "PASS",
+        "clause": "26.5.3.2",
+        "sheet": "CS-19"
+      },
+      {
+        "name": "C/wall:Masonry bearing <= permissible",
+        "actual": 1.254,
+        "limit": 0.517,
+        "status": "FAIL",
+        "clause": "IS 1905 5.4",
+        "sheet": "CS-16"
+      },
+      {
+        "name": "C/wall:Masonry utilisation <= 100%",
+        "actual": "243%",
+        "limit": "100%",
+        "status": "FAIL",
+        "clause": "",
+        "sheet": "CS-16"
+      },
+      {
+        "name": "C/wall:Padstone not required",
+        "actual": "yes",
+        "limit": "no",
+        "status": "WARN",
+        "clause": "IS 1905 5.4.3",
+        "sheet": "CS-18"
+      },
+      {
+        "name": "C/wall:Masonry bearing on padstone <= permissible",
+        "actual": 0.502,
+        "limit": 0.517,
+        "status": "PASS",
+        "clause": "IS 1905 5.4",
+        "sheet": "CS-16"
+      },
+      {
+        "name": "C/wall:Padstone bearing <= 0.45 fck",
+        "actual": 1.28,
+        "limit": 13.5,
+        "status": "PASS",
+        "clause": "34.4",
+        "sheet": "CS-18"
+      },
+      {
+        "name": "C/wall:Padstone length <= 600",
+        "actual": 750,
+        "limit": "600",
+        "status": "FAIL",
+        "clause": "",
+        "sheet": "CS-18"
+      },
+      {
+        "name": "C/wall:Torsion released at wall end",
+        "actual": "full Tu to column",
+        "limit": "\u2014",
+        "status": "WARN",
+        "clause": "41.3",
+        "sheet": "CS-19"
+      }
+    ]
+  },
+  "option_d": {
+    "verdict": "FAIL",
+    "fails": [
+      "D/corner:Corner column steel >= 1%",
+      "D/corner:Corner column square",
+      "D/wall:Masonry bearing <= permissible",
+      "D/wall:Masonry utilisation <= 100%",
+      "D/wall:Padstone length <= 600",
+      "padstone: D/wall:Padstone length <= 600"
+    ],
+    "landing": {
+      "thickness": 200,
+      "span": 1500,
+      "wu": 13.5,
+      "mu": 3.8,
+      "d": 165.0,
+      "ast_required": 53.0,
+      "main": "T10 @ 300 c/c",
+      "distribution": "T8 @ 200 c/c",
+      "tv": 0.061,
+      "tau_c_design": 0.356
+    },
+    "wall_bearing": null,
+    "beam": {
+      "span": 3400,
+      "width": 300,
+      "depth": 650,
+      "stirrup_dia": 8,
+      "flight_reaction": 35.48,
+      "wu": 50.89,
+      "mu_flex": 73.54,
+      "mu_total": 169.77,
+      "vu": 86.52,
+      "tu": 54.29,
+      "mt": 96.23,
+      "ve": 376.05,
+      "d": 604.0,
+      "ast_required": 690.0,
+      "ast_provided": 804.0,
+      "main": "4-T16",
+      "stirrups": "T8 2L @ 75 c/c",
+      "tv": 2.075,
+      "tau_c": 0.471,
+      "tau_c_max": 3.5,
+      "bearing": 1.25,
+      "ld": 725.0,
+      "anchorage": 328.0
+    },
+    "ends": [
+      {
+        "kind": "corner",
+        "data": {
+          "size": "300x450",
+          "pu": 86.5,
+          "mu_design": 30.16,
+          "mu_capacity": 112.46,
+          "mu_y": 30.16,
+          "e_min": 20.0,
+          "bars": "6-T16",
+          "asc_provided": 1206.0,
+          "ties": "T8 @ 256 c/c",
+          "biaxial": 0.705
+        },
+        "checks": [
+          {
+            "name": "Column slenderness le/D <= 12",
+            "actual": 7.3,
+            "limit": "12",
+            "status": "PASS",
+            "clause": "25.3",
+            "sheet": ""
+          },
+          {
+            "name": "Pu within axial capacity",
+            "actual": 86.5,
+            "limit": 2024.1,
+            "status": "PASS",
+            "clause": "39.3",
+            "sheet": ""
+          },
+          {
+            "name": "Mu design <= interaction capacity",
+            "actual": 30.16,
+            "limit": 112.46,
+            "status": "PASS",
+            "clause": "39.6",
+            "sheet": ""
+          },
+          {
+            "name": "Column steel within 0.8-6%",
+            "actual": 1206.0,
+            "limit": "1080.0-8100.0",
+            "status": "PASS",
+            "clause": "26.5.3.1",
+            "sheet": ""
+          },
+          {
+            "name": "Column min dimension >= 200",
+            "actual": 300,
+            "limit": "200",
+            "status": "PASS",
+            "clause": "",
+            "sheet": ""
+          },
+          {
+            "name": "Tie dia >= max(5, phi/4)",
+            "actual": 8,
+            "limit": 5,
+            "status": "PASS",
+            "clause": "26.5.3.2",
+            "sheet": ""
+          },
+          {
+            "name": "Tie spacing <= least dim/16phi",
+            "actual": 256,
+            "limit": 256,
+            "status": "PASS",
+            "clause": "26.5.3.2",
+            "sheet": ""
+          },
+          {
+            "name": "Biaxial interaction <= 1.0",
+            "actual": 0.705,
+            "limit": "1.000",
+            "status": "PASS",
+            "clause": "39.6",
+            "sheet": ""
+          },
+          {
+            "name": "Pu <= Puz",
+            "actual": 86.5,
+            "limit": 2274.9,
+            "status": "PASS",
+            "clause": "39.6",
+            "sheet": ""
+          },
+          {
+            "name": "Corner column steel >= 1%",
+            "actual": 0.89,
+            "limit": "1.00",
+            "status": "FAIL",
+            "clause": "39.6 note",
+            "sheet": ""
+          },
+          {
+            "name": "Corner column square",
+            "actual": "no",
+            "limit": "yes",
+            "status": "FAIL",
+            "clause": "39.6",
+            "sheet": ""
+          }
+        ]
+      },
+      {
+        "kind": "wall",
+        "data": {
+          "masonry": {
+            "stress": 1.254,
+            "permissible": 0.517,
+            "utilisation": 2.427,
+            "factors": {
+              "fb": 0.7,
+              "Kp": 1.0,
+              "Ka": 0.738
+            }
+          },
+          "padstone": {
+            "required": true,
+            "length": 750,
+            "thickness": 225,
+            "masonry_stress": 0.502,
+            "permissible": 0.517
+          }
+        },
+        "checks": [
+          {
+            "name": "Masonry bearing <= permissible",
+            "actual": 1.254,
+            "limit": 0.517,
+            "status": "FAIL",
+            "clause": "IS 1905 5.4",
+            "sheet": ""
+          },
+          {
+            "name": "Masonry utilisation <= 100%",
+            "actual": "243%",
+            "limit": "100%",
+            "status": "FAIL",
+            "clause": "",
+            "sheet": ""
+          },
+          {
+            "name": "Padstone not required",
+            "actual": "yes",
+            "limit": "no",
+            "status": "WARN",
+            "clause": "IS 1905 5.4.3",
+            "sheet": ""
+          },
+          {
+            "name": "Masonry bearing on padstone <= permissible",
+            "actual": 0.502,
+            "limit": 0.517,
+            "status": "PASS",
+            "clause": "IS 1905 5.4",
+            "sheet": ""
+          },
+          {
+            "name": "Padstone bearing <= 0.45 fck",
+            "actual": 1.28,
+            "limit": 13.5,
+            "status": "PASS",
+            "clause": "34.4",
+            "sheet": ""
+          },
+          {
+            "name": "Padstone length <= 600",
+            "actual": 750,
+            "limit": "600",
+            "status": "FAIL",
+            "clause": "",
+            "sheet": ""
+          },
+          {
+            "name": "Torsion released at wall end",
+            "actual": "full Tu to column",
+            "limit": "\u2014",
+            "status": "WARN",
+            "clause": "41.3",
+            "sheet": "CS-14"
+          }
+        ]
+      }
+    ],
+    "padstone": null,
+    "result": {
+      "ok": true,
+      "input": {
+        "floor_height": 3300,
+        "target_riser": 150,
+        "tread": 300,
+        "landing_width": 1200,
+        "flight_width": 1500,
+        "waist": 200,
+        "fck": 30,
+        "fy": 500,
+        "ll": 3.0,
+        "finish": 1.0,
+        "cover": 30,
+        "main_dia": 12,
+        "dist_dia": 8,
+        "support": "simply_supported",
+        "method": "segmented",
+        "landing_thickness": null,
+        "landing_support": "beam",
+        "wall_thickness": 230,
+        "wall_load": 0.0,
+        "beam_span": 3400,
+        "beam_width": 300,
+        "beam_depth": 650,
+        "beam_main_dia": 16,
+        "stirrup_dia": 8,
+        "monolithic": true,
+        "end_hook": true,
+        "masonry_unit": 7.5,
+        "mortar": "M2",
+        "column_width": 300,
+        "column_depth": 450,
+        "column_height": 3300,
+        "column_bar": 16
+      },
+      "geometry": {
+        "risers": 22,
+        "riser": 150.0,
+        "treads_per_flight": 10,
+        "going": 3000,
+        "span": 4200,
+        "waist": 200,
+        "slope_factor": 1.118
+      },
+      "loads": {
+        "dl": 8.47,
+        "ll": 3.0,
+        "wu": 17.2
+      },
+      "flight_reaction": 35.48,
+      "flexure": {
+        "mu": 29.05,
+        "d": 164.0,
+        "ast_required": 426.0,
+        "ast_min": 240.0,
+        "main": "T12 @ 250 c/c",
+        "distribution": "T8 @ 200 c/c"
+      },
+      "shear": {
+        "vu": 35.48,
+        "tv": 0.216,
+        "tau_c_design": 0.46
+      },
+      "deflection": {
+        "ld": 25.6,
+        "allowable": 37.0,
+        "kt_required": 1.28
+      },
+      "development_length": 544.0,
+      "landing": {
+        "thickness": 200,
+        "span": 1500,
+        "wu": 13.5,
+        "mu": 3.8,
+        "d": 165.0,
+        "ast_required": 53.0,
+        "main": "T10 @ 300 c/c",
+        "distribution": "T8 @ 200 c/c",
+        "tv": 0.061,
+        "tau_c_design": 0.356
+      },
+      "beam": {
+        "span": 3400,
+        "width": 300,
+        "depth": 650,
+        "stirrup_dia": 8,
+        "flight_reaction": 35.48,
+        "wu": 50.89,
+        "mu_flex": 73.54,
+        "mu_total": 169.77,
+        "vu": 86.52,
+        "tu": 54.29,
+        "mt": 96.23,
+        "ve": 376.05,
+        "d": 604.0,
+        "ast_required": 690.0,
+        "ast_provided": 804.0,
+        "main": "4-T16",
+        "stirrups": "T8 2L @ 75 c/c",
+        "tv": 2.075,
+        "tau_c": 0.471,
+        "tau_c_max": 3.5,
+        "bearing": 1.25,
+        "ld": 725.0,
+        "anchorage": 328.0
+      },
+      "wall_bearing": null,
+      "checks": [
+        {
+          "name": "2R+T within 550-700 mm",
+          "actual": 600.0,
+          "limit": "550-700",
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-02"
+        },
+        {
+          "name": "Riser within 150-190 mm",
+          "actual": 150.0,
+          "limit": "150-190",
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-02"
+        },
+        {
+          "name": "Tread within 250-300 mm",
+          "actual": 300,
+          "limit": "250-300",
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-02"
+        },
+        {
+          "name": "Waist >= span/25",
+          "actual": 200,
+          "limit": 168.0,
+          "status": "WARN",
+          "clause": "",
+          "sheet": "CS-04"
+        },
+        {
+          "name": "Flight singly reinforced",
+          "actual": 0.036,
+          "limit": 0.1336,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-06"
+        },
+        {
+          "name": "Flight Ast provided >= required",
+          "actual": 452.0,
+          "limit": 426.0,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-07"
+        },
+        {
+          "name": "Flight main spacing <= min(3d,300)",
+          "actual": 250,
+          "limit": 300,
+          "status": "PASS",
+          "clause": "26.3.3",
+          "sheet": "CS-07"
+        },
+        {
+          "name": "Flight distribution >= 0.12%",
+          "actual": 251.0,
+          "limit": 240.0,
+          "status": "PASS",
+          "clause": "26.5.2.1",
+          "sheet": "CS-08"
+        },
+        {
+          "name": "Flight dist spacing <= min(5d,450)",
+          "actual": 200,
+          "limit": 450,
+          "status": "PASS",
+          "clause": "26.3.3",
+          "sheet": "CS-08"
+        },
+        {
+          "name": "Flight tau_v <= k.tau_c",
+          "actual": 0.216,
+          "limit": 0.46,
+          "status": "PASS",
+          "clause": "40.2",
+          "sheet": "CS-09"
+        },
+        {
+          "name": "Flight L/d <= basic.Kt",
+          "actual": 25.6,
+          "limit": 37.0,
+          "status": "PASS",
+          "clause": "23.2.1",
+          "sheet": "CS-10"
+        },
+        {
+          "name": "Landing thickness >= span/25",
+          "actual": 200,
+          "limit": 60.0,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Landing singly reinforced",
+          "actual": 0.0046,
+          "limit": 0.1336,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Landing Ast provided >= required",
+          "actual": 262.0,
+          "limit": 240.0,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Landing main spacing <= min(3d,300)",
+          "actual": 300,
+          "limit": 300,
+          "status": "PASS",
+          "clause": "26.3.3",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Landing distribution >= 0.12%",
+          "actual": 251.0,
+          "limit": 240.0,
+          "status": "PASS",
+          "clause": "26.5.2.1",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Landing tau_v <= k.tau_c",
+          "actual": 0.061,
+          "limit": 0.356,
+          "status": "PASS",
+          "clause": "40.2",
+          "sheet": "CS-12"
+        },
+        {
+          "name": "Beam singly reinforced",
+          "actual": 0.0517,
+          "limit": 0.1336,
+          "status": "PASS",
+          "clause": "",
+          "sheet": "CS-13"
+        },
+        {
+          "name": "Beam Ast within min/max",
+          "actual": 804.0,
+          "limit": "308.0-7800.0",
+          "status": "PASS",
+          "clause": "26.5.1",
+          "sheet": "CS-13"
+        },
+        {
+          "name": "Beam tau_ve <= tau_c,max",
+          "actual": 2.075,
+          "limit": 3.5,
+          "status": "PASS",
+          "clause": "41.3.1",
+          "sheet": "CS-15"
+        },
+        {
+          "name": "Beam bearing stress <= 0.45 fck",
+          "actual": 1.25,
+          "limit": 13.5,
+          "status": "PASS",
+          "clause": "34.4",
+          "sheet": "CS-16"
+        },
+        {
+          "name": "Beam stirrup sv <= 0.75d / 300",
+          "actual": 75,
+          "limit": 300,
+          "status": "PASS",
+          "clause": "26.5.1.5",
+          "sheet": "CS-15"
+        },
+        {
+          "name": "Anchorage at support >= Ld/3",
+          "actual": 328.0,
+          "limit": 242.0,
+          "status": "WARN",
+          "clause": "26.2.3.3",
+          "sheet": "CS-13"
+        },
+        {
+          "name": "Torsion reinforcement present",
+          "actual": "Mt included",
+          "limit": "n/a",
+          "status": "PASS",
+          "clause": "41.3.2",
+          "sheet": "CS-14"
+        },
+        {
+          "name": "Corner column, two perpendicular flights",
+          "actual": "biaxial",
+          "limit": "\u2014",
+          "status": "WARN",
+          "clause": "39.6",
+          "sheet": "CS-17"
+        }
+      ],
+      "ends": [
+        {
+          "kind": "corner",
+          "data": {
+            "size": "300x450",
+            "pu": 86.5,
+            "mu_design": 30.16,
+            "mu_capacity": 112.46,
+            "mu_y": 30.16,
+            "e_min": 20.0,
+            "bars": "6-T16",
+            "asc_provided": 1206.0,
+            "ties": "T8 @ 256 c/c",
+            "biaxial": 0.705
+          }
+        },
+        {
+          "kind": "wall",
+          "data": {
+            "masonry": {
+              "stress": 1.254,
+              "permissible": 0.517,
+              "utilisation": 2.427,
+              "factors": {
+                "fb": 0.7,
+                "Kp": 1.0,
+                "Ka": 0.738
+              }
+            },
+            "padstone": {
+              "required": true,
+              "length": 750,
+              "thickness": 225,
+              "masonry_stress": 0.502,
+              "permissible": 0.517
+            }
+          }
+        }
+      ]
+    },
+    "mu_unbalanced": 30.16,
+    "materials": {
+      "concrete_m3": 0.663,
+      "steel_kg": 58.3
+    },
+    "checks": [
+      {
+        "name": "D/2R+T within 550-700 mm",
+        "actual": 600.0,
+        "limit": "550-700",
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-02"
+      },
+      {
+        "name": "D/Riser within 150-190 mm",
+        "actual": 150.0,
+        "limit": "150-190",
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-02"
+      },
+      {
+        "name": "D/Tread within 250-300 mm",
+        "actual": 300,
+        "limit": "250-300",
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-02"
+      },
+      {
+        "name": "D/Waist >= span/25",
+        "actual": 200,
+        "limit": 168.0,
+        "status": "WARN",
+        "clause": "",
+        "sheet": "CS-04"
+      },
+      {
+        "name": "D/Flight singly reinforced",
+        "actual": 0.036,
+        "limit": 0.1336,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-06"
+      },
+      {
+        "name": "D/Flight Ast provided >= required",
+        "actual": 452.0,
+        "limit": 426.0,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-07"
+      },
+      {
+        "name": "D/Flight main spacing <= min(3d,300)",
+        "actual": 250,
+        "limit": 300,
+        "status": "PASS",
+        "clause": "26.3.3",
+        "sheet": "CS-07"
+      },
+      {
+        "name": "D/Flight distribution >= 0.12%",
+        "actual": 251.0,
+        "limit": 240.0,
+        "status": "PASS",
+        "clause": "26.5.2.1",
+        "sheet": "CS-08"
+      },
+      {
+        "name": "D/Flight dist spacing <= min(5d,450)",
+        "actual": 200,
+        "limit": 450,
+        "status": "PASS",
+        "clause": "26.3.3",
+        "sheet": "CS-08"
+      },
+      {
+        "name": "D/Flight tau_v <= k.tau_c",
+        "actual": 0.216,
+        "limit": 0.46,
+        "status": "PASS",
+        "clause": "40.2",
+        "sheet": "CS-09"
+      },
+      {
+        "name": "D/Flight L/d <= basic.Kt",
+        "actual": 25.6,
+        "limit": 37.0,
+        "status": "PASS",
+        "clause": "23.2.1",
+        "sheet": "CS-10"
+      },
+      {
+        "name": "D/Landing thickness >= span/25",
+        "actual": 200,
+        "limit": 60.0,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "D/Landing singly reinforced",
+        "actual": 0.0046,
+        "limit": 0.1336,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "D/Landing Ast provided >= required",
+        "actual": 262.0,
+        "limit": 240.0,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "D/Landing main spacing <= min(3d,300)",
+        "actual": 300,
+        "limit": 300,
+        "status": "PASS",
+        "clause": "26.3.3",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "D/Landing distribution >= 0.12%",
+        "actual": 251.0,
+        "limit": 240.0,
+        "status": "PASS",
+        "clause": "26.5.2.1",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "D/Landing tau_v <= k.tau_c",
+        "actual": 0.061,
+        "limit": 0.356,
+        "status": "PASS",
+        "clause": "40.2",
+        "sheet": "CS-12"
+      },
+      {
+        "name": "D/Beam singly reinforced",
+        "actual": 0.0517,
+        "limit": 0.1336,
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-13"
+      },
+      {
+        "name": "D/Beam Ast within min/max",
+        "actual": 804.0,
+        "limit": "308.0-7800.0",
+        "status": "PASS",
+        "clause": "26.5.1",
+        "sheet": "CS-13"
+      },
+      {
+        "name": "D/Beam tau_ve <= tau_c,max",
+        "actual": 2.075,
+        "limit": 3.5,
+        "status": "PASS",
+        "clause": "41.3.1",
+        "sheet": "CS-15"
+      },
+      {
+        "name": "D/Beam bearing stress <= 0.45 fck",
+        "actual": 1.25,
+        "limit": 13.5,
+        "status": "PASS",
+        "clause": "34.4",
+        "sheet": "CS-16"
+      },
+      {
+        "name": "D/Beam stirrup sv <= 0.75d / 300",
+        "actual": 75,
+        "limit": 300,
+        "status": "PASS",
+        "clause": "26.5.1.5",
+        "sheet": "CS-15"
+      },
+      {
+        "name": "D/Anchorage at support >= Ld/3",
+        "actual": 328.0,
+        "limit": 242.0,
+        "status": "WARN",
+        "clause": "26.2.3.3",
+        "sheet": "CS-13"
+      },
+      {
+        "name": "D/Torsion reinforcement present",
+        "actual": "Mt included",
+        "limit": "n/a",
+        "status": "PASS",
+        "clause": "41.3.2",
+        "sheet": "CS-14"
+      },
+      {
+        "name": "D/Corner column, two perpendicular flights",
+        "actual": "biaxial",
+        "limit": "\u2014",
+        "status": "WARN",
+        "clause": "39.6",
+        "sheet": "CS-17"
+      },
+      {
+        "name": "D/corner:Column slenderness le/D <= 12",
+        "actual": 7.3,
+        "limit": "12",
+        "status": "PASS",
+        "clause": "25.3",
+        "sheet": "CS-17"
+      },
+      {
+        "name": "D/corner:Pu within axial capacity",
+        "actual": 86.5,
+        "limit": 2024.1,
+        "status": "PASS",
+        "clause": "39.3",
+        "sheet": "CS-17"
+      },
+      {
+        "name": "D/corner:Mu design <= interaction capacity",
+        "actual": 30.16,
+        "limit": 112.46,
+        "status": "PASS",
+        "clause": "39.6",
+        "sheet": "CS-19"
+      },
+      {
+        "name": "D/corner:Column steel within 0.8-6%",
+        "actual": 1206.0,
+        "limit": "1080.0-8100.0",
+        "status": "PASS",
+        "clause": "26.5.3.1",
+        "sheet": "CS-17"
+      },
+      {
+        "name": "D/corner:Column min dimension >= 200",
+        "actual": 300,
+        "limit": "200",
+        "status": "PASS",
+        "clause": "",
+        "sheet": "CS-17"
+      },
+      {
+        "name": "D/corner:Tie dia >= max(5, phi/4)",
+        "actual": 8,
+        "limit": 5,
+        "status": "PASS",
+        "clause": "26.5.3.2",
+        "sheet": "CS-19"
+      },
+      {
+        "name": "D/corner:Tie spacing <= least dim/16phi",
+        "actual": 256,
+        "limit": 256,
+        "status": "PASS",
+        "clause": "26.5.3.2",
+        "sheet": "CS-19"
+      },
+      {
+        "name": "D/corner:Biaxial interaction <= 1.0",
+        "actual": 0.705,
+        "limit": "1.000",
+        "status": "PASS",
+        "clause": "39.6",
+        "sheet": "CS-17"
+      },
+      {
+        "name": "D/corner:Pu <= Puz",
+        "actual": 86.5,
+        "limit": 2274.9,
+        "status": "PASS",
+        "clause": "39.6",
+        "sheet": "CS-17"
+      },
+      {
+        "name": "D/corner:Corner column steel >= 1%",
+        "actual": 0.89,
+        "limit": "1.00",
+        "status": "FAIL",
+        "clause": "39.6 note",
+        "sheet": "CS-17"
+      },
+      {
+        "name": "D/corner:Corner column square",
+        "actual": "no",
+        "limit": "yes",
+        "status": "FAIL",
+        "clause": "39.6",
+        "sheet": "CS-17"
+      },
+      {
+        "name": "D/wall:Masonry bearing <= permissible",
+        "actual": 1.254,
+        "limit": 0.517,
+        "status": "FAIL",
+        "clause": "IS 1905 5.4",
+        "sheet": "CS-16"
+      },
+      {
+        "name": "D/wall:Masonry utilisation <= 100%",
+        "actual": "243%",
+        "limit": "100%",
+        "status": "FAIL",
+        "clause": "",
+        "sheet": "CS-16"
+      },
+      {
+        "name": "D/wall:Padstone not required",
+        "actual": "yes",
+        "limit": "no",
+        "status": "WARN",
+        "clause": "IS 1905 5.4.3",
+        "sheet": "CS-18"
+      },
+      {
+        "name": "D/wall:Masonry bearing on padstone <= permissible",
+        "actual": 0.502,
+        "limit": 0.517,
+        "status": "PASS",
+        "clause": "IS 1905 5.4",
+        "sheet": "CS-16"
+      },
+      {
+        "name": "D/wall:Padstone bearing <= 0.45 fck",
+        "actual": 1.28,
+        "limit": 13.5,
+        "status": "PASS",
+        "clause": "34.4",
+        "sheet": "CS-18"
+      },
+      {
+        "name": "D/wall:Padstone length <= 600",
+        "actual": 750,
+        "limit": "600",
+        "status": "FAIL",
+        "clause": "",
+        "sheet": "CS-18"
+      },
+      {
+        "name": "D/wall:Torsion released at wall end",
+        "actual": "full Tu to column",
+        "limit": "\u2014",
+        "status": "WARN",
+        "clause": "41.3",
+        "sheet": "CS-19"
+      }
+    ]
+  },
+  "recommendation": {
+    "option": "A",
+    "reason": "no beam, no torsion detail, least material"
+  },
+  "checks": [
+    {
+      "name": "2R+T within 550-700 mm",
+      "actual": 600.0,
+      "limit": "550-700",
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-02"
+    },
+    {
+      "name": "Riser within 150-190 mm",
+      "actual": 150.0,
+      "limit": "150-190",
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-02"
+    },
+    {
+      "name": "Tread within 250-300 mm",
+      "actual": 300,
+      "limit": "250-300",
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-02"
+    },
+    {
+      "name": "Waist >= span/25",
+      "actual": 200,
+      "limit": 168.0,
+      "status": "WARN",
+      "clause": "",
+      "sheet": "CS-04"
+    },
+    {
+      "name": "Flight singly reinforced",
+      "actual": 0.036,
+      "limit": 0.1336,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-06"
+    },
+    {
+      "name": "Flight Ast provided >= required",
+      "actual": 452.0,
+      "limit": 426.0,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-07"
+    },
+    {
+      "name": "Flight main spacing <= min(3d,300)",
+      "actual": 250,
+      "limit": 300,
+      "status": "PASS",
+      "clause": "26.3.3",
+      "sheet": "CS-07"
+    },
+    {
+      "name": "Flight distribution >= 0.12%",
+      "actual": 251.0,
+      "limit": 240.0,
+      "status": "PASS",
+      "clause": "26.5.2.1",
+      "sheet": "CS-08"
+    },
+    {
+      "name": "Flight dist spacing <= min(5d,450)",
+      "actual": 200,
+      "limit": 450,
+      "status": "PASS",
+      "clause": "26.3.3",
+      "sheet": "CS-08"
+    },
+    {
+      "name": "Flight tau_v <= k.tau_c",
+      "actual": 0.216,
+      "limit": 0.46,
+      "status": "PASS",
+      "clause": "40.2",
+      "sheet": "CS-09"
+    },
+    {
+      "name": "Flight L/d <= basic.Kt",
+      "actual": 25.6,
+      "limit": 37.0,
+      "status": "PASS",
+      "clause": "23.2.1",
+      "sheet": "CS-10"
+    },
+    {
+      "name": "Landing thickness >= span/25",
+      "actual": 200,
+      "limit": 60.0,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "Landing singly reinforced",
+      "actual": 0.0046,
+      "limit": 0.1336,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "Landing Ast provided >= required",
+      "actual": 262.0,
+      "limit": 240.0,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "Landing main spacing <= min(3d,300)",
+      "actual": 300,
+      "limit": 300,
+      "status": "PASS",
+      "clause": "26.3.3",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "Landing distribution >= 0.12%",
+      "actual": 251.0,
+      "limit": 240.0,
+      "status": "PASS",
+      "clause": "26.5.2.1",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "Landing tau_v <= k.tau_c",
+      "actual": 0.061,
+      "limit": 0.356,
+      "status": "PASS",
+      "clause": "40.2",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "Wall bearing stress <= 0.45 fck",
+      "actual": 0.15,
+      "limit": 13.5,
+      "status": "PASS",
+      "clause": "34.4",
+      "sheet": "CS-16"
+    },
+    {
+      "name": "Wall thickness >= 200",
+      "actual": 230,
+      "limit": "200",
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-16"
+    },
+    {
+      "name": "Ld/3 <= wall thickness",
+      "actual": 181.0,
+      "limit": 230,
+      "status": "WARN",
+      "clause": "26.2.3.3",
+      "sheet": "CS-11"
+    },
+    {
+      "name": "A/Masonry bearing <= permissible",
+      "actual": 0.103,
+      "limit": 0.7,
+      "status": "PASS",
+      "clause": "IS 1905 5.4",
+      "sheet": "CS-16"
+    },
+    {
+      "name": "A/Masonry utilisation <= 100%",
+      "actual": "15%",
+      "limit": "100%",
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-16"
+    },
+    {
+      "name": "B/2R+T within 550-700 mm",
+      "actual": 600.0,
+      "limit": "550-700",
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-02"
+    },
+    {
+      "name": "B/Riser within 150-190 mm",
+      "actual": 150.0,
+      "limit": "150-190",
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-02"
+    },
+    {
+      "name": "B/Tread within 250-300 mm",
+      "actual": 300,
+      "limit": "250-300",
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-02"
+    },
+    {
+      "name": "B/Waist >= span/25",
+      "actual": 200,
+      "limit": 168.0,
+      "status": "WARN",
+      "clause": "",
+      "sheet": "CS-04"
+    },
+    {
+      "name": "B/Flight singly reinforced",
+      "actual": 0.036,
+      "limit": 0.1336,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-06"
+    },
+    {
+      "name": "B/Flight Ast provided >= required",
+      "actual": 452.0,
+      "limit": 426.0,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-07"
+    },
+    {
+      "name": "B/Flight main spacing <= min(3d,300)",
+      "actual": 250,
+      "limit": 300,
+      "status": "PASS",
+      "clause": "26.3.3",
+      "sheet": "CS-07"
+    },
+    {
+      "name": "B/Flight distribution >= 0.12%",
+      "actual": 251.0,
+      "limit": 240.0,
+      "status": "PASS",
+      "clause": "26.5.2.1",
+      "sheet": "CS-08"
+    },
+    {
+      "name": "B/Flight dist spacing <= min(5d,450)",
+      "actual": 200,
+      "limit": 450,
+      "status": "PASS",
+      "clause": "26.3.3",
+      "sheet": "CS-08"
+    },
+    {
+      "name": "B/Flight tau_v <= k.tau_c",
+      "actual": 0.216,
+      "limit": 0.46,
+      "status": "PASS",
+      "clause": "40.2",
+      "sheet": "CS-09"
+    },
+    {
+      "name": "B/Flight L/d <= basic.Kt",
+      "actual": 25.6,
+      "limit": 37.0,
+      "status": "PASS",
+      "clause": "23.2.1",
+      "sheet": "CS-10"
+    },
+    {
+      "name": "B/Landing thickness >= span/25",
+      "actual": 200,
+      "limit": 60.0,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "B/Landing singly reinforced",
+      "actual": 0.0046,
+      "limit": 0.1336,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "B/Landing Ast provided >= required",
+      "actual": 262.0,
+      "limit": 240.0,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "B/Landing main spacing <= min(3d,300)",
+      "actual": 300,
+      "limit": 300,
+      "status": "PASS",
+      "clause": "26.3.3",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "B/Landing distribution >= 0.12%",
+      "actual": 251.0,
+      "limit": 240.0,
+      "status": "PASS",
+      "clause": "26.5.2.1",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "B/Landing tau_v <= k.tau_c",
+      "actual": 0.061,
+      "limit": 0.356,
+      "status": "PASS",
+      "clause": "40.2",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "B/Beam singly reinforced",
+      "actual": 0.0517,
+      "limit": 0.1336,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-13"
+    },
+    {
+      "name": "B/Beam Ast within min/max",
+      "actual": 804.0,
+      "limit": "308.0-7800.0",
+      "status": "PASS",
+      "clause": "26.5.1",
+      "sheet": "CS-13"
+    },
+    {
+      "name": "B/Beam tau_ve <= tau_c,max",
+      "actual": 2.075,
+      "limit": 3.5,
+      "status": "PASS",
+      "clause": "41.3.1",
+      "sheet": "CS-15"
+    },
+    {
+      "name": "B/Beam bearing stress <= 0.45 fck",
+      "actual": 1.25,
+      "limit": 13.5,
+      "status": "PASS",
+      "clause": "34.4",
+      "sheet": "CS-16"
+    },
+    {
+      "name": "B/Beam stirrup sv <= 0.75d / 300",
+      "actual": 75,
+      "limit": 300,
+      "status": "PASS",
+      "clause": "26.5.1.5",
+      "sheet": "CS-15"
+    },
+    {
+      "name": "B/Anchorage at support >= Ld/3",
+      "actual": 328.0,
+      "limit": 242.0,
+      "status": "WARN",
+      "clause": "26.2.3.3",
+      "sheet": "CS-13"
+    },
+    {
+      "name": "B/Torsion reinforcement present",
+      "actual": "Mt included",
+      "limit": "n/a",
+      "status": "PASS",
+      "clause": "41.3.2",
+      "sheet": "CS-14"
+    },
+    {
+      "name": "B/column:Column slenderness le/D <= 12",
+      "actual": 7.3,
+      "limit": "12",
+      "status": "PASS",
+      "clause": "25.3",
+      "sheet": "CS-17"
+    },
+    {
+      "name": "B/column:Pu within axial capacity",
+      "actual": 86.5,
+      "limit": 2024.1,
+      "status": "PASS",
+      "clause": "39.3",
+      "sheet": "CS-17"
+    },
+    {
+      "name": "B/column:Mu design <= interaction capacity",
+      "actual": 30.16,
+      "limit": 112.46,
+      "status": "PASS",
+      "clause": "39.6",
+      "sheet": "CS-19"
+    },
+    {
+      "name": "B/column:Column steel within 0.8-6%",
+      "actual": 1206.0,
+      "limit": "1080.0-8100.0",
+      "status": "PASS",
+      "clause": "26.5.3.1",
+      "sheet": "CS-17"
+    },
+    {
+      "name": "B/column:Column min dimension >= 200",
+      "actual": 300,
+      "limit": "200",
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-17"
+    },
+    {
+      "name": "B/column:Tie dia >= max(5, phi/4)",
+      "actual": 8,
+      "limit": 5,
+      "status": "PASS",
+      "clause": "26.5.3.2",
+      "sheet": "CS-19"
+    },
+    {
+      "name": "B/column:Tie spacing <= least dim/16phi",
+      "actual": 256,
+      "limit": 256,
+      "status": "PASS",
+      "clause": "26.5.3.2",
+      "sheet": "CS-19"
+    },
+    {
+      "name": "B/column:Column slenderness le/D <= 12",
+      "actual": 7.3,
+      "limit": "12",
+      "status": "PASS",
+      "clause": "25.3",
+      "sheet": "CS-17"
+    },
+    {
+      "name": "B/column:Pu within axial capacity",
+      "actual": 86.5,
+      "limit": 2024.1,
+      "status": "PASS",
+      "clause": "39.3",
+      "sheet": "CS-17"
+    },
+    {
+      "name": "B/column:Mu design <= interaction capacity",
+      "actual": 30.16,
+      "limit": 112.46,
+      "status": "PASS",
+      "clause": "39.6",
+      "sheet": "CS-19"
+    },
+    {
+      "name": "B/column:Column steel within 0.8-6%",
+      "actual": 1206.0,
+      "limit": "1080.0-8100.0",
+      "status": "PASS",
+      "clause": "26.5.3.1",
+      "sheet": "CS-17"
+    },
+    {
+      "name": "B/column:Column min dimension >= 200",
+      "actual": 300,
+      "limit": "200",
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-17"
+    },
+    {
+      "name": "B/column:Tie dia >= max(5, phi/4)",
+      "actual": 8,
+      "limit": 5,
+      "status": "PASS",
+      "clause": "26.5.3.2",
+      "sheet": "CS-19"
+    },
+    {
+      "name": "B/column:Tie spacing <= least dim/16phi",
+      "actual": 256,
+      "limit": 256,
+      "status": "PASS",
+      "clause": "26.5.3.2",
+      "sheet": "CS-19"
+    },
+    {
+      "name": "C/2R+T within 550-700 mm",
+      "actual": 600.0,
+      "limit": "550-700",
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-02"
+    },
+    {
+      "name": "C/Riser within 150-190 mm",
+      "actual": 150.0,
+      "limit": "150-190",
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-02"
+    },
+    {
+      "name": "C/Tread within 250-300 mm",
+      "actual": 300,
+      "limit": "250-300",
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-02"
+    },
+    {
+      "name": "C/Waist >= span/25",
+      "actual": 200,
+      "limit": 168.0,
+      "status": "WARN",
+      "clause": "",
+      "sheet": "CS-04"
+    },
+    {
+      "name": "C/Flight singly reinforced",
+      "actual": 0.036,
+      "limit": 0.1336,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-06"
+    },
+    {
+      "name": "C/Flight Ast provided >= required",
+      "actual": 452.0,
+      "limit": 426.0,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-07"
+    },
+    {
+      "name": "C/Flight main spacing <= min(3d,300)",
+      "actual": 250,
+      "limit": 300,
+      "status": "PASS",
+      "clause": "26.3.3",
+      "sheet": "CS-07"
+    },
+    {
+      "name": "C/Flight distribution >= 0.12%",
+      "actual": 251.0,
+      "limit": 240.0,
+      "status": "PASS",
+      "clause": "26.5.2.1",
+      "sheet": "CS-08"
+    },
+    {
+      "name": "C/Flight dist spacing <= min(5d,450)",
+      "actual": 200,
+      "limit": 450,
+      "status": "PASS",
+      "clause": "26.3.3",
+      "sheet": "CS-08"
+    },
+    {
+      "name": "C/Flight tau_v <= k.tau_c",
+      "actual": 0.216,
+      "limit": 0.46,
+      "status": "PASS",
+      "clause": "40.2",
+      "sheet": "CS-09"
+    },
+    {
+      "name": "C/Flight L/d <= basic.Kt",
+      "actual": 25.6,
+      "limit": 37.0,
+      "status": "PASS",
+      "clause": "23.2.1",
+      "sheet": "CS-10"
+    },
+    {
+      "name": "C/Landing thickness >= span/25",
+      "actual": 200,
+      "limit": 60.0,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "C/Landing singly reinforced",
+      "actual": 0.0046,
+      "limit": 0.1336,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "C/Landing Ast provided >= required",
+      "actual": 262.0,
+      "limit": 240.0,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "C/Landing main spacing <= min(3d,300)",
+      "actual": 300,
+      "limit": 300,
+      "status": "PASS",
+      "clause": "26.3.3",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "C/Landing distribution >= 0.12%",
+      "actual": 251.0,
+      "limit": 240.0,
+      "status": "PASS",
+      "clause": "26.5.2.1",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "C/Landing tau_v <= k.tau_c",
+      "actual": 0.061,
+      "limit": 0.356,
+      "status": "PASS",
+      "clause": "40.2",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "C/Beam singly reinforced",
+      "actual": 0.0517,
+      "limit": 0.1336,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-13"
+    },
+    {
+      "name": "C/Beam Ast within min/max",
+      "actual": 804.0,
+      "limit": "308.0-7800.0",
+      "status": "PASS",
+      "clause": "26.5.1",
+      "sheet": "CS-13"
+    },
+    {
+      "name": "C/Beam tau_ve <= tau_c,max",
+      "actual": 2.075,
+      "limit": 3.5,
+      "status": "PASS",
+      "clause": "41.3.1",
+      "sheet": "CS-15"
+    },
+    {
+      "name": "C/Beam bearing stress <= 0.45 fck",
+      "actual": 1.25,
+      "limit": 13.5,
+      "status": "PASS",
+      "clause": "34.4",
+      "sheet": "CS-16"
+    },
+    {
+      "name": "C/Beam stirrup sv <= 0.75d / 300",
+      "actual": 75,
+      "limit": 300,
+      "status": "PASS",
+      "clause": "26.5.1.5",
+      "sheet": "CS-15"
+    },
+    {
+      "name": "C/Anchorage at support >= Ld/3",
+      "actual": 328.0,
+      "limit": 242.0,
+      "status": "WARN",
+      "clause": "26.2.3.3",
+      "sheet": "CS-13"
+    },
+    {
+      "name": "C/Torsion reinforcement present",
+      "actual": "Mt included",
+      "limit": "n/a",
+      "status": "PASS",
+      "clause": "41.3.2",
+      "sheet": "CS-14"
+    },
+    {
+      "name": "C/column:Column slenderness le/D <= 12",
+      "actual": 7.3,
+      "limit": "12",
+      "status": "PASS",
+      "clause": "25.3",
+      "sheet": "CS-17"
+    },
+    {
+      "name": "C/column:Pu within axial capacity",
+      "actual": 86.5,
+      "limit": 2024.1,
+      "status": "PASS",
+      "clause": "39.3",
+      "sheet": "CS-17"
+    },
+    {
+      "name": "C/column:Mu design <= interaction capacity",
+      "actual": 30.16,
+      "limit": 112.46,
+      "status": "PASS",
+      "clause": "39.6",
+      "sheet": "CS-19"
+    },
+    {
+      "name": "C/column:Column steel within 0.8-6%",
+      "actual": 1206.0,
+      "limit": "1080.0-8100.0",
+      "status": "PASS",
+      "clause": "26.5.3.1",
+      "sheet": "CS-17"
+    },
+    {
+      "name": "C/column:Column min dimension >= 200",
+      "actual": 300,
+      "limit": "200",
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-17"
+    },
+    {
+      "name": "C/column:Tie dia >= max(5, phi/4)",
+      "actual": 8,
+      "limit": 5,
+      "status": "PASS",
+      "clause": "26.5.3.2",
+      "sheet": "CS-19"
+    },
+    {
+      "name": "C/column:Tie spacing <= least dim/16phi",
+      "actual": 256,
+      "limit": 256,
+      "status": "PASS",
+      "clause": "26.5.3.2",
+      "sheet": "CS-19"
+    },
+    {
+      "name": "C/wall:Masonry bearing <= permissible",
+      "actual": 1.254,
+      "limit": 0.517,
+      "status": "FAIL",
+      "clause": "IS 1905 5.4",
+      "sheet": "CS-16"
+    },
+    {
+      "name": "C/wall:Masonry utilisation <= 100%",
+      "actual": "243%",
+      "limit": "100%",
+      "status": "FAIL",
+      "clause": "",
+      "sheet": "CS-16"
+    },
+    {
+      "name": "C/wall:Padstone not required",
+      "actual": "yes",
+      "limit": "no",
+      "status": "WARN",
+      "clause": "IS 1905 5.4.3",
+      "sheet": "CS-18"
+    },
+    {
+      "name": "C/wall:Masonry bearing on padstone <= permissible",
+      "actual": 0.502,
+      "limit": 0.517,
+      "status": "PASS",
+      "clause": "IS 1905 5.4",
+      "sheet": "CS-16"
+    },
+    {
+      "name": "C/wall:Padstone bearing <= 0.45 fck",
+      "actual": 1.28,
+      "limit": 13.5,
+      "status": "PASS",
+      "clause": "34.4",
+      "sheet": "CS-18"
+    },
+    {
+      "name": "C/wall:Padstone length <= 600",
+      "actual": 750,
+      "limit": "600",
+      "status": "FAIL",
+      "clause": "",
+      "sheet": "CS-18"
+    },
+    {
+      "name": "C/wall:Torsion released at wall end",
+      "actual": "full Tu to column",
+      "limit": "\u2014",
+      "status": "WARN",
+      "clause": "41.3",
+      "sheet": "CS-19"
+    },
+    {
+      "name": "D/2R+T within 550-700 mm",
+      "actual": 600.0,
+      "limit": "550-700",
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-02"
+    },
+    {
+      "name": "D/Riser within 150-190 mm",
+      "actual": 150.0,
+      "limit": "150-190",
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-02"
+    },
+    {
+      "name": "D/Tread within 250-300 mm",
+      "actual": 300,
+      "limit": "250-300",
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-02"
+    },
+    {
+      "name": "D/Waist >= span/25",
+      "actual": 200,
+      "limit": 168.0,
+      "status": "WARN",
+      "clause": "",
+      "sheet": "CS-04"
+    },
+    {
+      "name": "D/Flight singly reinforced",
+      "actual": 0.036,
+      "limit": 0.1336,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-06"
+    },
+    {
+      "name": "D/Flight Ast provided >= required",
+      "actual": 452.0,
+      "limit": 426.0,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-07"
+    },
+    {
+      "name": "D/Flight main spacing <= min(3d,300)",
+      "actual": 250,
+      "limit": 300,
+      "status": "PASS",
+      "clause": "26.3.3",
+      "sheet": "CS-07"
+    },
+    {
+      "name": "D/Flight distribution >= 0.12%",
+      "actual": 251.0,
+      "limit": 240.0,
+      "status": "PASS",
+      "clause": "26.5.2.1",
+      "sheet": "CS-08"
+    },
+    {
+      "name": "D/Flight dist spacing <= min(5d,450)",
+      "actual": 200,
+      "limit": 450,
+      "status": "PASS",
+      "clause": "26.3.3",
+      "sheet": "CS-08"
+    },
+    {
+      "name": "D/Flight tau_v <= k.tau_c",
+      "actual": 0.216,
+      "limit": 0.46,
+      "status": "PASS",
+      "clause": "40.2",
+      "sheet": "CS-09"
+    },
+    {
+      "name": "D/Flight L/d <= basic.Kt",
+      "actual": 25.6,
+      "limit": 37.0,
+      "status": "PASS",
+      "clause": "23.2.1",
+      "sheet": "CS-10"
+    },
+    {
+      "name": "D/Landing thickness >= span/25",
+      "actual": 200,
+      "limit": 60.0,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "D/Landing singly reinforced",
+      "actual": 0.0046,
+      "limit": 0.1336,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "D/Landing Ast provided >= required",
+      "actual": 262.0,
+      "limit": 240.0,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "D/Landing main spacing <= min(3d,300)",
+      "actual": 300,
+      "limit": 300,
+      "status": "PASS",
+      "clause": "26.3.3",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "D/Landing distribution >= 0.12%",
+      "actual": 251.0,
+      "limit": 240.0,
+      "status": "PASS",
+      "clause": "26.5.2.1",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "D/Landing tau_v <= k.tau_c",
+      "actual": 0.061,
+      "limit": 0.356,
+      "status": "PASS",
+      "clause": "40.2",
+      "sheet": "CS-12"
+    },
+    {
+      "name": "D/Beam singly reinforced",
+      "actual": 0.0517,
+      "limit": 0.1336,
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-13"
+    },
+    {
+      "name": "D/Beam Ast within min/max",
+      "actual": 804.0,
+      "limit": "308.0-7800.0",
+      "status": "PASS",
+      "clause": "26.5.1",
+      "sheet": "CS-13"
+    },
+    {
+      "name": "D/Beam tau_ve <= tau_c,max",
+      "actual": 2.075,
+      "limit": 3.5,
+      "status": "PASS",
+      "clause": "41.3.1",
+      "sheet": "CS-15"
+    },
+    {
+      "name": "D/Beam bearing stress <= 0.45 fck",
+      "actual": 1.25,
+      "limit": 13.5,
+      "status": "PASS",
+      "clause": "34.4",
+      "sheet": "CS-16"
+    },
+    {
+      "name": "D/Beam stirrup sv <= 0.75d / 300",
+      "actual": 75,
+      "limit": 300,
+      "status": "PASS",
+      "clause": "26.5.1.5",
+      "sheet": "CS-15"
+    },
+    {
+      "name": "D/Anchorage at support >= Ld/3",
+      "actual": 328.0,
+      "limit": 242.0,
+      "status": "WARN",
+      "clause": "26.2.3.3",
+      "sheet": "CS-13"
+    },
+    {
+      "name": "D/Torsion reinforcement present",
+      "actual": "Mt included",
+      "limit": "n/a",
+      "status": "PASS",
+      "clause": "41.3.2",
+      "sheet": "CS-14"
+    },
+    {
+      "name": "D/Corner column, two perpendicular flights",
+      "actual": "biaxial",
+      "limit": "\u2014",
+      "status": "WARN",
+      "clause": "39.6",
+      "sheet": "CS-17"
+    },
+    {
+      "name": "D/corner:Column slenderness le/D <= 12",
+      "actual": 7.3,
+      "limit": "12",
+      "status": "PASS",
+      "clause": "25.3",
+      "sheet": "CS-17"
+    },
+    {
+      "name": "D/corner:Pu within axial capacity",
+      "actual": 86.5,
+      "limit": 2024.1,
+      "status": "PASS",
+      "clause": "39.3",
+      "sheet": "CS-17"
+    },
+    {
+      "name": "D/corner:Mu design <= interaction capacity",
+      "actual": 30.16,
+      "limit": 112.46,
+      "status": "PASS",
+      "clause": "39.6",
+      "sheet": "CS-19"
+    },
+    {
+      "name": "D/corner:Column steel within 0.8-6%",
+      "actual": 1206.0,
+      "limit": "1080.0-8100.0",
+      "status": "PASS",
+      "clause": "26.5.3.1",
+      "sheet": "CS-17"
+    },
+    {
+      "name": "D/corner:Column min dimension >= 200",
+      "actual": 300,
+      "limit": "200",
+      "status": "PASS",
+      "clause": "",
+      "sheet": "CS-17"
+    },
+    {
+      "name": "D/corner:Tie dia >= max(5, phi/4)",
+      "actual": 8,
+      "limit": 5,
+      "status": "PASS",
+      "clause": "26.5.3.2",
+      "sheet": "CS-19"
+    },
+    {
+      "name": "D/corner:Tie spacing <= least dim/16phi",
+      "actual": 256,
+      "limit": 256,
+      "status": "PASS",
+      "clause": "26.5.3.2",
+      "sheet": "CS-19"
+    },
+    {
+      "name": "D/corner:Biaxial interaction <= 1.0",
+      "actual": 0.705,
+      "limit": "1.000",
+      "status": "PASS",
+      "clause": "39.6",
+      "sheet": "CS-17"
+    },
+    {
+      "name": "D/corner:Pu <= Puz",
+      "actual": 86.5,
+      "limit": 2274.9,
+      "status": "PASS",
+      "clause": "39.6",
+      "sheet": "CS-17"
+    },
+    {
+      "name": "D/corner:Corner column steel >= 1%",
+      "actual": 0.89,
+      "limit": "1.00",
+      "status": "FAIL",
+      "clause": "39.6 note",
+      "sheet": "CS-17"
+    },
+    {
+      "name": "D/corner:Corner column square",
+      "actual": "no",
+      "limit": "yes",
+      "status": "FAIL",
+      "clause": "39.6",
+      "sheet": "CS-17"
+    },
+    {
+      "name": "D/wall:Masonry bearing <= permissible",
+      "actual": 1.254,
+      "limit": 0.517,
+      "status": "FAIL",
+      "clause": "IS 1905 5.4",
+      "sheet": "CS-16"
+    },
+    {
+      "name": "D/wall:Masonry utilisation <= 100%",
+      "actual": "243%",
+      "limit": "100%",
+      "status": "FAIL",
+      "clause": "",
+      "sheet": "CS-16"
+    },
+    {
+      "name": "D/wall:Padstone not required",
+      "actual": "yes",
+      "limit": "no",
+      "status": "WARN",
+      "clause": "IS 1905 5.4.3",
+      "sheet": "CS-18"
+    },
+    {
+      "name": "D/wall:Masonry bearing on padstone <= permissible",
+      "actual": 0.502,
+      "limit": 0.517,
+      "status": "PASS",
+      "clause": "IS 1905 5.4",
+      "sheet": "CS-16"
+    },
+    {
+      "name": "D/wall:Padstone bearing <= 0.45 fck",
+      "actual": 1.28,
+      "limit": 13.5,
+      "status": "PASS",
+      "clause": "34.4",
+      "sheet": "CS-18"
+    },
+    {
+      "name": "D/wall:Padstone length <= 600",
+      "actual": 750,
+      "limit": "600",
+      "status": "FAIL",
+      "clause": "",
+      "sheet": "CS-18"
+    },
+    {
+      "name": "D/wall:Torsion released at wall end",
+      "actual": "full Tu to column",
+      "limit": "\u2014",
+      "status": "WARN",
+      "clause": "41.3",
+      "sheet": "CS-19"
+    }
+  ],
+  "padstone": {
+    "defect": "padstone check failed: length > 600 or masonry overstressed",
+    "options": {
+      "A": [
+        {
+          "required": false
+        }
+      ],
+      "B": [
+        {
+          "required": false
+        }
+      ],
+      "C": [
+        {
+          "required": true,
+          "length": 750,
+          "thickness": 225,
+          "stress": null,
+          "permissible": null
+        }
+      ],
+      "D": [
+        {
+          "required": true,
+          "length": 750,
+          "thickness": 225,
+          "stress": null,
+          "permissible": null
+        }
+      ]
+    }
+  },
+  "sheet_coverage": {
+    "emitted": 19,
+    "na": [
+      "CS-13",
+      "CS-14",
+      "CS-15",
+      "CS-17",
+      "CS-18"
+    ]
+  }
+}

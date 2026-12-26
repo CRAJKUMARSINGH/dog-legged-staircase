@@ -1,0 +1,12 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-06  BENDING MOMENT  [Flight]  ref 22.5.1, Annex G  PASS
+----------------------------------------------------------------------------------------------------
+PURPOSE: Maximum sagging moment for the governing load case.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Load case                   flight + landing, two segments                 - -       22.5.1
+Reaction                    R1 from segment equilibrium                35.48 kN/m    -
+Moment                      max(R1.x - wx^2/2)                         29.05 kNm/m   -
+Design moment               Mu                                         29.05 kNm/m   -

@@ -1,0 +1,14 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-03  EFFECTIVE SPAN  [Flight]  ref 22.2  PASS
+----------------------------------------------------------------------------------------------------
+PURPOSE: Effective span is c/c of supports, not clear span.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Going (clear)               Lg                                          3000 mm      CS-02
+Landing width               Lw                                          1200 mm      input
+Bearing allowance           each end                                     115 mm      22.2(a)
+Effective span              Lg + Lw + bearings                          4200 mm      22.2
+
+NOTE: Span measured on plan; waist slab is sloped.

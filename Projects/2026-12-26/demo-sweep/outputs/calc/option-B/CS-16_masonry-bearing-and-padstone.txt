@@ -1,0 +1,9 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-16  MASONRY BEARING AND PADSTONE  [Support]  ref 34.4, IS 1905  N/A
+----------------------------------------------------------------------------------------------------
+PURPOSE: Bearing under the landing end, with a padstone where masonry is overstressed.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Status                      no masonry support in this run      NOT APPLICABLE -       -

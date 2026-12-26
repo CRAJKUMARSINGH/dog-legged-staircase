@@ -1,0 +1,9 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-14  LANDING BEAM — TORSION  [Beam]  ref 41.3.1, 41.3.2  N/A
+----------------------------------------------------------------------------------------------------
+PURPOSE: Torsion from the flight reaction, converted to an equivalent moment.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Status                      landing on wall, no beam            NOT APPLICABLE -       -

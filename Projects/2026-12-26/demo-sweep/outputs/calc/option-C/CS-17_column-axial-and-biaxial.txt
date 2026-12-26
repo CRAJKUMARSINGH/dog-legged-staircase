@@ -1,0 +1,26 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-17  COLUMN — AXIAL AND BIAXIAL  [Column]  ref 25.3, 25.4, 26.5.3, 39.3, 39.6  PASS
+----------------------------------------------------------------------------------------------------
+PURPOSE: Column at the landing corner: e_min, axial capacity, steel, ties and biaxial interaction.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Section b x D               adopted                                300 x 450 mm      input
+Concrete area Ac            b x D                                     135000 mm2     -
+Cover to bar centre         cover + phi/2                                 48 mm      26.4.1
+Minimum eccentricity        min(20, le/500 + D/30)                      20.0 mm      25.4
+Axial load Pu               factored                                    86.5 kN      -
+Design moment Mux           max(Mu, Pu.e_min)                           30.2 kNm     25.4
+Design moment Muy           about y, corner                              1.7 kNm     -
+Concrete capacity           0.4 fck Ac                                1620.0 kN      39.3
+Asc required                max(0.8%, (Pu - 0.4fckAc)/0.67fy)           1080 mm2     39.3
+Longitudinal steel          adopted                                    6-T16 -       26.5.3.1
+Asc provided                bars x ab                                   1206 mm2     -
+Steel percentage            100 Asc / Ac                                0.89 %       26.5.3.1
+Moment capacity             interaction, 39.6                          112.5 kNm     39.6
+Slenderness le/D            height / D                                   7.3 -       25.3
+Ties                        adopted                             T8 @ 256 c/c -       26.5.3.2
+Tie spacing limit           min(D, 16 phi, 300)                          256 mm      26.5.3.2
+
+NOTE: Mu,cap is from the engine interaction routine; the workbook reads it back from result.json rather than recomputing it.

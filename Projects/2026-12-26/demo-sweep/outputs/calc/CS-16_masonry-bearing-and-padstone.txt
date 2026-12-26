@@ -1,0 +1,14 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-16  MASONRY BEARING AND PADSTONE  [Support]  ref 34.4, IS 1905  PASS
+----------------------------------------------------------------------------------------------------
+PURPOSE: Bearing under the landing end, with a padstone where masonry is overstressed.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+Bearing stress              R / (t x 1000)                             0.154 N/mm2   34.4
+Permissible                 0.45 fck                                   13.50 N/mm2   34.4
+Comparison                  stress vs permissible               0.154 <= 13.50 -       -
+Masonry stress              under padstone                             0.103 N/mm2   IS 1905
+Permissible                 unit x mortar factor                       0.700 N/mm2   -
+Utilisation                 stress / permissible                          15 %       -

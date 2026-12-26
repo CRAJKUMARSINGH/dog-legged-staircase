@@ -1,0 +1,169 @@
+Screening aid — verify against IS 456:2000 before use.
+
+====================================================================================================
+CS-19  CHECK REGISTER  [Summary]  ref -  PASS
+----------------------------------------------------------------------------------------------------
+PURPOSE: Every check raised by the run, with actual, limit and verdict.
+
+ITEM                        EXPRESSION                                 VALUE UNIT    REF
+CS-02  2R+T within 550-700 m                                          600.00         550-700
+CS-02  Riser within 150-190                                           150.00         150-190
+CS-02  Tread within 250-300                                           300.00         250-300
+CS-04  Waist >= span/25                                               200.00         168.0
+CS-06  Flight singly reinfor                                            0.04         0.1336
+CS-07  Flight Ast provided >                                          452.00         426.0
+CS-07  Flight main spacing <                                          250.00         300 26.3.3
+CS-08  Flight distribution >                                          251.00         240.0 26.5.2.1
+CS-08  Flight dist spacing <                                          200.00         450 26.3.3
+CS-09  Flight tau_v <= k.tau                                            0.22         0.46 40.2
+CS-10  Flight L/d <= basic.K                                           25.60         37.0 23.2.1
+CS-12  Landing thickness >=                                           200.00         60.0
+CS-12  Landing singly reinfo                                            0.00         0.1336
+CS-12  Landing Ast provided                                           262.00         240.0
+CS-12  Landing main spacing                                           300.00         300 26.3.3
+CS-12  Landing distribution                                           251.00         240.0 26.5.2.1
+CS-12  Landing tau_v <= k.ta                                            0.06         0.356 40.2
+CS-16  Wall bearing stress <                                            0.15         13.5 34.4
+CS-16  Wall thickness >= 200                                          230.00         200
+CS-11  Ld/3 <= wall thicknes                                          181.00         230 26.2.3.3
+CS-16  A/Masonry bearing <=                                             0.10         0.7 IS 1905 5.4
+CS-16  A/Masonry utilisation                                             15%         100%
+CS-02  B/2R+T within 550-700                                          600.00         550-700
+CS-02  B/Riser within 150-19                                          150.00         150-190
+CS-02  B/Tread within 250-30                                          300.00         250-300
+CS-04  B/Waist >= span/25                                             200.00         168.0
+CS-06  B/Flight singly reinf                                            0.04         0.1336
+CS-07  B/Flight Ast provided                                          452.00         426.0
+CS-07  B/Flight main spacing                                          250.00         300 26.3.3
+CS-08  B/Flight distribution                                          251.00         240.0 26.5.2.1
+CS-08  B/Flight dist spacing                                          200.00         450 26.3.3
+CS-09  B/Flight tau_v <= k.t                                            0.22         0.46 40.2
+CS-10  B/Flight L/d <= basic                                           25.60         37.0 23.2.1
+CS-12  B/Landing thickness >                                          200.00         60.0
+CS-12  B/Landing singly rein                                            0.00         0.1336
+CS-12  B/Landing Ast provide                                          262.00         240.0
+CS-12  B/Landing main spacin                                          300.00         300 26.3.3
+CS-12  B/Landing distributio                                          251.00         240.0 26.5.2.1
+CS-12  B/Landing tau_v <= k.                                            0.06         0.356 40.2
+CS-13  B/Beam singly reinfor                                            0.05         0.1336
+CS-13  B/Beam Ast within min                                          804.00         308.0-7800.0 26.5.1
+CS-15  B/Beam tau_ve <= tau_                                            2.08         3.5 41.3.1
+CS-16  B/Beam bearing stress                                            1.25         13.5 34.4
+CS-15  B/Beam stirrup sv <=                                            75.00         300 26.5.1.5
+CS-13  B/Anchorage at suppor                                          328.00         242.0 26.2.3.3
+CS-14  B/Torsion reinforceme                                     Mt included         n/a 41.3.2
+CS-17  B/column:Column slend                                            7.30         12 25.3
+CS-17  B/column:Pu within ax                                           86.50         2024.1 39.3
+CS-19  B/column:Mu design <=                                           30.16         112.46 39.6
+CS-17  B/column:Column steel                                         1206.00         1080.0-8100.0 26.5.3.1
+CS-17  B/column:Column min d                                          300.00         200
+CS-19  B/column:Tie dia >= m                                            8.00         5 26.5.3.2
+CS-19  B/column:Tie spacing                                           256.00         256 26.5.3.2
+CS-17  B/column:Column slend                                            7.30         12 25.3
+CS-17  B/column:Pu within ax                                           86.50         2024.1 39.3
+CS-19  B/column:Mu design <=                                           30.16         112.46 39.6
+CS-17  B/column:Column steel                                         1206.00         1080.0-8100.0 26.5.3.1
+CS-17  B/column:Column min d                                          300.00         200
+CS-19  B/column:Tie dia >= m                                            8.00         5 26.5.3.2
+CS-19  B/column:Tie spacing                                           256.00         256 26.5.3.2
+CS-02  C/2R+T within 550-700                                          600.00         550-700
+CS-02  C/Riser within 150-19                                          150.00         150-190
+CS-02  C/Tread within 250-30                                          300.00         250-300
+CS-04  C/Waist >= span/25                                             200.00         168.0
+CS-06  C/Flight singly reinf                                            0.04         0.1336
+CS-07  C/Flight Ast provided                                          452.00         426.0
+CS-07  C/Flight main spacing                                          250.00         300 26.3.3
+CS-08  C/Flight distribution                                          251.00         240.0 26.5.2.1
+CS-08  C/Flight dist spacing                                          200.00         450 26.3.3
+CS-09  C/Flight tau_v <= k.t                                            0.22         0.46 40.2
+CS-10  C/Flight L/d <= basic                                           25.60         37.0 23.2.1
+CS-12  C/Landing thickness >                                          200.00         60.0
+CS-12  C/Landing singly rein                                            0.00         0.1336
+CS-12  C/Landing Ast provide                                          262.00         240.0
+CS-12  C/Landing main spacin                                          300.00         300 26.3.3
+CS-12  C/Landing distributio                                          251.00         240.0 26.5.2.1
+CS-12  C/Landing tau_v <= k.                                            0.06         0.356 40.2
+CS-13  C/Beam singly reinfor                                            0.05         0.1336
+CS-13  C/Beam Ast within min                                          804.00         308.0-7800.0 26.5.1
+CS-15  C/Beam tau_ve <= tau_                                            2.08         3.5 41.3.1
+CS-16  C/Beam bearing stress                                            1.25         13.5 34.4
+CS-15  C/Beam stirrup sv <=                                            75.00         300 26.5.1.5
+CS-13  C/Anchorage at suppor                                          328.00         242.0 26.2.3.3
+CS-14  C/Torsion reinforceme                                     Mt included         n/a 41.3.2
+CS-17  C/column:Column slend                                            7.30         12 25.3
+CS-17  C/column:Pu within ax                                           86.50         2024.1 39.3
+CS-19  C/column:Mu design <=                                           30.16         112.46 39.6
+CS-17  C/column:Column steel                                         1206.00         1080.0-8100.0 26.5.3.1
+CS-17  C/column:Column min d                                          300.00         200
+CS-19  C/column:Tie dia >= m                                            8.00         5 26.5.3.2
+CS-19  C/column:Tie spacing                                           256.00         256 26.5.3.2
+CS-16  C/wall:Masonry bearin                                            1.25         0.517 IS 1905 5.4
+CS-16  C/wall:Masonry utilis                                            243%         100%
+CS-18  C/wall:Padstone not r                                             yes         no IS 1905 5.4.3
+CS-16  C/wall:Masonry bearin                                            0.50         0.517 IS 1905 5.4
+CS-18  C/wall:Padstone beari                                            1.28         13.5 34.4
+CS-18  C/wall:Padstone lengt                                          750.00         600
+CS-19  C/wall:Torsion releas                                    full Tu to column         — 41.3
+CS-02  D/2R+T within 550-700                                          600.00         550-700
+CS-02  D/Riser within 150-19                                          150.00         150-190
+CS-02  D/Tread within 250-30                                          300.00         250-300
+CS-04  D/Waist >= span/25                                             200.00         168.0
+CS-06  D/Flight singly reinf                                            0.04         0.1336
+CS-07  D/Flight Ast provided                                          452.00         426.0
+CS-07  D/Flight main spacing                                          250.00         300 26.3.3
+CS-08  D/Flight distribution                                          251.00         240.0 26.5.2.1
+CS-08  D/Flight dist spacing                                          200.00         450 26.3.3
+CS-09  D/Flight tau_v <= k.t                                            0.22         0.46 40.2
+CS-10  D/Flight L/d <= basic                                           25.60         37.0 23.2.1
+CS-12  D/Landing thickness >                                          200.00         60.0
+CS-12  D/Landing singly rein                                            0.00         0.1336
+CS-12  D/Landing Ast provide                                          262.00         240.0
+CS-12  D/Landing main spacin                                          300.00         300 26.3.3
+CS-12  D/Landing distributio                                          251.00         240.0 26.5.2.1
+CS-12  D/Landing tau_v <= k.                                            0.06         0.356 40.2
+CS-13  D/Beam singly reinfor                                            0.05         0.1336
+CS-13  D/Beam Ast within min                                          804.00         308.0-7800.0 26.5.1
+CS-15  D/Beam tau_ve <= tau_                                            2.08         3.5 41.3.1
+CS-16  D/Beam bearing stress                                            1.25         13.5 34.4
+CS-15  D/Beam stirrup sv <=                                            75.00         300 26.5.1.5
+CS-13  D/Anchorage at suppor                                          328.00         242.0 26.2.3.3
+CS-14  D/Torsion reinforceme                                     Mt included         n/a 41.3.2
+CS-17  D/Corner column, two                                          biaxial         — 39.6
+CS-17  D/corner:Column slend                                            7.30         12 25.3
+CS-17  D/corner:Pu within ax                                           86.50         2024.1 39.3
+CS-19  D/corner:Mu design <=                                           30.16         112.46 39.6
+CS-17  D/corner:Column steel                                         1206.00         1080.0-8100.0 26.5.3.1
+CS-17  D/corner:Column min d                                          300.00         200
+CS-19  D/corner:Tie dia >= m                                            8.00         5 26.5.3.2
+CS-19  D/corner:Tie spacing                                           256.00         256 26.5.3.2
+CS-17  D/corner:Biaxial inte                                            0.70         1.000 39.6
+CS-17  D/corner:Pu <= Puz                                              86.50         2274.9 39.6
+CS-17  D/corner:Corner colum                                            0.89         1.00 39.6 note
+CS-17  D/corner:Corner colum                                              no         yes 39.6
+CS-16  D/wall:Masonry bearin                                            1.25         0.517 IS 1905 5.4
+CS-16  D/wall:Masonry utilis                                            243%         100%
+CS-18  D/wall:Padstone not r                                             yes         no IS 1905 5.4.3
+CS-16  D/wall:Masonry bearin                                            0.50         0.517 IS 1905 5.4
+CS-18  D/wall:Padstone beari                                            1.28         13.5 34.4
+CS-18  D/wall:Padstone lengt                                          750.00         600
+CS-19  D/wall:Torsion releas                                    full Tu to column         — 41.3
+PADSTONE                    not required anywhere                          - mm      34.4
+                                                                                     
+OPTIONS — SIDE BY SIDE      verdict and governing failures                           -
+Option A - landing bears on verdict                                     PASS -       -
+    materials               concrete m3 / steel kg                 0.0 / 0.0 -       -
+Option B - beam, column at bverdict                                     PASS -       -
+    materials               concrete m3 / steel kg              0.663 / 58.3 -       -
+Option C - beam, column one verdict                                     FAIL -       -
+    fail: C/wall:Masonry bea                                                         -
+    fail: C/wall:Masonry uti                                                         -
+    fail: C/wall:Padstone le                                                         -
+    fail: padstone: C/wall:P                                                         -
+    materials               concrete m3 / steel kg              0.663 / 58.3 -       -
+Option D - corner column, twverdict                                     FAIL -       -
+    fail: D/corner:Corner co                                                         -
+    fail: D/corner:Corner co                                                         -
+    fail: D/wall:Masonry bea                                                         -
+    fail: D/wall:Masonry uti                                                         -
+    materials               concrete m3 / steel kg              0.663 / 58.3 -       -
+RECOMMENDATION              no beam, no torsion detail, least ma           A -       -
